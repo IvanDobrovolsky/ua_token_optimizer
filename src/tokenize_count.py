@@ -9,6 +9,7 @@ from transformers import AutoTokenizer
 
 
 TOKENIZERS = {
+    "cl100k_base": {"type": "tiktoken", "name": "cl100k_base"},
     "o200k_base": {"type": "tiktoken", "name": "o200k_base"},
     "llama4": {"type": "hf", "name": "meta-llama/Llama-4-Scout-17B-16E-Instruct"},
     "qwen3": {"type": "hf", "name": "Qwen/Qwen3-32B"},
