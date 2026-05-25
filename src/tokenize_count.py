@@ -64,8 +64,10 @@ def process_prompt(prompt: dict, tokenizers: dict) -> list[dict]:
 
 
 def main():
-    input_path = Path("data/prompts/prompts_pilot.jsonl")
-    output_path = Path("data/results/pilot_token_counts.jsonl")
+    input_file = sys.argv[1] if len(sys.argv) > 1 else "data/prompts/prompts_pilot.jsonl"
+    output_file = sys.argv[2] if len(sys.argv) > 2 else "data/results/pilot_token_counts.jsonl"
+    input_path = Path(input_file)
+    output_path = Path(output_file)
 
     prompts = [json.loads(line) for line in input_path.read_text().strip().splitlines()]
 
