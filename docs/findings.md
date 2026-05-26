@@ -198,3 +198,30 @@ Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
 - Judge: Claude Opus 4.6 (blind evaluation)
 - Human validators: 2 independent reviewers on 20% subset
+
+### Serbian Natural Experiment: Same Language, Two Scripts
+
+Serbian (2.05M word forms) written in both native scripts — the perfect controlled experiment:
+
+| Tokenizer | Latin tokens | Cyrillic tokens | Cyrillic penalty |
+|-----------|-------------|----------------|-----------------|
+| o200k (GPT-5.4) | 8,334,479 | 9,604,824 | **+15.2%** |
+| Llama 4 | 8,474,219 | 9,118,294 | **+7.6%** |
+| Gemma 4 | 8,183,444 | 9,290,482 | **+13.5%** |
+| Qwen 3.5 | 8,573,764 | 10,040,186 | **+17.1%** |
+| Mistral | 8,545,201 | 9,416,600 | **+10.2%** |
+| Grok | 9,302,732 | 10,417,845 | **+12.0%** |
+
+Serbian Cyrillic costs 7.6-17.1% MORE than Serbian Latin across all tokenizers.
+
+**The mirror test — Ukrainian vs Serbian:**
+
+|  | Serbian | Ukrainian |
+|--|---------|-----------|
+| Cyrillic vs Latin | Cyrillic +15.2% MORE (o200k) | Cyrillic -2.4% LESS (o200k) |
+| Direction | Latin is cheaper | Cyrillic is cheaper |
+| Why | Tokenizers trained on Latin Serbian | Tokenizers trained on Cyrillic Ukrainian |
+
+**Conclusion:** The "script tax" is not inherent to Cyrillic — it depends entirely on which script the tokenizer saw during training. Serbian Cyrillic costs more because the web has more Latin Serbian. Ukrainian Cyrillic costs less than romanized Ukrainian because the web has more Cyrillic Ukrainian.
+
+The byte overhead (Cyrillic 1.91 b/c vs Latin 1.05 b/c) creates a structural disadvantage, but tokenizer training can overcome it — as proven by Llama 4 reducing the Serbian gap to only 7.6% despite 1.8x byte difference.
