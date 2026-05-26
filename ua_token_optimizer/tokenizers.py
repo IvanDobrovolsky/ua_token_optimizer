@@ -17,6 +17,7 @@ REGISTRY = {
     "qwen3": {"type": "hf", "name": "Qwen/Qwen3-32B", "label": "Qwen 3"},
     "qwen3.5": {"type": "hf", "name": "Qwen/Qwen3.5-4B", "label": "Qwen 3.5"},
     "mistral": {"type": "hf", "name": "mistralai/Mistral-Small-24B-Instruct-2501", "label": "Mistral Small"},
+    "grok": {"type": "hf", "name": "Xenova/grok-1-tokenizer", "label": "Grok (xAI)"},
 }
 
 # Input $/1M tokens — from official docs
@@ -28,6 +29,7 @@ PRICING = {
     "qwen3": {"input": 0.30, "output": 1.80, "source": "qwen.ai/apiplatform (Plus)"},
     "qwen3.5": {"input": 0.065, "output": 0.26, "source": "qwen.ai/apiplatform (Flash)"},
     "mistral": {"input": 0.10, "output": 0.30, "source": "mistral.ai/pricing"},
+    "grok": {"input": 1.25, "output": 2.50, "source": "x.ai/api (Grok 4.3)"},
     "claude_haiku": {"input": 1.00, "output": 5.00, "source": "platform.claude.com/pricing"},
     "claude_sonnet": {"input": 3.00, "output": 15.00, "source": "platform.claude.com/pricing"},
 }
