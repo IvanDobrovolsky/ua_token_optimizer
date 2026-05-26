@@ -109,6 +109,31 @@ All 3 official Ukrainian romanization systems tested on BrUK corpus:
 3. Require retraining tokenizers on Latynka text to exploit byte savings
 4. Quantified argument against script reform in the AI era
 
+### Study 04: Dictionary Benchmark (2.78M Ukrainian words, full Rust)
+
+Definitive romanization test on the entire Ukrainian language — 2,787,452 unique word forms from the lang-uk word stress dictionary. 78M encode operations in 259 seconds (Rust + Rayon).
+
+| Script | o200k (GPT-5.4) | Llama 4 | Gemma 4 | Qwen 3.5 | Mistral | Grok |
+|--------|-----------------|---------|---------|----------|---------|------|
+| Cyrillic | 12.26M | 11.37M | 11.60M | 12.53M | 12.60M | 13.60M |
+| KMU 55 | +2.9% | +10.3% | +6.7% | +3.7% | +5.6% | -2.9% |
+| DSTU A | +10.4% | +18.6% | +15.1% | +9.5% | +11.6% | +6.6% |
+| DSTU B | +9.9% | +17.1% | +13.4% | +9.1% | +11.2% | +3.7% |
+
+Key finding: **the better a tokenizer handles Cyrillic, the more it loses from romanization.** Llama 4 (best Ukrainian tokenizer) suffers +10-19%. Grok (worst modern tokenizer) is the only one that slightly benefits (-2.9% with KMU).
+
+As tokenizers improve their Ukrainian support with each generation, the cost of romanization increases. Latinization fights against the trajectory of AI development.
+
+### Quality Baseline (Opus-judged, blind)
+
+| Model | Accuracy | Completeness | Fluency | Avg | Cost/query |
+|-------|----------|-------------|---------|-----|-----------|
+| Gemini 2.5 Flash | 4.62 | 4.89 | 5.00 | 4.84 | $0.00049 |
+| GPT-5.4 Mini | 3.27 | 3.67 | 5.00 | 3.98 | $0.00220 |
+| Llama 4 Scout | 3.05 | 3.80 | 5.00 | 3.95 | $0.00019 |
+
+All models produce perfect Ukrainian (fluency 5.0). Gemini dominates quality at low cost. Llama 4 matches GPT quality at 10x lower price.
+
 ### Stage 2: Quality impact (RAG corpus, API calls)
 Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
