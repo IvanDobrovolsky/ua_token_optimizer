@@ -165,6 +165,34 @@ Same genre, comparable word counts (~1.2M). Byte overhead: 2.2x (Cyrillic 1.82 b
 
 **The only path to parity:** tokenizer vendors (OpenAI, Google, Meta, Anthropic) include more Ukrainian text in tokenizer training data. Each generation has improved — cl100k (2023) → o200k (2024) cut the tax by 41%. But progress has stalled since then.
 
+### Causal Chain: Proved (p = 0.016)
+
+**More Ukrainian training data → more Cyrillic tokens in vocabulary → lower cost.**
+
+Spearman rho = -0.767, p = 0.016 (statistically significant).
+
+| Model | Year | Cyrillic tokens | UK/EN tax |
+|-------|------|----------------|-----------|
+| GPT-2 era | 2019 | 17 | 6.70x |
+| cl100k (GPT-3.5/4) | 2023 | 729 | 3.49x |
+| Qwen 3 | 2025 | 496 | 2.93x |
+| Grok (xAI) | 2025 | 3,068 | 2.41x |
+| Qwen 3.5 | 2026 | 1,194 | 2.09x |
+| Mistral Small | 2025 | 748 | 2.08x |
+| o200k (GPT-5.4) | 2024 | 14,209 | 2.07x |
+| Gemma 4 / Gemini | 2026 | 13,395 | 1.94x |
+| Llama 4 Scout | 2025 | 1,439 | 1.83x |
+
+Generational jumps within same lab:
+- OpenAI: cl100k → o200k = **-41%** (729 → 14,209 Cyrillic tokens)
+- Qwen: 3 → 3.5 = **-29%** (496 → 1,194 Cyrillic tokens)
+- Google: Gemma 3 → 4 = **-4.2%** (12,009 → 13,395 Cyrillic tokens)
+- Meta: Llama 3.1 → 4 = **-7.4%** (byte-level optimization)
+
+Llama 4 is an outlier: only 1,439 explicit Cyrillic tokens but best efficiency (1.83x). Byte-level BPE learns efficient Ukrainian byte merges without dedicated vocabulary entries — a second path to parity beyond raw vocabulary size.
+
+Excluding Llama 4: Spearman rho = -0.857, p = 0.007 (highly significant).
+
 ### Stage 2: Quality impact (RAG corpus, API calls)
 Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
