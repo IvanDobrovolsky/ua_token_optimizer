@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from ua_token_optimizer.retriever import Retriever
+from ua_token_optimizer.retriever import ServiceRouter
 from ua_token_optimizer.tokenizers import PRICING, REGISTRY, count_tokens, load_tokenizer
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -29,12 +29,14 @@ def main():
     print("02 — Ukrainian Business RAG Cost Study")
     print("=" * 60)
 
-    # Load knowledge base
+    # Load knowledge base — one retriever per service (isolated, like production)
     kb_dir = DATA_DIR / "knowledge_base"
     print(f"\nLoading knowledge base from {kb_dir}...")
-    retriever = Retriever()
-    retriever.load_directory(kb_dir)
-    print(f"  {len(retriever.documents)} documents loaded")
+    router = ServiceRouter(kb_dir)
+    total_docs = sum(len(r.documents) for r in router.retrievers.values())
+    for svc, r in sorted(router.retrievers.items()):
+        print(f"  {svc}: {len(r.documents)} docs")
+    print(f"  TOTAL: {total_docs} docs across {len(router.retrievers)} services")
 
     # Load queries
     queries = pd.read_parquet(DATA_DIR / "queries.parquet")
@@ -59,11 +61,12 @@ def main():
     except Exception:
         print("  Claude API SKIPPED (no ANTHROPIC_API_KEY)")
 
-    # Process each query
+    # Process each query — routed to its own service's KB
     print("\nRunning benchmark...")
     rows = []
     for _, q in queries.iterrows():
-        ctx = retriever.build_context(q["text_uk"], top_k=3)
+        service = q["category"]  # category = service name (nova_poshta, privatbank, etc.)
+        ctx = router.build_context(q["text_uk"], service, top_k=3)
         full_uk = f"{ctx}\n\nЗапитання: {q['text_uk']}"
 
         for key, tok in tokenizers.items():
