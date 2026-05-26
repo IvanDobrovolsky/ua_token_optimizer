@@ -40,7 +40,8 @@ def call_llama(p):
     u = {'input': r.usage.prompt_tokens if r.usage else 0, 'output': r.usage.completion_tokens if r.usage else 0}
     return r.choices[0].message.content, u
 
-MODELS = {'gemini_flash': ('Gemini 2.5 Flash', call_gemini), 'gpt_mini': ('GPT-5.4 Mini', call_gpt), 'llama4': ('Llama 4 Scout', call_llama)}
+# Llama 4 disabled — OpenRouter credits exhausted (402)
+MODELS = {'gemini_flash': ('Gemini 2.5 Flash', call_gemini), 'gpt_mini': ('GPT-5.4 Mini', call_gpt)}
 
 JUDGE = """You are evaluating a Ukrainian-language AI assistant response.
 Score ONLY based on the provided context.
