@@ -265,51 +265,33 @@ fn main() {
         bench_lang("kazakh", &[("cyrillic", kz_cyr), ("latin", kz_lat)], &toks, out_dir);
     }
 
-    // --- Azerbaijani ---
-    if Path::new("/tmp/az_expanded.txt").exists() {
+    // --- Azerbaijani (full, no truncation) ---
+    if let Ok(az_raw) = fs::read_to_string("04_dictionary_benchmark/data/azerbaijani_latin.txt") {
         let tab = az_lat_to_cyr();
-        let az_raw = fs::read_to_string("/tmp/az_expanded.txt").unwrap();
-        let mut az_lat_words: Vec<String> = az_raw.lines()
+        let az_lat_words: Vec<String> = az_raw.lines()
             .map(|l| l.trim().to_lowercase())
-            .filter(|w| w.len() >= 2 && w.chars().all(|c| c.is_ascii_lowercase() || "çəğıöşü".contains(c)))
+            .filter(|w| w.len() >= 2)
             .collect();
-        az_lat_words.sort(); az_lat_words.dedup(); az_lat_words.truncate(500_000);
         let az_lat = az_lat_words.join(" ");
         let az_cyr: String = az_lat_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
         println!("\nAzerbaijani: {} words", az_lat_words.len());
         bench_lang("azerbaijani", &[("latin", az_lat), ("cyrillic", az_cyr)], &toks, out_dir);
     }
 
-    // --- Uzbek ---
-    if Path::new("/tmp/uz_cyr_expanded.txt").exists() {
-        let tab = uz_cyr_to_lat();
-        let uz_raw = fs::read_to_string("/tmp/uz_cyr_expanded.txt").unwrap();
-        let mut uz_cyr_words: Vec<String> = uz_raw.lines()
-            .map(|l| l.trim().to_lowercase())
-            .filter(|w| w.len() >= 2 && w.chars().all(|c|
-                matches!(c, 'а'..='я' | 'ў' | 'қ' | 'ғ' | 'ҳ' | 'ё')))
-            .collect();
-        uz_cyr_words.sort(); uz_cyr_words.dedup(); uz_cyr_words.truncate(500_000);
-        let uz_cyr = uz_cyr_words.join(" ");
-        let uz_lat: String = uz_cyr_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
-        println!("\nUzbek: {} words", uz_cyr_words.len());
-        bench_lang("uzbek", &[("cyrillic", uz_cyr), ("latin", uz_lat)], &toks, out_dir);
-    }
-
-    // --- Mongolian ---
-    if Path::new("/tmp/mn_expanded.txt").exists() {
-        let tab = mn_cyr_to_lat();
-        let mn_raw = fs::read_to_string("/tmp/mn_expanded.txt").unwrap();
-        let mut mn_cyr_words: Vec<String> = mn_raw.lines()
-            .map(|l| l.trim().to_lowercase())
-            .filter(|w| w.len() >= 2 && w.chars().all(|c|
-                matches!(c, 'а'..='я' | 'ө' | 'ү' | 'ё')))
-            .collect();
-        mn_cyr_words.sort(); mn_cyr_words.dedup(); mn_cyr_words.truncate(500_000);
-        let mn_cyr = mn_cyr_words.join(" ");
-        let mn_lat: String = mn_cyr_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
-        println!("\nMongolian: {} words", mn_cyr_words.len());
-        bench_lang("mongolian", &[("cyrillic", mn_cyr), ("latin", mn_lat)], &toks, out_dir);
+    // --- Moldovan/Romanian (full, no truncation) ---
+    if let Ok(md_raw) = fs::read_to_string("04_dictionary_benchmark/data/moldovan_latin_full.txt") {
+        let tab = az_lat_to_cyr(); // reuse romanize fn with custom table below
+        // Moldovan needs its own Cyrillic conversion done in the data prep step
+        // Load pre-converted Cyrillic
+        if let Ok(md_cyr_raw) = fs::read_to_string("04_dictionary_benchmark/data/moldovan_cyrillic.txt") {
+            let md_lat_words: Vec<String> = md_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
+            let md_cyr_words: Vec<String> = md_cyr_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
+            let count = md_lat_words.len().min(md_cyr_words.len());
+            let md_lat = md_lat_words[..count].join(" ");
+            let md_cyr = md_cyr_words[..count].join(" ");
+            println!("\nMoldovan: {} words", count);
+            bench_lang("moldovan", &[("latin", md_lat), ("cyrillic", md_cyr)], &toks, out_dir);
+        }
     }
 
     println!("\nTotal time: {:.1}s", start.elapsed().as_secs_f64());
