@@ -4,16 +4,19 @@ Benchmark, analyze, and optimize LLM tokenization costs for Ukrainian-language a
 
 ## Problem
 
-BPE tokenizers trained on English-dominant corpora fragment Cyrillic text into 3-5x more tokens than semantically equivalent English text (Petrov et al., 2024; Maksymenko & Turuta, 2025). This means Ukrainian businesses pay 3-5x more per API call, get 3-5x slower responses, and hit context window limits 3-5x sooner.
+BPE tokenizers fragment Ukrainian text into 2-2.5x more tokens than semantically equivalent English text on current frontier models (GPT-5.4, Claude, Gemini, Llama 4). Legacy tokenizers (GPT-3.5/4 era cl100k) were 3-4x worse; modern tokenizers improved once in 2024 (o200k_base) but have stagnated since.
 
-No existing tool measures this cost at scale or provides practical optimization.
+This means Ukrainian businesses pay 2-2.5x more per API call, get proportionally slower responses, and hit context window limits sooner. In RAG-heavy architectures where retrieved context dominates input, the penalty compounds across every query.
+
+Verified on the BrUK corpus (524K words): o200k_base produces 1,283,977 tokens for text that would be ~524K tokens in English. No existing tool provides practical optimization for this gap.
 
 ## What This Project Does
 
 1. **Benchmarks** the tokenization gap across 9 frontier and open-weight models
 2. **Quantifies** the cost in dollars per 1K/10K/100K queries by business domain
-3. **Optimizes** through four techniques including a custom Ukrainian preprocessing layer
-4. **Publishes** all data, code, and results as open-source
+3. **Optimizes** through three techniques: preprocessing layer, prompt compression, and smart routing
+4. **Includes RAG pipeline** to measure real-world token costs with retrieved Ukrainian context
+5. **Publishes** all data, code, and results as open-source
 
 ---
 
@@ -42,9 +45,12 @@ ua-token-optimizer/
 │   ├── api_benchmark.py
 │   ├── local_benchmark.py
 │   ├── quality_eval.py
+│   ├── rag/
+│   │   ├── __init__.py
+│   │   ├── embeddings.py
+│   │   └── retriever.py
 │   ├── optimizer/
 │   │   ├── __init__.py
-│   │   ├── transliterator.py
 │   │   ├── prompt_compressor.py
 │   │   ├── model_router.py
 │   │   ├── bilingual_pipeline.py
@@ -121,7 +127,7 @@ ua-token-optimizer/
   "model": "gpt-5.4",
   "tokens_uk_input": 42,
   "tokens_en_input": 12,
-  "token_ratio": 3.5,
+  "token_ratio": 2.4,
   "tokens_uk_output": 380,
   "tokens_en_output": 120,
   "output_ratio": 3.17,
@@ -132,8 +138,8 @@ ua-token-optimizer/
   "latency_en_ms": 890,
   "ttft_uk_ms": 420,
   "ttft_en_ms": 180,
-  "fertility_uk": 6.0,
-  "fertility_en": 1.2,
+  "tokens_per_word_uk": 2.45,
+  "tokens_per_word_en": 1.1,
   "chars_per_token_uk": 2.1,
   "chars_per_token_en": 4.8
 }
@@ -141,9 +147,9 @@ ua-token-optimizer/
 
 ### Metrics:
 - **Token count** — input and output separately
-- **Token ratio** — UK/EN per prompt
-- **Fertility** — tokens per word (Maksymenko & Turuta metric)
-- **Characters per token (CPT)** — compression efficiency
+- **Token ratio (UK/EN)** — how much more Ukrainian costs per prompt
+- **Tokens per word** — how aggressively the tokenizer fragments text (English ≈1.1, Ukrainian ≈2.2-2.5 on modern models)
+- **Characters per token** — compression efficiency (English ≈4.5-5, Ukrainian ≈2.5-3)
 - **Cost** — at published API rates
 - **Latency** — wall-clock time, TTFT
 - **Quality** — response correctness score (1-5)
@@ -182,12 +188,9 @@ class UkrainianTokenOptimizer:
 
 Key insight: we can't change the model's tokenizer, but we CAN preprocess input to align better with existing BPE vocabulary.
 
-### 2. Transliteration (`src/optimizer/transliterator.py`)
+### ~~2. Transliteration~~ (DEPRECATED)
 
-Convert Ukrainian Cyrillic to Latin script using official government transliteration rules before sending to the model. Based on Maksymenko & Turuta (2025) finding that Latin-script text tokenizes more efficiently.
-
-- Input only (model responds normally)
-- Measure: token reduction vs quality impact
+Maksymenko & Turuta (2025) found transliteration helped on legacy tokenizers (GPT-2: 6.31→2.74 tokens/word). However, on modern tokenizers with expanded Cyrillic vocabulary, transliteration **increases** token count (Llama 3.1: 1.88→2.40). This technique is counterproductive on all current frontier models and is excluded from the optimization pipeline.
 
 ### 3. Prompt Compression (`src/optimizer/prompt_compressor.py`)
 
