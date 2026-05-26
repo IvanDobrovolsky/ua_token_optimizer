@@ -20,7 +20,8 @@ REGISTRY = {
     "grok": {"type": "hf", "name": "Xenova/grok-1-tokenizer", "label": "Grok (xAI)"},
 }
 
-# Input $/1M tokens — from official docs
+# Input $/1M tokens — from official docs (verified May 2026)
+# claude_haiku/claude_sonnet: no local tokenizer, counted via API in 02/run.py
 PRICING = {
     "cl100k_base": {"input": 0.50, "output": 1.50, "source": "openai.com (legacy)"},
     "o200k_base": {"input": 2.50, "output": 15.00, "source": "openai.com/api/pricing"},
@@ -74,6 +75,8 @@ def analyze_vocab(tokenizer, key: str) -> VocabStats:
     """Analyze Cyrillic token coverage in a tokenizer's vocabulary."""
     cyr_lengths = []
 
+    cyr_byte_lengths = []  # actual byte lengths for BPT computation
+
     if hasattr(tokenizer, "_mergeable_ranks"):
         total = len(tokenizer._mergeable_ranks)
         for token_bytes in tokenizer._mergeable_ranks:
@@ -81,9 +84,11 @@ def analyze_vocab(tokenizer, key: str) -> VocabStats:
                 decoded = token_bytes.decode("utf-8")
             except (UnicodeDecodeError, AttributeError):
                 continue
-            chars = re.sub(r"[^\\u0400-\\u04FF]", "", decoded)
-            if CYRILLIC_RE.search(decoded) and not re.search(r"[a-zA-Z]", decoded):
-                cyr_lengths.append(len(chars) if chars else len(decoded))
+            # Keep only Cyrillic characters for char count
+            cyr_only = re.sub("[^\u0400-\u04FF]", "", decoded)
+            if cyr_only and not re.search(r"[a-zA-Z]", decoded):
+                cyr_lengths.append(len(cyr_only))
+                cyr_byte_lengths.append(len(token_bytes))
     else:
         vocab = tokenizer.get_vocab()
         total = len(vocab)
@@ -96,19 +101,24 @@ def analyze_vocab(tokenizer, key: str) -> VocabStats:
                 raw = clean.encode("latin1")
                 decoded = raw.decode("utf-8")
                 if CYRILLIC_RE.search(decoded):
-                    cyr_lengths.append(len(decoded))
+                    cyr_only = re.sub("[^\u0400-\u04FF]", "", decoded)
+                    cyr_lengths.append(len(cyr_only) if cyr_only else len(decoded))
+                    cyr_byte_lengths.append(len(raw))
                     continue
             except (UnicodeDecodeError, UnicodeEncodeError):
                 pass
             if CYRILLIC_RE.search(clean):
-                cyr_lengths.append(len(clean))
+                cyr_only = re.sub("[^\u0400-\u04FF]", "", clean)
+                cyr_lengths.append(len(cyr_only) if cyr_only else len(clean))
+                cyr_byte_lengths.append(len(clean.encode("utf-8")))
 
     if not cyr_lengths:
         return VocabStats(total, 0, 0.0, 0, 0.0)
 
     cyr_lengths.sort()
+    cyr_byte_lengths.sort()
     mean_cpt = sum(cyr_lengths) / len(cyr_lengths)
     median_cpt = cyr_lengths[len(cyr_lengths) // 2]
-    mean_bpt = mean_cpt * 2  # Cyrillic UTF-8 = 2 bytes/char
+    mean_bpt = sum(cyr_byte_lengths) / len(cyr_byte_lengths)
 
     return VocabStats(total, len(cyr_lengths), mean_cpt, median_cpt, mean_bpt)
