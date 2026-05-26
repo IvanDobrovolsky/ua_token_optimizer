@@ -1,5 +1,0 @@
-{"tokenizer": "cl100k_base", "model_name": "GPT-3.5/4", "total_tokens": 2184983, "total_words": 524721, "fertility": 4.164, "paper_fertility": 3.32, "chars_per_token": 1.69}
-{"tokenizer": "o200k_base", "model_name": "GPT-4o/5.4", "total_tokens": 1283977, "total_words": 524721, "fertility": 2.447, "paper_fertility": 1.98, "chars_per_token": 2.88}
-{"tokenizer": "llama4", "model_name": "Llama 4", "total_tokens": 1146610, "total_words": 524721, "fertility": 2.185, "paper_fertility": 1.88, "chars_per_token": 3.22}
-{"tokenizer": "qwen3", "model_name": "Qwen 3", "total_tokens": 1850046, "total_words": 524721, "fertility": 3.526, "paper_fertility": null, "chars_per_token": 2.0}
-{"tokenizer": "mistral", "model_name": "Mistral Small", "total_tokens": 1319027, "total_words": 524721, "fertility": 2.514, "paper_fertility": null, "chars_per_token": 2.8}
