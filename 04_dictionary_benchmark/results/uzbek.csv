@@ -1,0 +1,13 @@
+language,script,tokenizer,tokens,chars,bytes
+uzbek,cyrillic,o200k_base,322430,830972,1574454
+uzbek,cyrillic,llama4,335530,830972,1574454
+uzbek,cyrillic,gemma4,336586,830972,1574454
+uzbek,cyrillic,qwen3.5,363107,830972,1574454
+uzbek,cyrillic,mistral,382767,830972,1574454
+uzbek,cyrillic,grok,456687,830972,1574454
+uzbek,latin,o200k_base,297422,885077,885077
+uzbek,latin,llama4,295049,885077,885077
+uzbek,latin,gemma4,302798,885077,885077
+uzbek,latin,qwen3.5,316108,885077,885077
+uzbek,latin,mistral,312740,885077,885077
+uzbek,latin,grok,328265,885077,885077
