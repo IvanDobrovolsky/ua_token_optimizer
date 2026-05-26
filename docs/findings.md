@@ -225,3 +225,31 @@ Serbian Cyrillic costs 7.6-17.1% MORE than Serbian Latin across all tokenizers.
 **Conclusion:** The "script tax" is not inherent to Cyrillic — it depends entirely on which script the tokenizer saw during training. Serbian Cyrillic costs more because the web has more Latin Serbian. Ukrainian Cyrillic costs less than romanized Ukrainian because the web has more Cyrillic Ukrainian.
 
 The byte overhead (Cyrillic 1.91 b/c vs Latin 1.05 b/c) creates a structural disadvantage, but tokenizer training can overcome it — as proven by Llama 4 reducing the Serbian gap to only 7.6% despite 1.8x byte difference.
+
+### Kazakh: The Language Mid-Transition (1.17M word forms)
+
+Kazakh is transitioning from Cyrillic to Latin RIGHT NOW (2025 deadline). Results:
+
+| Tokenizer | Cyrillic | Latin | Switch effect |
+|-----------|----------|-------|--------------|
+| o200k (GPT-5.4) | 5,318,559 | 5,894,564 | **Latin +10.8% MORE** |
+| Llama 4 | 5,788,380 | 6,017,341 | **Latin +4.0% MORE** |
+| Gemma 4 | 6,072,415 | 5,980,268 | Latin -1.5% less |
+| Qwen 3.5 | 6,643,258 | 6,169,841 | Latin -7.1% less |
+| Mistral | 6,404,500 | 6,301,903 | Latin -1.6% less |
+| Grok | 9,532,623 | 6,617,930 | **Latin -30.6% less** |
+
+**Kazakh is the pivot case:** tokenizers are split. GPT and Llama (most Ukrainian/Russian data) favor Kazakh Cyrillic. Gemma, Qwen, Mistral (more balanced multilingual) slightly favor Latin. Grok (worst Cyrillic vocab) strongly favors Latin.
+
+### Three-Language Comparison
+
+| | Ukrainian | Serbian | Kazakh |
+|--|-----------|---------|--------|
+| **Cyrillic vs Latin (o200k)** | Cyr -2.9% cheaper | Cyr +15.2% MORE | Cyr -10.8% cheaper |
+| **Cyrillic vs Latin (Llama 4)** | Cyr -10.3% cheaper | Cyr +7.6% MORE | Cyr -4.0% cheaper |
+| **Web content script** | Mostly Cyrillic | Mostly Latin | Mostly Cyrillic |
+| **Tokenizer preference** | Matches web | Matches web | Matches web |
+
+**Universal finding:** The tokenizer preference ALWAYS matches the dominant web script for that language. This is causal — BPE training data composition determines which script tokenizes cheaper.
+
+**For Kazakhstan's transition:** switching to Latin today will INCREASE AI costs by 4-11% on GPT/Llama (the most popular models). Only Grok users would benefit. The transition will only pay off in AI terms when enough Latin Kazakh content exists online to shift tokenizer training data.

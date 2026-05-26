@@ -14,4 +14,3 @@ data/sources/
 ua_token_optimizer/profiler/target/
 ua_token_optimizer/profiler/tokenizer_cache/
 04_dictionary_benchmark/target/
-04_dictionary_benchmark/data/
