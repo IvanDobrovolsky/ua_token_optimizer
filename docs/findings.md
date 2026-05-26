@@ -91,6 +91,24 @@ But 34% of the top-200 most expensive words are **function words** (його, б
 - This 2x byte overhead is a property of Unicode encoding, not the tokenizer
 - Even a perfect tokenizer cannot escape this — it can only mitigate it with dedicated Cyrillic vocabulary entries
 
+### Romanization Impact (side study: Latinization of Ukrainian)
+
+All 3 official Ukrainian romanization systems tested on BrUK corpus:
+
+| System | o200k | Llama 4 | Gemma 4 | Qwen 3.5 | Grok |
+|--------|-------|---------|---------|----------|------|
+| KMU 55 (passport) | +12.8% | +25.3% | +19.5% | +14.0% | +4.6% |
+| DSTU A (diacritics) | +18.9% | +32.2% | +26.6% | +19.7% | +13.5% |
+| DSTU B (digraphs) | +18.4% | +31.3% | +24.9% | +18.3% | +9.4% |
+
+**Byte paradox:** Romanization cuts bytes by 40% (Cyrillic 1.82 b/char → Latin 1.01-1.05 b/char) but INCREASES tokens by 5-32% because tokenizers have no learned merges for Latynka Ukrainian.
+
+**Implication:** Switching Ukrainian to Latin script would:
+1. Increase LLM tokenization cost by 13-32%
+2. Orphan all Cyrillic Ukrainian training data (Wikipedia, legal corpus, news)
+3. Require retraining tokenizers on Latynka text to exploit byte savings
+4. Quantified argument against script reform in the AI era
+
 ### Stage 2: Quality impact (RAG corpus, API calls)
 Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
