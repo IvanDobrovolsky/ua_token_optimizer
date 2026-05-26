@@ -62,6 +62,35 @@ Techniques being benchmarked:
 3. Vocabulary-aware synonym replacement
 4. Extractive context compression
 
+### Stage 1 results
+
+**Transliteration:** COUNTERPRODUCTIVE on modern tokenizers.
+- Helps only legacy cl100k (-26%) and Qwen 3 (-12%)
+- Hurts all modern models: Llama 4 (+27%), Gemma 4 (+21%), o200k (+14%)
+- Extends Maksymenko & Turuta Table 7 to 5 new models, same conclusion
+
+**Filler removal:** Negligible (0.0-0.9% on BrUK corpus).
+
+**Vocabulary-aware synonym replacement — analysis:**
+
+The optimization ceiling is structurally limited:
+
+| Metric | Value |
+|--------|-------|
+| Total Cyrillic word tokens (o200k) | 2,371,721 |
+| Theoretical minimum (1 tok/word) | 753,267 |
+| Current "waste" | 68.2% |
+| Words costing 3+ tokens: save 1 each | 22.4% reduction |
+| Words costing 4+ tokens: save 1 each | 10.6% reduction |
+
+But 34% of the top-200 most expensive words are **function words** (його, було, якщо, також, коли) — cannot be replaced with synonyms. The remaining 66% are content words where synonyms exist but may not tokenize cheaper.
+
+**Root cause of the gap (structural, not fixable by preprocessing):**
+- Every Cyrillic character = 2 bytes in UTF-8 (vs 1 for Latin)
+- BPE operates on bytes → Cyrillic text is 2x larger at the byte level before tokenization even begins
+- This 2x byte overhead is a property of Unicode encoding, not the tokenizer
+- Even a perfect tokenizer cannot escape this — it can only mitigate it with dedicated Cyrillic vocabulary entries
+
 ### Stage 2: Quality impact (RAG corpus, API calls)
 Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
