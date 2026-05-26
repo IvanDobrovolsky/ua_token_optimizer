@@ -10,3 +10,6 @@ build/
 01_tokenizer_benchmark/data/bruk/
 01_tokenizer_benchmark/data/brown_en/
 data/sources/
+03_optimization/data/
+ua_token_optimizer/profiler/target/
+ua_token_optimizer/profiler/tokenizer_cache/
