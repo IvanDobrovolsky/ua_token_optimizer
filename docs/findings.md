@@ -134,6 +134,27 @@ As tokenizers improve their Ukrainian support with each generation, the cost of 
 
 All models produce perfect Ukrainian (fluency 5.0). Gemini dominates quality at low cost. Llama 4 matches GPT quality at 10x lower price.
 
+### The Cyrillic Paradox
+
+Ukrainian is structurally locked into higher AI costs:
+
+**Staying Cyrillic:** 1.5-2.3x language tax vs English. Root cause: every Cyrillic char = 2 bytes in UTF-8 vs 1 byte for Latin. BPE tokenizers operate on bytes, so Ukrainian text is 2x larger before tokenization even begins.
+
+**Switching to Latin:** makes it WORSE (+3-19% additional cost) because current tokenizers have learned Cyrillic byte merges but have zero training on romanized Ukrainian. Plus: lose all existing web content, Wikipedia, legal corpus, AI training data.
+
+**Annual cost of being Cyrillic (GPT-5.4, input only):**
+
+| Scale | UK cost | EN cost | Language tax |
+|-------|---------|---------|-------------|
+| 10K queries/mo | $302 | $208 | $94/year |
+| 100K queries/mo | $3,018 | $2,082 | $936/year |
+| 1M queries/mo | $30,180 | $20,820 | $9,360/year |
+| 10M queries/mo (Diia-scale) | $301,800 | $208,200 | $93,600/year |
+
+Compare: Polish and Czech (Latin-script Slavic languages with similar morphological complexity) pay roughly English rates because their text is natively 1 byte/char.
+
+**The only path to parity:** tokenizer vendors (OpenAI, Google, Meta, Anthropic) include more Ukrainian text in tokenizer training data. Each generation has improved — cl100k (2023) → o200k (2024) cut the tax by 41%. But progress has stalled since then.
+
 ### Stage 2: Quality impact (RAG corpus, API calls)
 Only techniques that pass Stage 1 proceed to quality evaluation.
 - Model: Gemini 2.5 Flash (cheapest API)
