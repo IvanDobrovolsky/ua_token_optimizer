@@ -1,4 +1,12 @@
 venv/
 __pycache__/
-data/sources/bruk/
+*.pyc
 .env
+*.egg-info/
+dist/
+build/
+
+# Corpora fetched at runtime
+01_tokenizer_benchmark/data/bruk/
+01_tokenizer_benchmark/data/brown_en/
+data/sources/
