@@ -153,6 +153,16 @@ Ukrainian is structurally locked into higher AI costs:
 
 Compare: Polish and Czech (Latin-script Slavic languages with similar morphological complexity) pay roughly English rates because their text is natively 1 byte/char.
 
+**Direct measurement on genre-matched Brown corpora (English NLTK vs Ukrainian BrUK):**
+
+| Tokenizer | English tokens | Ukrainian tokens | Tax |
+|-----------|---------------|-----------------|-----|
+| o200k (GPT-5.4) | 1,268,377 | 2,627,711 | +107% (2.07x) |
+| Llama 4 | 1,278,013 | 2,343,819 | +83% (1.83x) |
+| Gemma 4 | 1,272,804 | 2,473,389 | +94% (1.94x) |
+
+Same genre, comparable word counts (~1.2M). Byte overhead: 2.2x (Cyrillic 1.82 bytes/char vs Latin 1.00).
+
 **The only path to parity:** tokenizer vendors (OpenAI, Google, Meta, Anthropic) include more Ukrainian text in tokenizer training data. Each generation has improved — cl100k (2023) → o200k (2024) cut the tax by 41%. But progress has stalled since then.
 
 ### Stage 2: Quality impact (RAG corpus, API calls)
