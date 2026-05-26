@@ -1,0 +1,20 @@
+[package]
+name = "ua-token-profiler"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "ua_token_profiler"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+tokenizers = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1.10"
+unicode-segmentation = "1.12"
+
+[profile.release]
+opt-level = 3
+lto = true
