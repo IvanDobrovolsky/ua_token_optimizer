@@ -1,0 +1,13 @@
+language,script,tokenizer,tokens,chars,bytes
+serbian,latin,o200k_base,8334479,24074038,25380990
+serbian,latin,llama4,8474219,24074038,25380990
+serbian,latin,gemma4,8183444,24074038,25380990
+serbian,latin,qwen3.5,8573764,24074038,25380990
+serbian,latin,mistral,8545201,24074038,25380990
+serbian,latin,grok,9302732,24074038,25380990
+serbian,cyrillic,o200k_base,9604824,23790433,45529212
+serbian,cyrillic,llama4,9118294,23790433,45529212
+serbian,cyrillic,gemma4,9290482,23790433,45529212
+serbian,cyrillic,qwen3.5,10040186,23790433,45529212
+serbian,cyrillic,mistral,9416600,23790433,45529212
+serbian,cyrillic,grok,10417845,23790433,45529212

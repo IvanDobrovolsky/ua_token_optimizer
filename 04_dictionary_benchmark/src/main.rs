@@ -1,7 +1,7 @@
-//! Dictionary Benchmark: tokenize 2.78M Ukrainian words × 4 scripts × 8 tokenizers.
-//! Full Rust implementation for speed. Outputs CSV for analysis.
+//! Dictionary Benchmark: tokenize word dictionaries across multiple scripts and tokenizers.
+//! Supports: Ukrainian, Serbian, Kazakh, Azerbaijani, Uzbek, Mongolian.
+//! Full Rust for speed. Outputs CSV per language.
 
-use rayon::prelude::*;
 use std::collections::HashMap;
 use std::fs;
 use std::io::Write;
@@ -9,283 +9,308 @@ use std::path::Path;
 use std::time::Instant;
 use tokenizers::Tokenizer;
 
-/// Ukrainian romanization systems (character-level mapping)
-fn build_romanization_tables() -> HashMap<&'static str, HashMap<char, &'static str>> {
-    let mut systems = HashMap::new();
+// Ukrainian transliteration via uklatn crate (official DSTU 9112:2021 / KMU 55:2010)
+use uklatn;
 
-    // KMU 55 (passport standard)
-    let kmu: HashMap<char, &str> = [
-        ('а', "a"), ('б', "b"), ('в', "v"), ('г', "h"), ('ґ', "g"),
-        ('д', "d"), ('е', "e"), ('є', "ye"), ('ж', "zh"), ('з', "z"),
-        ('и', "y"), ('і', "i"), ('ї', "yi"), ('й', "i"), ('к', "k"),
-        ('л', "l"), ('м', "m"), ('н', "n"), ('о', "o"), ('п', "p"),
-        ('р', "r"), ('с', "s"), ('т', "t"), ('у', "u"), ('ф', "f"),
-        ('х', "kh"), ('ц', "ts"), ('ч', "ch"), ('ш', "sh"), ('щ', "shch"),
-        ('ь', ""), ('ю', "yu"), ('я', "ya"), ('\'', ""),
-    ].into_iter().collect();
-    systems.insert("kmu_55", kmu);
-
-    // DSTU 9112:2021 System A (diacritics)
-    let dstu_a: HashMap<char, &str> = [
-        ('а', "a"), ('б', "b"), ('в', "v"), ('г', "ğ"), ('ґ', "g"),
-        ('д', "d"), ('е', "e"), ('є', "je"), ('ж', "ž"), ('з', "z"),
-        ('и', "y"), ('і', "i"), ('ї', "ji"), ('й', "j"), ('к', "k"),
-        ('л', "l"), ('м', "m"), ('н', "n"), ('о', "o"), ('п', "p"),
-        ('р', "r"), ('с', "s"), ('т', "t"), ('у', "u"), ('ф', "f"),
-        ('х', "x"), ('ц', "c"), ('ч', "č"), ('ш', "š"), ('щ', "šč"),
-        ('ь', "j"), ('ю', "ju"), ('я', "ja"), ('\'', ""),
-    ].into_iter().collect();
-    systems.insert("dstu_a", dstu_a);
-
-    // DSTU 9112:2021 System B (digraphs)
-    let dstu_b: HashMap<char, &str> = [
-        ('а', "a"), ('б', "b"), ('в', "v"), ('г', "gh"), ('ґ', "g"),
-        ('д', "d"), ('е', "e"), ('є', "je"), ('ж', "zh"), ('з', "z"),
-        ('и', "y"), ('і', "i"), ('ї', "ji"), ('й', "j"), ('к', "k"),
-        ('л', "l"), ('м', "m"), ('н', "n"), ('о', "o"), ('п', "p"),
-        ('р', "r"), ('с', "s"), ('т', "t"), ('у', "u"), ('ф', "f"),
-        ('х', "kh"), ('ц', "c"), ('ч', "ch"), ('ш', "sh"), ('щ', "shch"),
-        ('ь', "j"), ('ю', "ju"), ('я', "ja"), ('\'', ""),
-    ].into_iter().collect();
-    systems.insert("dstu_b", dstu_b);
-
-    systems
+// Kazakh: Official 2021 Latin alphabet (approved by government decree)
+// Source: github.com/talgautb/qazlatyn-db
+fn kz_cyr_to_lat() -> HashMap<char, &'static str> {
+    [
+        ('а',"a"),('ә',"ä"),('б',"b"),('в',"v"),('г',"g"),('ғ',"ğ"),('д',"d"),
+        ('е',"e"),('ё',"ö"),('ж',"j"),('з',"z"),('и',"i"),('й',"i"),('к',"k"),
+        ('қ',"q"),('л',"l"),('м',"m"),('н',"n"),('ң',"ñ"),('о',"o"),('ө',"ö"),
+        ('п',"p"),('р',"r"),('с',"s"),('т',"t"),('у',"u"),('ұ',"ū"),('ү',"ü"),
+        ('ф',"f"),('х',"h"),('һ',"h"),('ц',"s"),('ч',"ch"),('ш',"ş"),('щ',"ş"),
+        ('ъ',""),('ы',"y"),('і',"ı"),('ь',""),('э',"e"),('ю',"iu"),('я',"ıa"),
+    ].into_iter().collect()
 }
 
-fn romanize(word: &str, table: &HashMap<char, &str>) -> String {
-    let mut result = String::with_capacity(word.len() * 2);
-    for c in word.chars() {
-        if let Some(replacement) = table.get(&c) {
-            result.push_str(replacement);
-        } else {
-            result.push(c);
+// Azerbaijani: Official Azerbaijani Latin↔Cyrillic (1991 Latin alphabet law)
+// Source: Azerbaijani alphabet Wikipedia, verified against mozillaz/spellchecker
+fn az_lat_to_cyr() -> HashMap<char, &'static str> {
+    [
+        ('a',"а"),('b',"б"),('c',"ҹ"),('ç',"ч"),('d',"д"),('e',"е"),('ə',"ә"),
+        ('f',"ф"),('g',"ҝ"),('ğ',"ғ"),('h',"һ"),('x',"х"),('ı',"ы"),('i',"и"),
+        ('j',"ж"),('k',"к"),('q',"г"),('l',"л"),('m',"м"),('n',"н"),('o',"о"),
+        ('ö',"ө"),('p',"п"),('r',"р"),('s',"с"),('ş',"ш"),('t',"т"),('u',"у"),
+        ('ü',"ү"),('v',"в"),('y',"ј"),('z',"з"),
+    ].into_iter().collect()
+}
+
+// Uzbek: Official Latin alphabet (1993 law, 1995 revision)
+// Source: u2b3k/uz-hunspell, verified against Uzbek alphabet Wikipedia
+fn uz_cyr_to_lat() -> HashMap<char, &'static str> {
+    [
+        ('а',"a"),('б',"b"),('в',"v"),('г',"g"),('д',"d"),('е',"e"),('ё',"yo"),
+        ('ж',"j"),('з',"z"),('и',"i"),('й',"y"),('к',"k"),('л',"l"),('м',"m"),
+        ('н',"n"),('о',"o"),('п',"p"),('р',"r"),('с',"s"),('т',"t"),('у',"u"),
+        ('ф',"f"),('х',"x"),('ц',"ts"),('ч',"ch"),('ш',"sh"),('щ',"sh"),
+        ('ъ',""),('ы',"i"),('ь',""),('э',"e"),('ю',"yu"),('я',"ya"),
+        ('ў',"o'"),('қ',"q"),('ғ',"g'"),('ҳ',"h"),
+    ].into_iter().collect()
+}
+
+// Mongolian: NO official Latin standard exists. Using BGN/PCGN phonetic romanization.
+// This is the weakest mapping — included as control group only.
+// Source: BGN/PCGN romanization of Mongolian
+fn mn_cyr_to_lat() -> HashMap<char, &'static str> {
+    [
+        ('а',"a"),('б',"b"),('в',"v"),('г',"g"),('д',"d"),('е',"ye"),('ё',"yo"),
+        ('ж',"j"),('з',"z"),('и',"i"),('й',"i"),('к',"k"),('л',"l"),('м',"m"),
+        ('н',"n"),('о',"o"),('ө',"ö"),('п',"p"),('р',"r"),('с',"s"),('т',"t"),
+        ('у',"u"),('ү',"ü"),('ф',"f"),('х',"kh"),('ц',"ts"),('ч',"ch"),
+        ('ш',"sh"),('щ',"sh"),('ъ',""),('ы',"y"),('ь',""),('э',"e"),
+        ('ю',"yu"),('я',"ya"),
+    ].into_iter().collect()
+}
+
+// Serbian: Official Gaj's Latin ↔ Vuk's Cyrillic (bijective 1:1 mapping, 30 letters)
+// Digraphs lj→љ, nj→њ, dž→џ are single letters in both scripts.
+// Source: Serbian Cyrillic alphabet, standardized 1818 (Vuk Karadžić)
+fn sr_lat_to_cyr(word: &str) -> String {
+    let map: HashMap<&str, &str> = [
+        ("lj","љ"),("nj","њ"),("dž","џ"),
+        ("a","а"),("b","б"),("v","в"),("g","г"),("d","д"),("đ","ђ"),
+        ("e","е"),("ž","ж"),("z","з"),("i","и"),("j","ј"),("k","к"),
+        ("l","л"),("m","м"),("n","н"),("o","о"),("p","п"),("r","р"),
+        ("s","с"),("t","т"),("ć","ћ"),("u","у"),("f","ф"),("h","х"),
+        ("c","ц"),("č","ч"),("š","ш"),
+    ].into_iter().collect();
+    let mut result = String::new();
+    let chars: Vec<char> = word.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        if i + 1 < chars.len() {
+            let di: String = chars[i..=i+1].iter().collect();
+            if let Some(cyr) = map.get(di.as_str()) {
+                result.push_str(cyr);
+                i += 2;
+                continue;
+            }
         }
+        let ch: String = chars[i..=i].iter().collect();
+        if let Some(cyr) = map.get(ch.as_str()) {
+            result.push_str(cyr);
+        } else {
+            result.push(chars[i]);
+        }
+        i += 1;
     }
     result
 }
 
-fn strip_stress(text: &str) -> String {
-    text.replace('\u{0301}', "")
+fn romanize(word: &str, table: &HashMap<char, &str>) -> String {
+    let mut r = String::with_capacity(word.len() * 2);
+    for c in word.chars() {
+        if let Some(rep) = table.get(&c) { r.push_str(rep); } else { r.push(c); }
+    }
+    r
 }
 
-fn is_cyrillic_word(word: &str) -> bool {
-    word.len() >= 2
-        && word.chars().all(|c| {
-            matches!(c, 'а'..='я' | 'і' | 'ї' | 'є' | 'ґ' | '\'')
-        })
-}
+fn strip_stress(s: &str) -> String { s.replace('\u{0301}', "") }
 
-struct TokenizerWrapper {
-    name: String,
-    inner: TokenizerKind,
-}
+// ============================================================
+// Tokenizer loading
+// ============================================================
 
-enum TokenizerKind {
-    HuggingFace(Tokenizer),
+enum TokKind {
+    HF(Tokenizer),
     Tiktoken(tiktoken_rs::CoreBPE),
 }
 
-impl TokenizerWrapper {
+struct Tok { name: String, kind: TokKind }
+
+impl Tok {
     fn count(&self, text: &str) -> usize {
-        match &self.inner {
-            TokenizerKind::HuggingFace(t) => {
-                t.encode(text, false).map(|e| e.get_ids().len()).unwrap_or(0)
-            }
-            TokenizerKind::Tiktoken(t) => t.encode_ordinary(text).len(),
+        match &self.kind {
+            TokKind::HF(t) => t.encode(text, false).map(|e| e.get_ids().len()).unwrap_or(0),
+            TokKind::Tiktoken(t) => t.encode_ordinary(text).len(),
         }
     }
 }
 
-fn main() {
-    let start = Instant::now();
-
-    // Load dictionary
-    let dict_path = "04_dictionary_benchmark/data/stress.txt";
-    let alt_path = "03_optimization/data/stress.txt.gz"; // fallback name
-
-    let raw = if Path::new(dict_path).exists() {
-        fs::read_to_string(dict_path).expect("Failed to read dictionary")
-    } else if Path::new(alt_path).exists() {
-        fs::read_to_string(alt_path).expect("Failed to read dictionary")
-    } else {
-        eprintln!("Dictionary not found at {} or {}", dict_path, alt_path);
-        std::process::exit(1);
-    };
-
-    let mut words: Vec<String> = raw
-        .lines()
-        .map(|l| strip_stress(l.trim()).to_lowercase())
-        .filter(|w| !w.contains(' ') && is_cyrillic_word(w))
-        .collect();
-    words.sort();
-    words.dedup();
-
-    println!("Dictionary: {} unique words", words.len());
-
-    // Build romanization tables
-    let rom_tables = build_romanization_tables();
-
-    // Load tokenizers
-    let mut tokenizers: Vec<TokenizerWrapper> = Vec::new();
-
-    // Tiktoken
-    for (name, bpe_name) in [("cl100k_base", "cl100k_base"), ("o200k_base", "o200k_base")] {
-        match tiktoken_rs::get_bpe_from_model(if bpe_name == "cl100k_base" {
-            "gpt-3.5-turbo"
-        } else {
-            "gpt-4o"
-        }) {
-            Ok(bpe) => {
-                tokenizers.push(TokenizerWrapper {
-                    name: name.to_string(),
-                    inner: TokenizerKind::Tiktoken(bpe),
-                });
-                println!("  Loaded: {} (tiktoken)", name);
-            }
-            Err(e) => eprintln!("  Failed {}: {}", name, e),
-        }
+fn load_tokenizers() -> Vec<Tok> {
+    let mut v = Vec::new();
+    if let Ok(bpe) = tiktoken_rs::get_bpe_from_model("gpt-4o") {
+        v.push(Tok { name: "o200k_base".into(), kind: TokKind::Tiktoken(bpe) });
+        println!("  o200k_base OK");
     }
-
-    // HuggingFace tokenizers (current models only, no legacy)
-    let hf_paths = [
+    let hf = [
         ("llama4", "ua_token_optimizer/profiler/tokenizer_cache/llama4/tokenizer.json"),
         ("gemma4", "ua_token_optimizer/profiler/tokenizer_cache/gemma4/tokenizer.json"),
         ("qwen3.5", "ua_token_optimizer/profiler/tokenizer_cache/qwen3.5/tokenizer.json"),
         ("mistral", "ua_token_optimizer/profiler/tokenizer_cache/mistral/tokenizer.json"),
         ("grok", "ua_token_optimizer/profiler/tokenizer_cache/grok/tokenizer.json"),
     ];
-
-    for (name, path) in &hf_paths {
-        if Path::new(path).exists() {
-            match Tokenizer::from_file(path) {
-                Ok(t) => {
-                    tokenizers.push(TokenizerWrapper {
-                        name: name.to_string(),
-                        inner: TokenizerKind::HuggingFace(t),
-                    });
-                    println!("  Loaded: {} (HF)", name);
-                }
-                Err(e) => eprintln!("  Failed {}: {}", name, e),
-            }
+    for (name, path) in &hf {
+        if let Ok(t) = Tokenizer::from_file(path) {
+            v.push(Tok { name: name.to_string(), kind: TokKind::HF(t) });
+            println!("  {} OK", name);
         } else {
-            eprintln!("  Not found: {} at {}", name, path);
+            eprintln!("  {} MISSING at {}", name, path);
         }
     }
+    v
+}
 
-    println!("\nTokenizers loaded: {}", tokenizers.len());
-    println!("Scripts: cyrillic, kmu_55, dstu_a, dstu_b");
-    println!("Total work: {} words × {} tokenizers × 4 scripts = {} encode ops\n",
-        words.len(), tokenizers.len(), words.len() * tokenizers.len() * 4);
+// ============================================================
+// Benchmark a language
+// ============================================================
 
-    // Prepare all script versions of the corpus as one big string
-    let scripts: Vec<(&str, String)> = {
-        let cyr = words.join(" ");
-        let kmu = words.iter()
-            .map(|w| romanize(w, rom_tables.get("kmu_55").unwrap()))
-            .collect::<Vec<_>>()
-            .join(" ");
-        let dstu_a = words.iter()
-            .map(|w| romanize(w, rom_tables.get("dstu_a").unwrap()))
-            .collect::<Vec<_>>()
-            .join(" ");
-        let dstu_b = words.iter()
-            .map(|w| romanize(w, rom_tables.get("dstu_b").unwrap()))
-            .collect::<Vec<_>>()
-            .join(" ");
-        vec![
-            ("cyrillic", cyr),
-            ("kmu_55", kmu),
-            ("dstu_a", dstu_a),
-            ("dstu_b", dstu_b),
-        ]
-    };
+fn bench_lang(
+    lang: &str,
+    scripts: &[(&str, String)],
+    toks: &[Tok],
+    out_dir: &Path,
+) {
+    println!("\n=== {} ===", lang.to_uppercase());
 
-    // Benchmark: count tokens for each script × tokenizer
-    let mut results: Vec<(String, String, usize, usize, usize)> = Vec::new(); // (script, tokenizer, tokens, chars, bytes)
+    let mut wtr = csv::Writer::from_path(out_dir.join(format!("{}.csv", lang.to_lowercase())))
+        .expect("csv create");
+    wtr.write_record(["language", "script", "tokenizer", "tokens", "chars", "bytes"])
+        .unwrap();
 
-    for (script_name, text) in &scripts {
-        let chars = text.chars().count();
-        let bytes = text.len();
-
-        for tok in &tokenizers {
-            let t = Instant::now();
-            let tokens = tok.count(text);
-            let elapsed = t.elapsed();
-
-            println!("  {:>10} × {:<12} = {:>14} tokens  ({:.2}s)",
-                script_name, tok.name, tokens, elapsed.as_secs_f64());
-
-            results.push((
-                script_name.to_string(),
-                tok.name.clone(),
-                tokens,
-                chars,
-                bytes,
-            ));
-        }
-    }
-
-    // Write CSV results
-    let out_path = "04_dictionary_benchmark/results/romanization_full.csv";
-    let mut wtr = csv::Writer::from_path(out_path).expect("Failed to create CSV");
-    wtr.write_record(["script", "tokenizer", "tokens", "chars", "bytes"]).unwrap();
-    for (script, tok, tokens, chars, bytes) in &results {
-        wtr.write_record(&[
-            script.as_str(),
-            tok.as_str(),
-            &tokens.to_string(),
-            &chars.to_string(),
-            &bytes.to_string(),
-        ]).unwrap();
-    }
-    wtr.flush().unwrap();
-
-    // Print summary table
-    println!("\n{}", "=".repeat(80));
-    println!("RESULTS: 2.78M Ukrainian words × 4 scripts × {} tokenizers", tokenizers.len());
-    println!("{}\n", "=".repeat(80));
-
-    // Pivot: script × tokenizer
-    let tok_names: Vec<&str> = tokenizers.iter().map(|t| t.name.as_str()).collect();
+    // Header
     print!("{:<12}", "");
-    for t in &tok_names {
-        print!(" {:>14}", t);
-    }
+    for t in toks { print!(" {:>12}", t.name); }
     println!();
 
-    let scripts_order = ["cyrillic", "kmu_55", "dstu_a", "dstu_b"];
-    let mut cyrillic_vals: HashMap<String, usize> = HashMap::new();
+    let mut base: HashMap<String, usize> = HashMap::new();
 
-    for script in &scripts_order {
-        print!("{:<12}", script);
-        for tok_name in &tok_names {
-            let val = results.iter()
-                .find(|(s, t, _, _, _)| s == script && t == *tok_name)
-                .map(|(_, _, tokens, _, _)| *tokens)
-                .unwrap_or(0);
-            print!(" {:>14}", val);
-            if *script == "cyrillic" {
-                cyrillic_vals.insert(tok_name.to_string(), val);
+    for (script_name, text) in scripts {
+        print!("{:<12}", script_name);
+        for t in toks {
+            let start = Instant::now();
+            let n = t.count(text);
+            let elapsed = start.elapsed();
+
+            if script_name == &scripts[0].0 { base.insert(t.name.clone(), n); }
+            print!(" {:>12}", n);
+
+            wtr.write_record(&[
+                lang, script_name, &t.name,
+                &n.to_string(), &text.chars().count().to_string(), &text.len().to_string(),
+            ]).unwrap();
+        }
+        println!();
+    }
+
+    // Percentages
+    if scripts.len() > 1 {
+        for (script_name, text) in scripts.iter().skip(1) {
+            print!("{:<12}", format!("Δ {}", script_name));
+            for t in toks {
+                let n = t.count(text);
+                let b = *base.get(&t.name).unwrap_or(&1);
+                let pct = (n as f64 / b as f64 - 1.0) * 100.0;
+                print!(" {:>+11.1}%", pct);
             }
+            println!();
         }
-        println!();
     }
 
-    println!("\nChange vs Cyrillic:");
-    for script in &["kmu_55", "dstu_a", "dstu_b"] {
-        print!("{:<12}", script);
-        for tok_name in &tok_names {
-            let val = results.iter()
-                .find(|(s, t, _, _, _)| s == *script && t == *tok_name)
-                .map(|(_, _, tokens, _, _)| *tokens)
-                .unwrap_or(0);
-            let base = *cyrillic_vals.get(*tok_name).unwrap_or(&1);
-            let pct = (val as f64 / base as f64 - 1.0) * 100.0;
-            print!(" {:>+13.1}%", pct);
-        }
-        println!();
+    wtr.flush().unwrap();
+}
+
+// ============================================================
+// Main
+// ============================================================
+
+fn main() {
+    let start = Instant::now();
+    let out_dir = Path::new("04_dictionary_benchmark/results");
+    fs::create_dir_all(out_dir).ok();
+
+    println!("Loading tokenizers...");
+    let toks = load_tokenizers();
+    println!("{} tokenizers loaded\n", toks.len());
+
+    // --- Ukrainian ---
+    let uk_raw = fs::read_to_string("03_optimization/data/stress.txt.gz")
+        .or_else(|_| fs::read_to_string("04_dictionary_benchmark/data/stress.txt"))
+        .expect("Ukrainian dictionary not found");
+    let mut uk_words: Vec<String> = uk_raw.lines()
+        .map(|l| strip_stress(l.trim()).to_lowercase())
+        .filter(|w| !w.contains(' ') && w.len() >= 2 && w.chars().all(|c|
+            matches!(c, 'а'..='я' | 'і' | 'ї' | 'є' | 'ґ' | '\'')))
+        .collect();
+    uk_words.sort(); uk_words.dedup();
+    let uk_cyr = uk_words.join(" ");
+    // Use uklatn crate for official Ukrainian romanization (DSTU 9112:2021, KMU 55:2010)
+    let uk_kmu_t = uklatn::encode(&uk_cyr, uklatn::Table::Kmu55);
+    let uk_da_t = uklatn::encode(&uk_cyr, uklatn::Table::Dstu9112A);
+    let uk_db_t = uklatn::encode(&uk_cyr, uklatn::Table::Dstu9112B);
+    println!("Ukrainian: {} words", uk_words.len());
+    bench_lang("ukrainian", &[
+        ("cyrillic", uk_cyr), ("kmu_55", uk_kmu_t),
+        ("dstu_a", uk_da_t), ("dstu_b", uk_db_t),
+    ], &toks, out_dir);
+
+    // --- Serbian ---
+    if let Ok(sr_raw) = fs::read_to_string("04_dictionary_benchmark/data/serbian_latin.txt") {
+        let sr_lat_words: Vec<String> = sr_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
+        let sr_lat = sr_lat_words.join(" ");
+        let sr_cyr: String = sr_lat_words.iter().map(|w| sr_lat_to_cyr(w)).collect::<Vec<_>>().join(" ");
+        println!("\nSerbian: {} words", sr_lat_words.len());
+        bench_lang("serbian", &[("latin", sr_lat), ("cyrillic", sr_cyr)], &toks, out_dir);
     }
 
-    let elapsed = start.elapsed();
-    println!("\nTotal time: {:.1}s", elapsed.as_secs_f64());
+    // --- Kazakh ---
+    if let Ok(kz_raw) = fs::read_to_string("04_dictionary_benchmark/data/kazakh_cyrillic.txt") {
+        let tab = kz_cyr_to_lat();
+        let kz_cyr_words: Vec<String> = kz_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
+        let kz_cyr = kz_cyr_words.join(" ");
+        let kz_lat: String = kz_cyr_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
+        println!("\nKazakh: {} words", kz_cyr_words.len());
+        bench_lang("kazakh", &[("cyrillic", kz_cyr), ("latin", kz_lat)], &toks, out_dir);
+    }
+
+    // --- Azerbaijani ---
+    if Path::new("/tmp/az_expanded.txt").exists() {
+        let tab = az_lat_to_cyr();
+        let az_raw = fs::read_to_string("/tmp/az_expanded.txt").unwrap();
+        let mut az_lat_words: Vec<String> = az_raw.lines()
+            .map(|l| l.trim().to_lowercase())
+            .filter(|w| w.len() >= 2 && w.chars().all(|c| c.is_ascii_lowercase() || "çəğıöşü".contains(c)))
+            .collect();
+        az_lat_words.sort(); az_lat_words.dedup(); az_lat_words.truncate(500_000);
+        let az_lat = az_lat_words.join(" ");
+        let az_cyr: String = az_lat_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
+        println!("\nAzerbaijani: {} words", az_lat_words.len());
+        bench_lang("azerbaijani", &[("latin", az_lat), ("cyrillic", az_cyr)], &toks, out_dir);
+    }
+
+    // --- Uzbek ---
+    if Path::new("/tmp/uz_cyr_expanded.txt").exists() {
+        let tab = uz_cyr_to_lat();
+        let uz_raw = fs::read_to_string("/tmp/uz_cyr_expanded.txt").unwrap();
+        let mut uz_cyr_words: Vec<String> = uz_raw.lines()
+            .map(|l| l.trim().to_lowercase())
+            .filter(|w| w.len() >= 2 && w.chars().all(|c|
+                matches!(c, 'а'..='я' | 'ў' | 'қ' | 'ғ' | 'ҳ' | 'ё')))
+            .collect();
+        uz_cyr_words.sort(); uz_cyr_words.dedup(); uz_cyr_words.truncate(500_000);
+        let uz_cyr = uz_cyr_words.join(" ");
+        let uz_lat: String = uz_cyr_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
+        println!("\nUzbek: {} words", uz_cyr_words.len());
+        bench_lang("uzbek", &[("cyrillic", uz_cyr), ("latin", uz_lat)], &toks, out_dir);
+    }
+
+    // --- Mongolian ---
+    if Path::new("/tmp/mn_expanded.txt").exists() {
+        let tab = mn_cyr_to_lat();
+        let mn_raw = fs::read_to_string("/tmp/mn_expanded.txt").unwrap();
+        let mut mn_cyr_words: Vec<String> = mn_raw.lines()
+            .map(|l| l.trim().to_lowercase())
+            .filter(|w| w.len() >= 2 && w.chars().all(|c|
+                matches!(c, 'а'..='я' | 'ө' | 'ү' | 'ё')))
+            .collect();
+        mn_cyr_words.sort(); mn_cyr_words.dedup(); mn_cyr_words.truncate(500_000);
+        let mn_cyr = mn_cyr_words.join(" ");
+        let mn_lat: String = mn_cyr_words.iter().map(|w| romanize(w, &tab)).collect::<Vec<_>>().join(" ");
+        println!("\nMongolian: {} words", mn_cyr_words.len());
+        bench_lang("mongolian", &[("cyrillic", mn_cyr), ("latin", mn_lat)], &toks, out_dir);
+    }
+
+    println!("\nTotal time: {:.1}s", start.elapsed().as_secs_f64());
 }
