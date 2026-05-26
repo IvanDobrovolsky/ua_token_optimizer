@@ -15,8 +15,8 @@ import sys
 import time
 from pathlib import Path
 
-import anthropic
 import pandas as pd
+from google import genai
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 
@@ -80,24 +80,23 @@ def align_labels(original: str, compressed: str) -> list[int]:
     return labels
 
 
-def compress_with_opus(text: str, client: anthropic.Anthropic) -> str | None:
-    """Send text to Opus for compression."""
+def compress_with_gemini(text: str, client) -> str | None:
+    """Send text to Gemini Flash for compression."""
     try:
-        msg = client.messages.create(
-            model="claude-opus-4-20250514",
-            max_tokens=len(text),
-            messages=[{"role": "user", "content": COMPRESS_PROMPT.format(text=text)}],
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=COMPRESS_PROMPT.format(text=text),
         )
-        return msg.content[0].text.strip()
+        return response.text.strip()
     except Exception as e:
-        print(f"    Opus error: {str(e)[:60]}")
+        print(f"    Gemini error: {str(e)[:60]}")
         return None
 
 
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("ANTHROPIC_API_KEY", open("/etc/secrets/claude").read().strip())
-    client = anthropic.Anthropic()
+    api_key = open("/etc/secrets/aistudio").read().strip()
+    client = genai.Client(api_key=api_key)
 
     # Load texts
     print("Loading BrUK corpus...")
@@ -123,7 +122,7 @@ def main():
         if key in done_ids:
             continue
 
-        compressed = compress_with_opus(t["text"], client)
+        compressed = compress_with_gemini(t["text"], client)
         if compressed is None:
             errors += 1
             if errors > 10:
