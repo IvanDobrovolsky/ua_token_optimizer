@@ -193,11 +193,41 @@ Llama 4 is an outlier: only 1,439 explicit Cyrillic tokens but best efficiency (
 
 Excluding Llama 4: Spearman rho = -0.857, p = 0.007 (highly significant).
 
-### Stage 2: Quality impact (RAG corpus, API calls)
-Only techniques that pass Stage 1 proceed to quality evaluation.
-- Model: Gemini 2.5 Flash (cheapest API)
-- Judge: Claude Opus 4.6 (blind evaluation)
-- Human validators: 2 independent reviewers on 20% subset
+### Why Word-Level Optimization Fails in RAG
+
+Synonym replacement and morphological normalization are architecturally incompatible with RAG. Any word change in the knowledge base shifts the embedding space, breaking query-document alignment.
+
+Empirical proof (progressive word replacement on 45-query RAG benchmark):
+
+| Words replaced | Similarity drop | Wrong top doc |
+|---------------|----------------|---------------|
+| 0% (baseline) | 0.0% | 0/45 (0%) |
+| 5% | -0.4% | 2/45 (4%) |
+| 10% | -4.0% | 4/45 (9%) |
+| 20% | -8.1% | 8/45 (18%) |
+| 50% | -20.0% | 17/45 (38%) |
+
+Word-level optimization could work for direct LLM queries (no RAG), but savings are negligible (1-2%). Since RAG is the dominant architecture for Ukrainian business AI, word-level optimization is impractical.
+
+### LLMLingua-2: Information-Level Compression
+
+LLMLingua-2 (Microsoft, ACL 2024) compresses AFTER retrieval, BEFORE the LLM. Embeddings untouched.
+
+Pipeline: Query → Retriever → Retrieved docs → **LLMLingua** → LLM
+
+Results on Ukrainian RAG: **54.6% token reduction** (45,273 → 20,574 tokens).
+Consistent across all 8 services (51.8-57.4%).
+
+Quality (Opus-judged, blind):
+
+| Model | Baseline | Compressed | Delta |
+|-------|----------|-----------|-------|
+| Gemini 2.5 Flash | 4.84 | 4.75 | **-0.09 (-1.9%)** |
+| GPT-5.4 Mini | 3.98 | 3.89 | **-0.09 (-1.9%)** |
+
+Fluency unchanged (5.0/5.0). First benchmark of prompt compression on Ukrainian.
+
+Cost at 1M queries/month (GPT-5.4): $2,515 → $1,143 = **$1,372/month savings**.
 
 ### Serbian Natural Experiment: Same Language, Two Scripts
 
