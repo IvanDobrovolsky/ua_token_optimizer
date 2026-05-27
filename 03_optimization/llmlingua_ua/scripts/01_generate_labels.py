@@ -1,14 +1,21 @@
 """
 Step 1: Generate compression training data from BrUK corpus.
 
-Uses GPT-4o-mini with index-based labeling — no alignment needed.
-GPT returns INDICES of words to keep, not compressed text.
-Parallel requests with checkpointing.
+Follows LLMLingua-2 paper methodology (ACL 2024):
+- Prompt: "compress so YOU can reconstruct the original"
+- No fixed compression rate — GPT decides per text
+- ONLY remove words, no reorder/change/add
+- Alignment: sliding window with fuzzy (stem) matching
+- Filtering: reject high variation rate + poor alignment
+- Post-filter: force-keep numbers, dates, proper names
+
+Parallel async with checkpointing.
 """
 
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -25,20 +32,18 @@ FINAL = OUTPUT_DIR / "labels.parquet"
 
 MAX_CONCURRENT = 20
 
-INDEX_PROMPT = """Given this Ukrainian text with numbered words:
+# Following LLMLingua-2 paper Figure 2 / Appendix A Figure 9
+COMPRESS_PROMPT = """Compress the given Ukrainian text to short expressions, and such that you (GPT-4) can reconstruct it as close as possible to the original. Unlike the usual text compression, I need you to comply with the 5 conditions below:
+1. You can ONLY remove unimportant words.
+2. Do not reorder the original words.
+3. Do not change the original words.
+4. Do not use abbreviations or emojis.
+5. Do not add new words or symbols.
 
-{numbered_text}
+Text:
+{text}
 
-Return a JSON array of word INDICES (numbers only) that should be KEPT for a compressed version.
-
-Rules:
-- Keep numbers, dates, proper names, technical terms
-- Keep key nouns, verbs that carry essential meaning
-- Remove filler words, redundant adjectives, repeated information
-- Remove unnecessary prepositions, conjunctions, particles
-- Target keeping about 40-60% of words
-
-Return ONLY a JSON array like [0, 3, 5, 8, ...]"""
+Compressed text:"""
 
 
 def load_bruk_texts(max_chars: int = 1500) -> list[dict]:
@@ -60,62 +65,141 @@ def load_bruk_texts(max_chars: int = 1500) -> list[dict]:
     return texts
 
 
-async def label_one(text: str, client: AsyncOpenAI, semaphore: asyncio.Semaphore) -> tuple[list[int], list[int]] | None:
-    """Get keep/drop labels via index-based prompting."""
-    words = text.split()
-    numbered = " ".join(f"[{i}]{w}" for i, w in enumerate(words))
+def normalize_token(tok: str) -> str:
+    """Strip punctuation and lowercase for matching."""
+    return tok.lower().strip(".,;:!?()\"'«»—–-…:;")
 
+
+def align_sliding_window(original: str, compressed: str) -> tuple[list[int], float, float]:
+    """Align using sliding window with stem matching (LLMLingua-2 approach).
+
+    Returns (labels, variation_rate, alignment_quality).
+    """
+    orig_tokens = original.split()
+    comp_tokens = compressed.split()
+
+    orig_norm = [normalize_token(t) for t in orig_tokens]
+    comp_norm = [normalize_token(t) for t in comp_tokens]
+
+    labels = [0] * len(orig_tokens)
+    matched_comp = 0
+    comp_idx = 0
+
+    for i, orig_tok in enumerate(orig_norm):
+        if comp_idx >= len(comp_norm):
+            break
+
+        comp_tok = comp_norm[comp_idx]
+
+        # Exact match
+        if orig_tok == comp_tok:
+            labels[i] = 1
+            comp_idx += 1
+            matched_comp += 1
+            continue
+
+        # Stem match: share first 4+ chars (handles morphological variants)
+        if (len(orig_tok) >= 4 and len(comp_tok) >= 4
+                and orig_tok[:4] == comp_tok[:4]):
+            labels[i] = 1
+            comp_idx += 1
+            matched_comp += 1
+            continue
+
+        # Look ahead in compressed (window of 3) for reordering tolerance
+        for lookahead in range(1, min(4, len(comp_norm) - comp_idx)):
+            if orig_tok == comp_norm[comp_idx + lookahead]:
+                # Skip unmatched compressed tokens
+                comp_idx += lookahead
+                labels[i] = 1
+                comp_idx += 1
+                matched_comp += 1
+                break
+
+    # Variation rate: fraction of compressed tokens NOT matched in original
+    orig_set = set(orig_norm)
+    new_words = sum(1 for t in comp_norm if t not in orig_set and len(t) > 2)
+    variation_rate = new_words / len(comp_norm) if comp_norm else 0
+
+    # Alignment quality: fraction of compressed tokens successfully matched
+    alignment_quality = matched_comp / len(comp_norm) if comp_norm else 0
+
+    return labels, variation_rate, alignment_quality
+
+
+def post_filter_labels(text: str, labels: list[int]) -> list[int]:
+    """Force-keep critical tokens regardless of GPT's decision."""
+    tokens = text.split()
+    result = list(labels)
+
+    for i, tok in enumerate(tokens):
+        clean = normalize_token(tok)
+
+        # Force keep: numbers and dates
+        if re.search(r'\d', clean):
+            result[i] = 1
+
+        # Force keep: quoted text markers
+        if tok in ('«', '»', '"', '"'):
+            result[i] = 1
+
+        # Force keep: capitalized words (likely proper names), unless at sentence start
+        if i > 0 and tok[0].isupper() and len(clean) > 2:
+            result[i] = 1
+
+    return result
+
+
+async def compress_one(text: str, client: AsyncOpenAI, semaphore: asyncio.Semaphore) -> str | None:
     async with semaphore:
         try:
             response = await client.chat.completions.create(
                 model="gpt-4o-mini",
-                messages=[{"role": "user", "content": INDEX_PROMPT.format(numbered_text=numbered)}],
-                max_tokens=len(words) * 4,  # enough for index list
+                messages=[{"role": "user", "content": COMPRESS_PROMPT.format(text=text)}],
+                max_tokens=len(text),
+                temperature=0.0,  # deterministic
                 timeout=30,
             )
-            content = response.choices[0].message.content.strip()
-
-            # Parse JSON array of indices
-            # Handle cases where GPT wraps in ```json ... ```
-            if "```" in content:
-                content = content.split("```")[1]
-                if content.startswith("json"):
-                    content = content[4:]
-
-            indices = set(json.loads(content))
-
-            # Validate: indices must be within range
-            valid_indices = {i for i in indices if 0 <= i < len(words)}
-            labels = [1 if i in valid_indices else 0 for i in range(len(words))]
-
-            return labels
-
-        except (json.JSONDecodeError, ValueError) as e:
-            print(f"    Parse error: {str(e)[:40]}", flush=True)
-            return None
+            return response.choices[0].message.content.strip()
         except Exception as e:
             print(f"    GPT error: {str(e)[:60]}", flush=True)
             return None
 
 
-async def process_batch(texts: list[dict], client: AsyncOpenAI, semaphore: asyncio.Semaphore) -> list[dict]:
-    tasks = [label_one(t["text"], client, semaphore) for t in texts]
+async def process_batch(texts: list[dict], client: AsyncOpenAI, semaphore: asyncio.Semaphore) -> tuple[list[dict], dict]:
+    tasks = [compress_one(t["text"], client, semaphore) for t in texts]
     results = await asyncio.gather(*tasks)
 
     rows = []
-    errors = 0
-    for t, labels in zip(texts, results):
-        if labels is None:
-            errors += 1
+    stats = {"api_error": 0, "high_variation": 0, "low_alignment": 0, "accepted": 0}
+
+    for t, compressed in zip(texts, results):
+        if compressed is None:
+            stats["api_error"] += 1
             continue
+
+        labels, variation_rate, alignment_quality = align_sliding_window(t["text"], compressed)
+
+        # Filter: reject high variation (>5% new words) — per paper
+        if variation_rate > 0.05:
+            stats["high_variation"] += 1
+            continue
+
+        # Filter: reject poor alignment (<60% matched)
+        if alignment_quality < 0.60:
+            stats["low_alignment"] += 1
+            continue
+
+        # Post-filter: force keep numbers, names
+        labels = post_filter_labels(t["text"], labels)
 
         orig_tokens = t["text"].split()
         keep_count = sum(labels)
         compression_rate = 1 - keep_count / len(orig_tokens) if orig_tokens else 0
 
-        # Validate: reject if compression is unreasonable
-        if compression_rate < 0.1 or compression_rate > 0.9:
-            errors += 1
+        # Reject unreasonable compression
+        if compression_rate < 0.05 or compression_rate > 0.85:
+            stats["low_alignment"] += 1
             continue
 
         kept_words = [w for w, l in zip(orig_tokens, labels) if l == 1]
@@ -128,10 +212,13 @@ async def process_batch(texts: list[dict], client: AsyncOpenAI, semaphore: async
             "token_count": len(orig_tokens),
             "keep_count": keep_count,
             "compression_rate": round(compression_rate, 3),
+            "variation_rate": round(variation_rate, 3),
+            "alignment_quality": round(alignment_quality, 3),
             "labels": labels,
         })
+        stats["accepted"] += 1
 
-    return rows, errors
+    return rows, stats
 
 
 async def main():
@@ -143,47 +230,41 @@ async def main():
     texts = load_bruk_texts(max_chars=1500)
     print(f"  {len(texts)} text chunks", flush=True)
 
-    # Load checkpoint
-    done_ids = set()
-    existing_rows = []
+    # Fresh start — delete old checkpoint
     if CHECKPOINT.exists():
-        df_existing = pd.read_parquet(CHECKPOINT)
-        # Only keep if it has the right columns (index-based, not old alignment)
-        if "alignment_quality" not in df_existing.columns and len(df_existing) > 0:
-            existing_rows = df_existing.to_dict("records")
-            done_ids = {(r["source_file"], r["chunk_id"]) for r in existing_rows}
-            print(f"  Resuming from checkpoint: {len(done_ids)} already done", flush=True)
-        else:
-            print("  Old checkpoint format detected, starting fresh", flush=True)
-            CHECKPOINT.unlink()
+        CHECKPOINT.unlink()
+        print("  Deleted old checkpoint (methodology changed)", flush=True)
 
-    remaining = [t for t in texts if (t["source_file"], t["chunk_id"]) not in done_ids]
-    print(f"  Remaining: {len(remaining)} chunks", flush=True)
-    print(f"  Method: index-based labeling (no alignment needed)", flush=True)
+    print(f"  Method: LLMLingua-2 paper approach (reconstruct prompt)", flush=True)
+    print(f"  Post-filter: force-keep numbers, proper names", flush=True)
+    print(f"  Filters: variation<5%, alignment>60%, compression 5-85%", flush=True)
     print(f"  Parallel: {MAX_CONCURRENT} concurrent requests", flush=True)
 
-    all_rows = list(existing_rows)
+    all_rows = []
     total = len(texts)
-    total_errors = 0
+    total_stats = {"api_error": 0, "high_variation": 0, "low_alignment": 0, "accepted": 0}
 
     batch_size = 100
-    for batch_start in range(0, len(remaining), batch_size):
-        batch = remaining[batch_start : batch_start + batch_size]
+    for batch_start in range(0, len(texts), batch_size):
+        batch = texts[batch_start : batch_start + batch_size]
         t0 = time.time()
-        new_rows, errors = await process_batch(batch, client, semaphore)
+        new_rows, stats = await process_batch(batch, client, semaphore)
         elapsed = time.time() - t0
 
         all_rows.extend(new_rows)
-        total_errors += errors
+        for k in total_stats:
+            total_stats[k] += stats[k]
 
         avg_rate = sum(r["compression_rate"] for r in all_rows) / len(all_rows) if all_rows else 0
+        avg_qual = sum(r["alignment_quality"] for r in all_rows) / len(all_rows) if all_rows else 0
         rps = len(batch) / elapsed if elapsed > 0 else 0
-        remaining_count = len(remaining) - batch_start - len(batch)
-        eta = remaining_count / rps / 60 if rps > 0 else 0
+        remaining = total - batch_start - len(batch)
+        eta = remaining / rps / 60 if rps > 0 else 0
 
         print(
-            f"  [{len(all_rows)}/{total}] +{len(new_rows)} ok, {errors} errors | "
-            f"{avg_rate:.1%} compression | {rps:.1f} req/s | ETA {eta:.0f}min",
+            f"  [{len(all_rows)}/{total}] +{stats['accepted']} ok "
+            f"(var:{stats['high_variation']} align:{stats['low_alignment']} err:{stats['api_error']}) | "
+            f"comp:{avg_rate:.0%} qual:{avg_qual:.0%} | {rps:.1f}rps ETA:{eta:.0f}m",
             flush=True,
         )
 
@@ -195,9 +276,11 @@ async def main():
     if CHECKPOINT.exists():
         CHECKPOINT.unlink()
 
-    print(f"\nDone: {len(df)} labeled texts (of {total} attempted)", flush=True)
-    print(f"Errors/rejected: {total_errors}", flush=True)
-    print(f"Average compression rate: {df['compression_rate'].mean():.1%}", flush=True)
+    print(f"\n=== RESULTS ===", flush=True)
+    print(f"Accepted: {len(df)}/{total} ({len(df)/total*100:.1f}%)", flush=True)
+    print(f"Rejected: var={total_stats['high_variation']} align={total_stats['low_alignment']} err={total_stats['api_error']}", flush=True)
+    print(f"Compression: {df['compression_rate'].mean():.1%} avg", flush=True)
+    print(f"Alignment: {df['alignment_quality'].mean():.1%} avg", flush=True)
     print(f"Saved: {FINAL}", flush=True)
 
 
