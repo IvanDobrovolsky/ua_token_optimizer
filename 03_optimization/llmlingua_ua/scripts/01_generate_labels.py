@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
-from google import genai
+from openai import OpenAI
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 
@@ -80,23 +80,24 @@ def align_labels(original: str, compressed: str) -> list[int]:
     return labels
 
 
-def compress_with_gemini(text: str, client) -> str | None:
-    """Send text to Gemini Flash for compression."""
+def compress_with_gpt(text: str, client: OpenAI) -> str | None:
+    """Send text to GPT-4o-mini for compression."""
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=COMPRESS_PROMPT.format(text=text),
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": COMPRESS_PROMPT.format(text=text)}],
+            max_tokens=len(text),
+            timeout=30,
         )
-        return response.text.strip()
+        return response.choices[0].message.content.strip()
     except Exception as e:
-        print(f"    Gemini error: {str(e)[:60]}")
+        print(f"    GPT error: {str(e)[:60]}", flush=True)
         return None
 
 
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    api_key = open("/etc/secrets/aistudio").read().strip()
-    client = genai.Client(api_key=api_key)
+    client = OpenAI(api_key=open("/etc/secrets/openai").read().strip())
 
     # Load texts
     print("Loading BrUK corpus...")
@@ -117,12 +118,13 @@ def main():
     total = len(texts)
     errors = 0
 
+    print(f"  Starting processing...", flush=True)
     for i, t in enumerate(texts):
         key = (t["source_file"], t["chunk_id"])
         if key in done_ids:
             continue
 
-        compressed = compress_with_gemini(t["text"], client)
+        compressed = compress_with_gpt(t["text"], client)
         if compressed is None:
             errors += 1
             if errors > 10:
@@ -146,11 +148,13 @@ def main():
             "labels": labels,
         })
 
-        # Checkpoint every 50
+        # Log every 10, checkpoint every 50
+        if len(rows) % 10 == 0:
+            avg_rate = sum(r["compression_rate"] for r in rows) / len(rows)
+            print(f"  [{len(rows)}/{total}] avg compression: {avg_rate:.1%}", flush=True)
         if len(rows) % 50 == 0:
             pd.DataFrame(rows).to_parquet(CHECKPOINT, index=False)
-            avg_rate = sum(r["compression_rate"] for r in rows) / len(rows)
-            print(f"  [{len(rows)}/{total}] avg compression: {avg_rate:.1%} | saved checkpoint")
+            print(f"    checkpoint saved", flush=True)
 
         # Rate limit
         time.sleep(0.3)
