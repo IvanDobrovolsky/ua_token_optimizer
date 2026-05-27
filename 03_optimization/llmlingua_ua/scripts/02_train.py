@@ -196,7 +196,6 @@ def main():
     print(f"  Train: {len(train_dataset)} | Val: {len(val_dataset)}", flush=True)
 
     # Training args
-    use_mps = device == "mps"
     training_args = TrainingArguments(
         output_dir=str(MODEL_DIR / "checkpoints"),
         num_train_epochs=CONFIG["num_train_epochs"],
@@ -213,7 +212,6 @@ def main():
         logging_steps=50,
         report_to="none",
         use_cpu=(device == "cpu"),
-        use_mps_device=use_mps,
         fp16=False,
         seed=CONFIG["seed"],
         data_seed=CONFIG["seed"],
