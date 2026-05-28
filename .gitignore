@@ -14,3 +14,9 @@ data/sources/
 ua_token_optimizer/profiler/target/
 ua_token_optimizer/profiler/tokenizer_cache/
 04_dictionary_benchmark/target/
+
+# Model weights (too large for git)
+*.safetensors
+*.pt
+*.bin
+03_optimization/llmlingua_ua/model/checkpoints/
