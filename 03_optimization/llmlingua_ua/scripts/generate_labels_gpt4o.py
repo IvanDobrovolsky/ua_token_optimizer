@@ -119,6 +119,16 @@ async def label_corpus(name: str, texts: list[dict], client: AsyncOpenAI,
         items = [{**t, "rate_pct": None} for t in texts]
 
     batch_size = 50
+    checkpoint = output_path.parent / (output_path.stem + "_ckpt.parquet")
+
+    # Resume from checkpoint
+    if checkpoint.exists():
+        prev = pd.read_parquet(checkpoint)
+        all_rows = prev.to_dict("records")
+        done = set(r["original_text"][:100] for r in all_rows)
+        items = [it for it in items if it["text"][:100] not in done]
+        print(f"  Resuming: {len(all_rows)} cached, {len(items)} remaining")
+
     for bi in range(0, len(items), batch_size):
         batch = items[bi:bi + batch_size]
         t0 = time.time()
@@ -136,12 +146,18 @@ async def label_corpus(name: str, texts: list[dict], client: AsyncOpenAI,
                 })
 
         elapsed = time.time() - t0
-        print(f"  [{len(all_rows)}/{len(items)}] {len(batch)/elapsed:.1f} rps", flush=True)
+        remaining = len(items) - bi - len(batch)
+        print(f"  [{len(all_rows)}] +{len(batch)} ({len(batch)/elapsed:.1f} rps) {remaining} left", flush=True)
+
+        # Checkpoint every batch
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(all_rows).to_parquet(checkpoint, index=False)
 
     df = pd.DataFrame(all_rows)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(output_path, index=False)
-    print(f"  Saved {len(df)} labels → {output_path}")
+    if checkpoint.exists():
+        checkpoint.unlink()
+    print(f"  Saved {len(df)} labels -> {output_path}")
     return df
 
 
@@ -161,22 +177,22 @@ async def main():
 
     # BrUK corpus — standard compression (no rate guidance)
     bruk_out = DATA_DIR / "labels_gpt4o_bruk.parquet"
-    if not bruk_out.exists():
+    if bruk_out.exists():
+        print(f"BrUK labels complete: {bruk_out}")
+    else:
         bruk_texts = load_bruk_texts()
         print(f"BrUK: {len(bruk_texts)} chunks")
         await label_corpus("BrUK (GPT-4o)", bruk_texts, client, sem, bruk_out)
-    else:
-        print(f"BrUK labels exist: {bruk_out}")
 
     # RAG KB — multi-rate compression (small corpus, 3 rates each)
     rag_out = DATA_DIR / "labels_gpt4o_rag.parquet"
-    if not rag_out.exists():
+    if rag_out.exists():
+        print(f"RAG labels complete: {rag_out}")
+    else:
         rag_texts = load_rag_texts()
         print(f"RAG KB: {len(rag_texts)} documents")
         await label_corpus("RAG KB (GPT-4o, multi-rate)", rag_texts, client, sem, rag_out,
                            rates=[30, 50, 70])
-    else:
-        print(f"RAG labels exist: {rag_out}")
 
     print("\nDone. Labels ready for training.")
 
