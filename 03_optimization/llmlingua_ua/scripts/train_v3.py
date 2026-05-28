@@ -166,6 +166,8 @@ def load_ukrainian_labels(work_dir: Path, ua_labels_path: str | None) -> pd.Data
     # Try explicit path first
     if ua_labels_path and Path(ua_labels_path).exists():
         df = pd.read_parquet(ua_labels_path)
+        if "original_text" in df.columns:
+            df = df.rename(columns={"original_text": "text"})
         df["source"] = "ukrainian"
         print(f"  Ukrainian labels loaded: {len(df)} samples")
         print(f"  Avg compression: {df['compression_rate'].mean():.1%}")
@@ -421,6 +423,11 @@ def train(args):
     total_drop = df_mixed["labels"].apply(lambda x: len(x) - sum(x)).sum()
     print(f"  Tokens: keep={total_keep:,} ({total_keep/(total_keep+total_drop)*100:.1f}%) "
           f"drop={total_drop:,} ({total_drop/(total_keep+total_drop)*100:.1f}%)")
+
+    # ---- Clean: ensure all texts are strings ----
+    df_mixed = df_mixed[df_mixed["text"].apply(lambda x: isinstance(x, str) and len(x.strip()) > 0)]
+    df_mixed = df_mixed.reset_index(drop=True)
+    print(f"  After cleaning: {len(df_mixed)} samples")
 
     # ---- Split ----
     val_size = max(100, int(len(df_mixed) * CONFIG["val_split"]))
