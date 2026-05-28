@@ -229,6 +229,20 @@ Fluency unchanged (5.0/5.0). First benchmark of prompt compression on Ukrainian.
 
 Cost at 1M queries/month (GPT-5.4): $2,515 → $1,143 = **$1,372/month savings**.
 
+### LLMLingua-UA: Fine-Tuning for Ukrainian (Negative Result)
+
+Fine-tuned XLM-RoBERTa (LLMLingua-2 architecture) on Ukrainian data. Three models trained, none beat generic.
+
+| Model | Training data | Device | Compression | Quality (avg) |
+|-------|--------------|--------|-------------|---------------|
+| Generic LLMLingua-2 | ~150K MeetingBank (English) | — | **50.8%** | 4.84-4.86 |
+| LLMLingua-UA v1 | 5K BrUK (Claude Opus labels) | Metal (MPS) | 44.9% | 4.92 |
+| LLMLingua-UA v2 | 5K BrUK (teacher distillation + focal loss + multi-rate) | RTX 5090 | 46.2% | 4.90 |
+
+**Why fine-tuning failed:** Catastrophic forgetting. Training on Ukrainian-only data (5K samples) overwrote the aggressive compression patterns learned from 150K English samples. The models became more conservative — higher quality but less compression. XLM-RoBERTa's multilingual representations already handle Ukrainian well; the bottleneck was never cross-lingual transfer but compression pattern diversity.
+
+**Implication:** Language-specific fine-tuning of prompt compressors is counterproductive when the base model is already multilingual. The generic LLMLingua-2 generalizes to Ukrainian without adaptation — a useful finding for practitioners.
+
 ### Serbian Natural Experiment: Same Language, Two Scripts
 
 Serbian (2.05M word forms) written in both native scripts — the perfect controlled experiment:
