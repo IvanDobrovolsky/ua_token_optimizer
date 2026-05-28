@@ -231,30 +231,45 @@ Cost at 1M queries/month (GPT-5.4): $2,515 → $1,143 = **$1,372/month savings**
 
 ### LLMLingua-UA: Fine-Tuning for Ukrainian (Negative Result)
 
-Five approaches tested to beat generic LLMLingua-2 on Ukrainian compression. None succeeded.
+Six approaches tested to beat generic LLMLingua-2 on Ukrainian compression. Full 45-query RAG benchmark.
 
-| Model | Training data | Base | Compression | Quality |
-|-------|--------------|------|-------------|---------|
-| Generic LLMLingua-2 | ~150K MeetingBank (GPT-4 labels) | LLMLingua | **50.8%** | 4.84 |
-| v1 | 5K Ukrainian (Claude Opus labels) | LLMLingua | 44.9% | 4.92 |
-| v2 | 5K Ukrainian (teacher distillation + focal loss) | LLMLingua | 46.2% | 4.90 |
-| v3 | 9K MeetingBank + 4K Ukrainian (teacher labels) | LLMLingua | ~42%* | — |
-| v4 | 8K MeetingBank (GPT-4) + 4K Ukrainian (Opus) | XLM-RoBERTa base | ~40%* | — |
-| Rules | Particles, intensifiers, pro-drop, verbose | — | 0.4%** | — |
+| Model | Training data | Alignment | Samples | Compression | Quality |
+|-------|--------------|-----------|---------|-------------|---------|
+| Generic LLMLingua-2 | 5K MeetingBank (GPT-4) | Algorithm 1 (Spacy) | ~5,169 | **50.8%** | 4.84 |
+| v1 | 5K Ukrainian (Opus labels) | crude prefix | 5,054 | 44.9% | 4.92 |
+| v2 | 5K Ukrainian (teacher distill) | crude prefix | 5,054 | 46.2% | 4.90 |
+| v3 | 9K EN + 4K UK (teacher labels) | crude prefix | 13,187 | ~42%* | — |
+| v4 | 8K EN (GPT-4) + 4K UK (Opus) | crude prefix | 13,187 | ~40%* | — |
+| **v5** | **39K EN (GPT-4) + 5K UK (Opus)** | **Algorithm 1 (Spacy EN+UK)** | **37,595** | **46.2%** | TBD |
+| Rules | Particles, intensifiers, pro-drop | — | — | 0.4%** | — |
 
-*Estimated on 3 RAG-style texts. **On business RAG contexts (35% on literary text).
+*Estimated on 3 texts. **On business RAG (35% on literary). All others: full 45-query benchmark.
 
-**Five strategies, same result:** Generic wins.
+**v5 full benchmark by service (45 queries):**
 
-1. **v1 — Ukrainian-only, API labels:** Catastrophic forgetting from 5K samples overwriting 150K MeetingBank patterns.
-2. **v2 — Ukrainian-only, teacher distillation:** Student can't exceed the teacher by learning from teacher's outputs.
-3. **v3 — Mixed data, LLMLingua base:** Prevents forgetting (87.6% accuracy) but teacher-distilled labels limit the ceiling.
-4. **v4 — Mixed data, XLM-RoBERTa base, GPT-4 + Opus labels:** Training from scratch with the same GPT-4 labels Microsoft used. Best metrics (88.3% accuracy) but still ~40% compression vs 50.8%. The gap is in Microsoft's data pipeline and scale, not the starting checkpoint.
-5. **Rule-based post-compression:** Effective on verbose literary Ukrainian (35%) but useless on dense business RAG content (0.4%). Business KB text has no filler to remove.
+| Service | Generic | v5 | Gap |
+|---------|---------|-----|-----|
+| diia | 51.0% | 48.7% | -2.3 |
+| monobank | 48.4% | 47.8% | -0.6 |
+| rozetka | 51.4% | 46.8% | -4.6 |
+| nova_poshta | 52.2% | 47.4% | -4.8 |
+| kyivstar | 50.5% | 45.7% | -4.8 |
+| ukrzaliznytsia | 50.3% | 45.7% | -4.6 |
+| privatbank | 51.4% | 42.5% | -8.9 |
+| lapathoniia | 51.9% | 43.8% | -8.1 |
+| **Average** | **50.8%** | **46.2%** | **-4.6** |
 
-**Root cause:** The generic model's advantage comes from (a) 150K training samples vs our 13K, (b) GPT-4 as labeler vs our teacher distillation, and (c) Microsoft's full data pipeline including segment-level filtering. XLM-RoBERTa's multilingual representations already handle Ukrainian — the bottleneck was never cross-lingual transfer.
+**What each version taught us:**
 
-**Implication for practitioners:** LLMLingua-2 generalizes to non-English languages without fine-tuning. For Cyrillic languages, use the generic model as-is — 54.6% token savings with only -1.9% quality loss.
+1. **v1/v2 — Ukrainian-only training:** Catastrophic forgetting. 5K samples overwrote MeetingBank patterns.
+2. **v3 — Mixed data, teacher labels:** Teacher-distilled labels can't exceed the teacher.
+3. **v4 — From scratch, GPT-4+Opus labels, crude alignment:** Data volume wasn't the bottleneck — alignment quality was. Only 8K MeetingBank labels recovered from crude prefix matching.
+4. **v5 — From scratch, proper Spacy alignment:** 39K MeetingBank labels (4.8x more than v3/v4) from the same 5,169 HuggingFace instances. Proper lemmatization + VR/AG filtering. Closes gap to 4.6 points.
+5. **Rules:** Business RAG text is already maximally dense — no filler to remove.
+
+**Remaining 4.6-point gap:** Generic uses its full `PromptCompressor` pipeline with question-aware scoring and segment-level filtering at inference time. Our v5 uses bare rate-based word selection. The gap is partially in inference methodology, not just model quality.
+
+**Implication for practitioners:** LLMLingua-2 generalizes to Ukrainian without fine-tuning. A bilingual model trained with proper alignment narrows the gap to 4.6 points but doesn't exceed the generic model's full pipeline. For production use, the generic model is the pragmatic choice.
 
 ### Serbian Natural Experiment: Same Language, Two Scripts
 
