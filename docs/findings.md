@@ -231,23 +231,26 @@ Cost at 1M queries/month (GPT-5.4): $2,515 → $1,143 = **$1,372/month savings**
 
 ### LLMLingua-UA: Fine-Tuning for Ukrainian (Negative Result)
 
-Fine-tuned XLM-RoBERTa (LLMLingua-2 architecture) on Ukrainian data. Three models trained, none beat generic.
+Five approaches tested to beat generic LLMLingua-2 on Ukrainian compression. None succeeded.
 
-| Model | Training data | Device | Compression | Quality (avg) |
-|-------|--------------|--------|-------------|---------------|
-| Generic LLMLingua-2 | ~150K MeetingBank (English) | — | **50.8%** | 4.84-4.86 |
-| LLMLingua-UA v1 | 5K BrUK (Claude Opus labels) | Metal (MPS) | 44.9% | 4.92 |
-| LLMLingua-UA v2 | 5K BrUK (teacher distillation + focal loss + multi-rate) | RTX 5090 | 46.2% | 4.90 |
-| LLMLingua-UA v3 | 9K MeetingBank + 4K Ukrainian (mixed, focal loss) | RTX PRO 6000 Blackwell | ~42%* | TBD |
+| Model | Training data | Base | Compression | Quality |
+|-------|--------------|------|-------------|---------|
+| Generic LLMLingua-2 | ~150K MeetingBank (GPT-4 labels) | LLMLingua | **50.8%** | 4.84 |
+| v1 | 5K Ukrainian (Claude Opus labels) | LLMLingua | 44.9% | 4.92 |
+| v2 | 5K Ukrainian (teacher distillation + focal loss) | LLMLingua | 46.2% | 4.90 |
+| v3 | 9K MeetingBank + 4K Ukrainian (teacher labels) | LLMLingua | ~42%* | — |
+| v4 | 8K MeetingBank (GPT-4) + 4K Ukrainian (Opus) | XLM-RoBERTa base | ~40%* | — |
+| Rules | Particles, intensifiers, pro-drop, verbose | — | 0.4%** | — |
 
-*v3 estimate on 3 RAG-style texts; full 45-query benchmark pending.
+*Estimated on 3 RAG-style texts. **On business RAG contexts (35% on literary text).
 
-**Four training strategies, same result:** Generic wins.
+**Five strategies, same result:** Generic wins.
 
-1. **v1 — Ukrainian-only, API labels:** Catastrophic forgetting. Lost compression patterns from 150K MeetingBank.
-2. **v2 — Ukrainian-only, teacher distillation:** Student can't exceed teacher on the same task.
-3. **v3 — Mixed MeetingBank + Ukrainian:** Prevents forgetting (accuracy 87.6% vs v1's 69.7%), but still doesn't beat the original checkpoint that was trained on the full MeetingBank pipeline.
-4. **Rule-based post-compression:** 35% word reduction on literary Ukrainian, but only 0.4% on business RAG contexts (already dense, no filler).
+1. **v1 — Ukrainian-only, API labels:** Catastrophic forgetting from 5K samples overwriting 150K MeetingBank patterns.
+2. **v2 — Ukrainian-only, teacher distillation:** Student can't exceed the teacher by learning from teacher's outputs.
+3. **v3 — Mixed data, LLMLingua base:** Prevents forgetting (87.6% accuracy) but teacher-distilled labels limit the ceiling.
+4. **v4 — Mixed data, XLM-RoBERTa base, GPT-4 + Opus labels:** Training from scratch with the same GPT-4 labels Microsoft used. Best metrics (88.3% accuracy) but still ~40% compression vs 50.8%. The gap is in Microsoft's data pipeline and scale, not the starting checkpoint.
+5. **Rule-based post-compression:** Effective on verbose literary Ukrainian (35%) but useless on dense business RAG content (0.4%). Business KB text has no filler to remove.
 
 **Root cause:** The generic model's advantage comes from (a) 150K training samples vs our 13K, (b) GPT-4 as labeler vs our teacher distillation, and (c) Microsoft's full data pipeline including segment-level filtering. XLM-RoBERTa's multilingual representations already handle Ukrainian — the bottleneck was never cross-lingual transfer.
 
