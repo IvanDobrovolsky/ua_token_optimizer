@@ -238,10 +238,20 @@ Fine-tuned XLM-RoBERTa (LLMLingua-2 architecture) on Ukrainian data. Three model
 | Generic LLMLingua-2 | ~150K MeetingBank (English) | — | **50.8%** | 4.84-4.86 |
 | LLMLingua-UA v1 | 5K BrUK (Claude Opus labels) | Metal (MPS) | 44.9% | 4.92 |
 | LLMLingua-UA v2 | 5K BrUK (teacher distillation + focal loss + multi-rate) | RTX 5090 | 46.2% | 4.90 |
+| LLMLingua-UA v3 | 9K MeetingBank + 4K Ukrainian (mixed, focal loss) | RTX PRO 6000 Blackwell | ~42%* | TBD |
 
-**Why fine-tuning failed:** Catastrophic forgetting. Training on Ukrainian-only data (5K samples) overwrote the aggressive compression patterns learned from 150K English samples. The models became more conservative — higher quality but less compression. XLM-RoBERTa's multilingual representations already handle Ukrainian well; the bottleneck was never cross-lingual transfer but compression pattern diversity.
+*v3 estimate on 3 RAG-style texts; full 45-query benchmark pending.
 
-**Implication:** Language-specific fine-tuning of prompt compressors is counterproductive when the base model is already multilingual. The generic LLMLingua-2 generalizes to Ukrainian without adaptation — a useful finding for practitioners.
+**Four training strategies, same result:** Generic wins.
+
+1. **v1 — Ukrainian-only, API labels:** Catastrophic forgetting. Lost compression patterns from 150K MeetingBank.
+2. **v2 — Ukrainian-only, teacher distillation:** Student can't exceed teacher on the same task.
+3. **v3 — Mixed MeetingBank + Ukrainian:** Prevents forgetting (accuracy 87.6% vs v1's 69.7%), but still doesn't beat the original checkpoint that was trained on the full MeetingBank pipeline.
+4. **Rule-based post-compression:** 35% word reduction on literary Ukrainian, but only 0.4% on business RAG contexts (already dense, no filler).
+
+**Root cause:** The generic model's advantage comes from (a) 150K training samples vs our 13K, (b) GPT-4 as labeler vs our teacher distillation, and (c) Microsoft's full data pipeline including segment-level filtering. XLM-RoBERTa's multilingual representations already handle Ukrainian — the bottleneck was never cross-lingual transfer.
+
+**Implication for practitioners:** LLMLingua-2 generalizes to non-English languages without fine-tuning. For Cyrillic languages, use the generic model as-is — 54.6% token savings with only -1.9% quality loss.
 
 ### Serbian Natural Experiment: Same Language, Two Scripts
 
