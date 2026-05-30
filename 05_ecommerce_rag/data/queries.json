@@ -1,0 +1,360 @@
+[
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598)?",
+    "en": "How much does Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598) cost?",
+    "expected_answer": "17199 грн",
+    "product_id": 548859423,
+    "translit": "Skilky koshtuye Pylosos bezmishkovyi z akvafiltrom Thomas DryBOX Amfibia Pet (788598)?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Акумуляторний пилосос Electrolux EERC75DB?",
+    "en": "How much does Акумуляторний пилосос Electrolux EERC75DB cost?",
+    "expected_answer": "4888 грн",
+    "product_id": 333258310,
+    "translit": "Skilky koshtuye Akumulyatornyi pylosos Electrolux EERC75DB?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка Deerma Stick Vacuum Cleaner Cord Gray (Міжнародна версія) (DX700S)?",
+    "en": "How much does Пилосос без мішка Deerma Stick Vacuum Cleaner Cord Gray (Міжнародна версія) (DX700S) cost?",
+    "expected_answer": "1699 грн",
+    "product_id": 256026716,
+    "translit": "Skilky koshtuye Pylosos bez mishka Deerma Stick Vacuum Cleaner Cord Gray (Mizhnarodna versiya) (DX700S)?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка BOSCH BGS05A220?",
+    "en": "How much does Пилосос без мішка BOSCH BGS05A220 cost?",
+    "expected_answer": "3799 грн",
+    "product_id": 35013239,
+    "translit": "Skilky koshtuye Pylosos bez mishka BOSCH BGS05A220?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка BOSCH BGC05AAA1?",
+    "en": "How much does Пилосос без мішка BOSCH BGC05AAA1 cost?",
+    "expected_answer": "3799 грн",
+    "product_id": 35068047,
+    "translit": "Skilky koshtuye Pylosos bez mishka BOSCH BGC05AAA1?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка Rowenta Compact Power Cyclonic RO3786EA 3AAA Ecomotor?",
+    "en": "How much does Пилосос без мішка Rowenta Compact Power Cyclonic RO3786EA 3AAA Ecomotor cost?",
+    "expected_answer": "4499 грн",
+    "product_id": 12275348,
+    "translit": "Skilky koshtuye Pylosos bez mishka Rowenta Compact Power Cyclonic RO3786EA 3AAA Ecomotor?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Робот-пилосос Roborock Qrevo 5AE Black?",
+    "en": "How much does Робот-пилосос Roborock Qrevo 5AE Black cost?",
+    "expected_answer": "22999 грн",
+    "product_id": 506402474,
+    "translit": "Skilky koshtuye Robot-pylosos Roborock Qrevo 5AE Black?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка SAMSUNG VCC45W0S3R/UK?",
+    "en": "How much does Пилосос без мішка SAMSUNG VCC45W0S3R/UK cost?",
+    "expected_answer": "3299 грн",
+    "product_id": 240660139,
+    "translit": "Skilky koshtuye Pylosos bez mishka SAMSUNG VCC45W0S3R/UK?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос акумуляторний Electrolux EERC75DB?",
+    "en": "How much does Пилосос акумуляторний Electrolux EERC75DB cost?",
+    "expected_answer": "6091 грн",
+    "product_id": 439327409,
+    "translit": "Skilky koshtuye Pylosos akumulyatornyi Electrolux EERC75DB?"
+  },
+  {
+    "type": "price_lookup",
+    "category": "vacuum_cleaners",
+    "uk": "Скільки коштує Пилосос без мішка Electrolux EL31C2OG?",
+    "en": "How much does Пилосос без мішка Electrolux EL31C2OG cost?",
+    "expected_answer": "3499 грн",
+    "product_id": 486488264,
+    "translit": "Skilky koshtuye Pylosos bez mishka Electrolux EL31C2OG?"
+  },
+  {
+    "type": "top_n_rating",
+    "category": "vacuum_cleaners",
+    "uk": "Які 3 найкращі товари в категорії vacuum_cleaners за відгуками покупців?",
+    "en": "What are the top 3 best-rated products in vacuum_cleaners category based on customer reviews?",
+    "expected_answer": [
+      {
+        "title": "Робот-пилосос миючий Dreame Bot D20 Ultra (RLD31SE)",
+        "rating": 4.9,
+        "reviews": 24,
+        "price": 19999
+      },
+      {
+        "title": "Пилосос без мішка Electrolux EL31C2OG",
+        "rating": 4.9,
+        "reviews": 226,
+        "price": 3499
+      },
+      {
+        "title": "Робот-пилосос миючий Dreame Bot D20 Ultra (RLD31SE)",
+        "rating": 4.9,
+        "reviews": 24,
+        "price": 19999
+      }
+    ],
+    "translit": "YAki 3 naikrashchi tovary v katehoriyi vacuum_cleaners za vidhukamy pokuptsiv?"
+  },
+  {
+    "type": "top_n_rating",
+    "category": "smartphones",
+    "uk": "Які 3 найкращі товари в категорії smartphones за відгуками покупців?",
+    "en": "What are the top 3 best-rated products in smartphones category based on customer reviews?",
+    "expected_answer": [
+      {
+        "title": "Мобільний телефон Samsung Galaxy S26 Ultra 12/512GB Sky Blue (SM-S948BLBGEUC)",
+        "rating": 4.9,
+        "reviews": 150,
+        "price": 70999
+      },
+      {
+        "title": "Мобільний телефон Samsung Galaxy S26 Ultra 12/512GB Sky Blue (SM-S948BLBGEUC)",
+        "rating": 4.9,
+        "reviews": 150,
+        "price": 70999
+      },
+      {
+        "title": "Мобільний телефон Samsung Galaxy S26 Ultra 12/512GB White (SM-S948BZWGEUC)",
+        "rating": 4.9,
+        "reviews": 150,
+        "price": 70999
+      }
+    ],
+    "translit": "YAki 3 naikrashchi tovary v katehoriyi smartphones za vidhukamy pokuptsiv?"
+  },
+  {
+    "type": "top_n_rating",
+    "category": "laptops",
+    "uk": "Які 3 найкращі товари в категорії laptops за відгуками покупців?",
+    "en": "What are the top 3 best-rated products in laptops category based on customer reviews?",
+    "expected_answer": [
+      {
+        "title": "Ноутбук ASUS TUF Gaming F17 FX707VJB-HX063 (90NR0MY5-M002H0) Mecha Gray / 17.3\" IPS 144 Гц / Intel Core 5 210H / RAM 16 ГБ / SSD 512 ГБ / RTX 3050, 6 ГБ / Зарядка по USB",
+        "rating": 5.0,
+        "reviews": 25,
+        "price": 50999
+      },
+      {
+        "title": "Ноутбук ASUS TUF Gaming F17 FX707VJB-HX063 (90NR0MY5-M002H0) Mecha Gray / 17.3\" IPS 144 Гц / Intel Core 5 210H / RAM 16 ГБ / SSD 512 ГБ / RTX 3050, 6 ГБ / Зарядка по USB",
+        "rating": 5.0,
+        "reviews": 25,
+        "price": 50999
+      },
+      {
+        "title": "Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)",
+        "rating": 4.8,
+        "reviews": 54,
+        "price": 69999
+      }
+    ],
+    "translit": "YAki 3 naikrashchi tovary v katehoriyi laptops za vidhukamy pokuptsiv?"
+  },
+  {
+    "type": "top_n_rating",
+    "category": "tvs",
+    "uk": "Які 3 найкращі товари в категорії tvs за відгуками покупців?",
+    "en": "What are the top 3 best-rated products in tvs category based on customer reviews?",
+    "expected_answer": [
+      {
+        "title": "Телевізор Ergo 40\" 40JFS6800",
+        "rating": 4.8,
+        "reviews": 21,
+        "price": 9499
+      },
+      {
+        "title": "Телевізор Ergo 40\" 40JFS6800",
+        "rating": 4.8,
+        "reviews": 21,
+        "price": 9499
+      },
+      {
+        "title": "Телевізор Samsung QLED 55\" QE55Q7FAAUXUA",
+        "rating": 4.6,
+        "reviews": 34,
+        "price": 26999
+      }
+    ],
+    "translit": "YAki 3 naikrashchi tovary v katehoriyi tvs za vidhukamy pokuptsiv?"
+  },
+  {
+    "type": "budget_filter",
+    "category": "vacuum_cleaners",
+    "uk": "Порекомендуй товар в категорії vacuum_cleaners до 10000 грн з хорошими відгуками",
+    "en": "Recommend a product in vacuum_cleaners category under 10000 UAH with good reviews",
+    "expected_answer": [
+      {
+        "title": "Електрична швабра Philips OneUp серії 5000 XV5113/01",
+        "price": 8499,
+        "rating": 5.0
+      },
+      {
+        "title": "Електрична швабра Philips OneUp серії 5000 XV5113/01",
+        "price": 8499,
+        "rating": 5.0
+      },
+      {
+        "title": "Пилосос без мішка Electrolux EL31C2OG",
+        "price": 3499,
+        "rating": 4.9
+      }
+    ],
+    "translit": "Porekomendui tovar v katehoriyi vacuum_cleaners do 10000 hrn z khoroshymy vidhukamy"
+  },
+  {
+    "type": "budget_filter",
+    "category": "smartphones",
+    "uk": "Порекомендуй товар в категорії smartphones до 10000 грн з хорошими відгуками",
+    "en": "Recommend a product in smartphones category under 10000 UAH with good reviews",
+    "expected_answer": [
+      {
+        "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Black (1183675)",
+        "price": 9499,
+        "rating": 4.8
+      },
+      {
+        "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Purple (1183677)",
+        "price": 9499,
+        "rating": 4.8
+      },
+      {
+        "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Black (1183675)",
+        "price": 9499,
+        "rating": 4.8
+      }
+    ],
+    "translit": "Porekomendui tovar v katehoriyi smartphones do 10000 hrn z khoroshymy vidhukamy"
+  },
+  {
+    "type": "budget_filter",
+    "category": "tvs",
+    "uk": "Порекомендуй товар в категорії tvs до 10000 грн з хорошими відгуками",
+    "en": "Recommend a product in tvs category under 10000 UAH with good reviews",
+    "expected_answer": [
+      {
+        "title": "Телевізор Ergo QLED 32'' 32JHQ7500",
+        "price": 6799,
+        "rating": 5.0
+      },
+      {
+        "title": "Телевізор Ergo QLED 32'' 32JHQ7500",
+        "price": 6799,
+        "rating": 5.0
+      },
+      {
+        "title": "Телевізор Ergo QLED 40'' 40JFQ7500",
+        "price": 9999,
+        "rating": 4.9
+      }
+    ],
+    "translit": "Porekomendui tovar v katehoriyi tvs do 10000 hrn z khoroshymy vidhukamy"
+  },
+  {
+    "type": "comparison",
+    "category": "vacuum_cleaners",
+    "uk": "Порівняй Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598) та Робот-пилосос з вологим прибиранням DYXON MEGAVAC 1200S Wet Clean White — що краще за відгуками?",
+    "en": "Compare Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598) and Робот-пилосос з вологим прибиранням DYXON MEGAVAC 1200S Wet Clean White — which is better rated?",
+    "expected_answer": {
+      "product_1": {
+        "title": "Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598)",
+        "rating": 4.7,
+        "reviews": 253,
+        "price": 17199
+      },
+      "product_2": {
+        "title": "Робот-пилосос з вологим прибиранням DYXON MEGAVAC 1200S Wet Clean White",
+        "rating": 3.9,
+        "reviews": 57,
+        "price": 1199
+      },
+      "winner": "Пилосос безмішковий з аквафільтром Thomas DryBOX Amfibia Pet (788598)"
+    },
+    "translit": "Porivnyai Pylosos bezmishkovyi z akvafiltrom Thomas DryBOX Amfibia Pet (788598) ta Robot-pylosos z volohym prybyrannyam DYXON MEGAVAC 1200S Wet Clean White — shcho krashche za vidhukamy?"
+  },
+  {
+    "type": "comparison",
+    "category": "smartphones",
+    "uk": "Порівняй Мобільний телефон Apple iPhone 17 Pro Max 1TB Deep Blue (MFYX4AF/A) та Мобільний телефон Apple iPhone 15 128GB Blue (MTP43RX/A) — що краще за відгуками?",
+    "en": "Compare Мобільний телефон Apple iPhone 17 Pro Max 1TB Deep Blue (MFYX4AF/A) and Мобільний телефон Apple iPhone 15 128GB Blue (MTP43RX/A) — which is better rated?",
+    "expected_answer": {
+      "product_1": {
+        "title": "Мобільний телефон Apple iPhone 17 Pro Max 1TB Deep Blue (MFYX4AF/A)",
+        "rating": 4.8,
+        "reviews": 218,
+        "price": 89999
+      },
+      "product_2": {
+        "title": "Мобільний телефон Apple iPhone 15 128GB Blue (MTP43RX/A)",
+        "rating": 4.7,
+        "reviews": 191,
+        "price": 32999
+      },
+      "winner": "Мобільний телефон Apple iPhone 17 Pro Max 1TB Deep Blue (MFYX4AF/A)"
+    },
+    "translit": "Porivnyai Mobilnyi telefon Apple iPhone 17 Pro Max 1TB Deep Blue (MFYX4AF/A) ta Mobilnyi telefon Apple iPhone 15 128GB Blue (MTP43RX/A) — shcho krashche za vidhukamy?"
+  },
+  {
+    "type": "comparison",
+    "category": "laptops",
+    "uk": "Порівняй Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) та Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) — що краще за відгуками?",
+    "en": "Compare Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) and Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) — which is better rated?",
+    "expected_answer": {
+      "product_1": {
+        "title": "Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)",
+        "rating": 4.8,
+        "reviews": 54,
+        "price": 69999
+      },
+      "product_2": {
+        "title": "Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)",
+        "rating": 4.8,
+        "reviews": 54,
+        "price": 69999
+      },
+      "winner": "Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)"
+    },
+    "translit": "Porivnyai Noutbuk ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Hts / Intel Core i7-14650HX / RAM 16 HB / SSD 1 TB / GeForce RTX 5060, 8 HB (TDP 115 Vt) ta Noutbuk ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Hts / Intel Core i7-14650HX / RAM 16 HB / SSD 1 TB / GeForce RTX 5060, 8 HB (TDP 115 Vt) — shcho krashche za vidhukamy?"
+  },
+  {
+    "type": "comparison",
+    "category": "tvs",
+    "uk": "Порівняй Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME) та Телевізор Ergo QLED 60\" 60JUQ7500 — що краще за відгуками?",
+    "en": "Compare Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME) and Телевізор Ergo QLED 60\" 60JUQ7500 — which is better rated?",
+    "expected_answer": {
+      "product_1": {
+        "title": "Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME)",
+        "rating": 4.5,
+        "reviews": 355,
+        "price": 5999
+      },
+      "product_2": {
+        "title": "Телевізор Ergo QLED 60\" 60JUQ7500",
+        "rating": 4.4,
+        "reviews": 187,
+        "price": 18499
+      },
+      "winner": "Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME)"
+    },
+    "translit": "Porivnyai Televizor Xiaomi TV A Pro 32\" (L32M8-A2ME) ta Televizor Ergo QLED 60\" 60JUQ7500 — shcho krashche za vidhukamy?"
+  }
+]
