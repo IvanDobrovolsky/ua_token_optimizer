@@ -159,7 +159,7 @@ def main():
                 "language": lang_key,
                 "query_text": query_text,
                 "context_length_chars": len(context),
-                "expected_answer": json.dumps(q["expected_answer"], ensure_ascii=False)[:200],
+                "expected_answer": json.dumps(q.get("expected_answer", q.get("expected", "")), ensure_ascii=False)[:200],
             }
 
             # Add token counts
