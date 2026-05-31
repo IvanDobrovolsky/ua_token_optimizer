@@ -1,0 +1,13 @@
+language,script,tokenizer,tokens,chars,bytes
+azerbaijani,latin,o200k_base,3768268,10821489,12681932
+azerbaijani,latin,llama4,3860328,10821489,12681932
+azerbaijani,latin,gemma4,4152447,10821489,12681932
+azerbaijani,latin,qwen3.5,4218362,10821489,12681932
+azerbaijani,latin,mistral,4036186,10821489,12681932
+azerbaijani,latin,grok,5376541,10821489,12681932
+azerbaijani,cyrillic,o200k_base,4581325,10821489,20841376
+azerbaijani,cyrillic,llama4,5285027,10821489,20841376
+azerbaijani,cyrillic,gemma4,4992580,10821489,20841376
+azerbaijani,cyrillic,qwen3.5,5874700,10821489,20841376
+azerbaijani,cyrillic,mistral,5426282,10821489,20841376
+azerbaijani,cyrillic,grok,8048693,10821489,20841376
