@@ -1,0 +1,13 @@
+language,script,tokenizer,tokens,chars,bytes
+moldovan,latin,o200k_base,6296684,19139420,20219286
+moldovan,latin,llama4,6011194,19139420,20219286
+moldovan,latin,gemma4,6075811,19139420,20219286
+moldovan,latin,qwen3.5,6272278,19139420,20219286
+moldovan,latin,mistral,6432550,19139420,20219286
+moldovan,latin,grok,6775789,19139420,20219286
+moldovan,cyrillic,o200k_base,8006691,19126324,36697289
+moldovan,cyrillic,llama4,7873571,19126324,36697289
+moldovan,cyrillic,gemma4,8091537,19126324,36697289
+moldovan,cyrillic,qwen3.5,8411310,19126324,36697289
+moldovan,cyrillic,mistral,8473146,19126324,36697289
+moldovan,cyrillic,grok,9469093,19126324,36697289

@@ -10,13 +10,14 @@ build/
 01_tokenizer_benchmark/data/bruk/
 01_tokenizer_benchmark/data/brown_en/
 data/sources/
-03_optimization/data/
+04_optimization/data/
 ua_token_optimizer/profiler/target/
 ua_token_optimizer/profiler/tokenizer_cache/
-04_dictionary_benchmark/target/
+02_dictionary_benchmark/target/
 
 # Model weights (too large for git)
 *.safetensors
 *.pt
 *.bin
-03_optimization/llmlingua_ua/model/checkpoints/
+04_optimization/llmlingua_ua/model/checkpoints/
+04_optimization/llmlingua_ua/model/llmlingua-ua*/

@@ -6,7 +6,6 @@ Benchmark, analyze, and optimize LLM tokenization costs for Ukrainian-language a
 
 ```
 01_tokenizer_benchmark/   Replicates Maksymenko & Turuta (2025) on BrUK corpus, extended to 2026 models
-02_rag_cost_study/        Real-world RAG cost measurement across 9 Ukrainian services
 03_optimization/          Token reduction techniques (prompt compression, preprocessing, routing)
 ua_token_optimizer/       Shared library (tokenizer loading, retrieval, optimizer)
 ```
