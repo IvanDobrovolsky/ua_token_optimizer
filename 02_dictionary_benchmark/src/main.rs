@@ -218,7 +218,7 @@ fn bench_lang(
 
 fn main() {
     let start = Instant::now();
-    let out_dir = Path::new("04_dictionary_benchmark/results");
+    let out_dir = Path::new("02_dictionary_benchmark/results");
     fs::create_dir_all(out_dir).ok();
 
     println!("Loading tokenizers...");
@@ -226,8 +226,8 @@ fn main() {
     println!("{} tokenizers loaded\n", toks.len());
 
     // --- Ukrainian ---
-    let uk_raw = fs::read_to_string("03_optimization/data/stress.txt.gz")
-        .or_else(|_| fs::read_to_string("04_dictionary_benchmark/data/stress.txt"))
+    let uk_raw = fs::read_to_string("04_optimization/data/stress.txt.gz")
+        .or_else(|_| fs::read_to_string("02_dictionary_benchmark/data/stress.txt"))
         .expect("Ukrainian dictionary not found");
     let mut uk_words: Vec<String> = uk_raw.lines()
         .map(|l| strip_stress(l.trim()).to_lowercase())
@@ -247,7 +247,7 @@ fn main() {
     ], &toks, out_dir);
 
     // --- Serbian ---
-    if let Ok(sr_raw) = fs::read_to_string("04_dictionary_benchmark/data/serbian_latin.txt") {
+    if let Ok(sr_raw) = fs::read_to_string("02_dictionary_benchmark/data/serbian_latin.txt") {
         let sr_lat_words: Vec<String> = sr_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
         let sr_lat = sr_lat_words.join(" ");
         let sr_cyr: String = sr_lat_words.iter().map(|w| sr_lat_to_cyr(w)).collect::<Vec<_>>().join(" ");
@@ -256,7 +256,7 @@ fn main() {
     }
 
     // --- Kazakh ---
-    if let Ok(kz_raw) = fs::read_to_string("04_dictionary_benchmark/data/kazakh_cyrillic.txt") {
+    if let Ok(kz_raw) = fs::read_to_string("02_dictionary_benchmark/data/kazakh_cyrillic.txt") {
         let tab = kz_cyr_to_lat();
         let kz_cyr_words: Vec<String> = kz_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
         let kz_cyr = kz_cyr_words.join(" ");
@@ -266,7 +266,7 @@ fn main() {
     }
 
     // --- Azerbaijani (full, no truncation) ---
-    if let Ok(az_raw) = fs::read_to_string("04_dictionary_benchmark/data/azerbaijani_latin.txt") {
+    if let Ok(az_raw) = fs::read_to_string("02_dictionary_benchmark/data/azerbaijani_latin.txt") {
         let tab = az_lat_to_cyr();
         let az_lat_words: Vec<String> = az_raw.lines()
             .map(|l| l.trim().to_lowercase())
@@ -279,11 +279,11 @@ fn main() {
     }
 
     // --- Moldovan/Romanian (full, no truncation) ---
-    if let Ok(md_raw) = fs::read_to_string("04_dictionary_benchmark/data/moldovan_latin_full.txt") {
+    if let Ok(md_raw) = fs::read_to_string("02_dictionary_benchmark/data/moldovan_latin_full.txt") {
         let tab = az_lat_to_cyr(); // reuse romanize fn with custom table below
         // Moldovan needs its own Cyrillic conversion done in the data prep step
         // Load pre-converted Cyrillic
-        if let Ok(md_cyr_raw) = fs::read_to_string("04_dictionary_benchmark/data/moldovan_cyrillic.txt") {
+        if let Ok(md_cyr_raw) = fs::read_to_string("02_dictionary_benchmark/data/moldovan_cyrillic.txt") {
             let md_lat_words: Vec<String> = md_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
             let md_cyr_words: Vec<String> = md_cyr_raw.lines().map(|l| l.trim().to_lowercase()).filter(|w| w.len() >= 2).collect();
             let count = md_lat_words.len().min(md_cyr_words.len());
