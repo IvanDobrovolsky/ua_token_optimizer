@@ -1,23 +1,32 @@
+# Python
 venv/
+.venv/
 __pycache__/
 *.pyc
-.env
 *.egg-info/
 dist/
 build/
+.env
 
-# Corpora fetched at runtime
+# Data fetched at runtime
 01_tokenizer_benchmark/data/bruk/
 01_tokenizer_benchmark/data/brown_en/
 data/sources/
-04_optimization/data/
+
+# Rust build artifacts
+02_dictionary_benchmark/target/
 ua_token_optimizer/profiler/target/
 ua_token_optimizer/profiler/tokenizer_cache/
-02_dictionary_benchmark/target/
+target/
 
 # Model weights (too large for git)
 *.safetensors
 *.pt
 *.bin
-04_optimization/llmlingua_ua/model/checkpoints/
-04_optimization/llmlingua_ua/model/llmlingua-ua*/
+04_optimization/llmlingua_ua/model/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
