@@ -1,0 +1,17 @@
+{
+  "balanced_200k": {
+    "mean": 1.2953,
+    "ci_lo": 1.2699,
+    "ci_hi": 1.3206
+  },
+  "o200k_production": {
+    "mean": 2.2166,
+    "ci_lo": 2.1763,
+    "ci_hi": 2.2578
+  },
+  "paired_bootstrap": {
+    "n_boot": 10000,
+    "p_value_upper_bound": 0.0,
+    "mean_improvement_tokens_per_word": 0.7344
+  }
+}

@@ -7,17 +7,17 @@ Measuring and mitigating the tokenization overhead for Ukrainian AI systems.
 ```
 01_tokenizer_benchmark/   BrUK corpus (1.34M words), 9 tokenizers, Maksymenko & Turuta (2025) replication
 02_dictionary_benchmark/  5 languages (8.4M words), Rust benchmark, script tax = training data
-03_ecommerce_rag/         2,150 Rozetka products, 191 queries, deterministic accuracy evaluation
+03_ecommerce_rag/         1,536 Rozetka products, 145 queries, deterministic accuracy evaluation
 04_optimization/          LLMLingua-2 compression, training attempts (v1-v6), tokenizer surgery
 ```
 
 ## Key Findings
 
-- Ukrainian text costs 30–141% more tokens than English depending on tokenizer
+- Ukrainian text costs 68–121% more tokens than English on modern tokenizers (up to 220% on cl100k)
 - Romanization (Latin script) increases cost by 2–19% on modern tokenizers
 - Prompt compression (LLMLingua-2) saves 47–49% with no factual accuracy loss
-- A balanced BPE tokenizer reduces the overhead from 2.25× to 1.32× at same vocab size
-- Compressed Ukrainian costs 12–34% less than uncompressed English
+- A balanced BPE tokenizer reduces the overhead from 2.22× to 1.30× at same vocab size
+- Compressed Ukrainian reaches parity with uncompressed English on most tokenizers
 
 ## Shared Utilities
 

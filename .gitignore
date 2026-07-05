@@ -30,3 +30,6 @@ target/
 .vscode/
 *.swp
 .DS_Store
+
+# Large data files
+04_optimization/data/

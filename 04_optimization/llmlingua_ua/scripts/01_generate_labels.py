@@ -223,7 +223,7 @@ async def process_batch(texts: list[dict], client: AsyncOpenAI, semaphore: async
 
 async def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    client = AsyncOpenAI(api_key=open("/etc/secrets/openai").read().strip())
+    client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
     semaphore = asyncio.Semaphore(MAX_CONCURRENT)
 
     print("Loading BrUK corpus...", flush=True)
