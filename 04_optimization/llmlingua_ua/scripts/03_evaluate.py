@@ -78,8 +78,8 @@ def compress_with_model(text: str, model, tokenizer, rate: float = 0.5) -> str:
 
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("ANTHROPIC_API_KEY", open("/etc/secrets/claude").read().strip())
-    os.environ.setdefault("GOOGLE_API_KEY", open("/etc/secrets/aistudio").read().strip())
+    os.environ.setdefault("ANTHROPIC_API_KEY", os.environ.get("ANTHROPIC_API_KEY", ""))
+    os.environ.setdefault("GOOGLE_API_KEY", os.environ.get("GOOGLE_API_KEY", ""))
 
     print("Loading models...")
     # LLMLingua-UA (our fine-tuned)

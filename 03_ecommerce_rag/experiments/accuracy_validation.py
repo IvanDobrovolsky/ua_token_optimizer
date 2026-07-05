@@ -96,7 +96,7 @@ def main():
 
     df.to_parquet(RESULTS_DIR / "accuracy_validation.parquet", index=False)
 
-    # ── Step 2: End-to-end LLM validation (price queries only) ──
+    # ── Step 2: End-to-end LLM validation (ALL retrievable queries) ──
     api_key = os.environ.get("GOOGLE_API_KEY", "")
     if not api_key and Path("/etc/secrets/aistudio").exists():
         api_key = open("/etc/secrets/aistudio").read().strip()
@@ -108,22 +108,57 @@ def main():
     from google import genai
     client = genai.Client(api_key=api_key)
 
-    price_queries = [q for q in queries if q["type"] == "price"]
+    # Use string-matching results to find retrievable queries
+    retrievable = df[df["orig"]]
+    retrievable_ids = set(retrievable["query_id"].tolist())
+    test_queries = [(qi, q) for qi, q in enumerate(queries) if qi in retrievable_ids]
+
     print(f"\n{'=' * 60}")
-    print(f"Step 2: End-to-end LLM validation ({len(price_queries)} price queries)")
+    print(f"Step 2: End-to-end LLM validation ({len(test_queries)} retrievable queries)")
     print(f"{'=' * 60}")
 
-    llm_results = []
-    for qi, q in enumerate(price_queries):
-        expected_price = str(q["expected"]["price"])
+    # Build type-specific prompts and checks
+    def build_prompt_suffix(q):
+        qtype = q["type"]
+        if qtype in ("price", "cheapest", "expensive"):
+            return f"Запитання: {q['uk']}\nВідповідай коротко, вкажи точну ціну."
+        elif qtype == "compare":
+            return f"Запитання: {q['uk']}\nВідповідай коротко, вкажи рейтинги обох товарів."
+        elif qtype == "brand":
+            return f"Запитання: {q['uk']}\nВідповідай коротко, вкажи бренд та кількість."
+        elif qtype == "budget":
+            return f"Запитання: {q['uk']}\nВідповідай коротко, вкажи товари з цінами."
+        elif qtype == "top3":
+            return f"Запитання: {q['uk']}\nВідповідай коротко, вкажи 3 товари з цінами."
+        return f"Запитання: {q['uk']}\nВідповідай коротко."
 
+    def check_answer(q, response_text):
+        exp = q["expected"]
+        qtype = q["type"]
+        text = response_text.lower() if response_text else ""
+        if qtype in ("price", "cheapest", "expensive"):
+            return str(exp["price"]) in text
+        elif qtype == "compare":
+            p1 = str(exp.get("p1_rating", ""))
+            p2 = str(exp.get("p2_rating", ""))
+            return p1 in text and p2 in text
+        elif qtype == "brand":
+            return exp["brand"].lower() in text
+        elif qtype == "budget":
+            prices = [str(p["price"]) for p in exp]
+            return any(p in text for p in prices)
+        elif qtype == "top3":
+            prices = [str(p["price"]) for p in exp]
+            return sum(1 for p in prices if p in text) == len(prices)
+        return False
+
+    llm_results = []
+    for i, (qi, q) in enumerate(test_queries):
+        tk = TOP_K.get(q["type"], 10)
         q_emb = emb_model.encode([q["uk"]])
         scores = cosine_similarity(q_emb, kb_emb)[0]
-        top_idx = np.argsort(scores)[-5:][::-1]
-        context = "\n\n".join(f"[Товар {i+1}]\n{kb.iloc[idx]['text']}" for i, idx in enumerate(top_idx))
-
-        if expected_price not in context:
-            continue  # retrieval miss
+        top_idx = np.argsort(scores)[-tk:][::-1]
+        context = "\n\n".join(f"[Товар {j+1}]\n{kb.iloc[idx]['text']}" for j, idx in enumerate(top_idx))
 
         try:
             comp = compressor.compress_prompt(context=[context], rate=0.5)
@@ -131,24 +166,27 @@ def main():
         except:
             continue
 
-        prompt_raw = f"{context}\n\nЗапитання: {q['uk']}\nВідповідай коротко, вкажи точну ціну."
-        prompt_comp = f"{compressed}\n\nЗапитання: {q['uk']}\nВідповідай коротко, вкажи точну ціну."
+        suffix = build_prompt_suffix(q)
+        prompt_raw = f"{context}\n\n{suffix}"
+        prompt_comp = f"{compressed}\n\n{suffix}"
 
         try:
             resp_raw = client.models.generate_content(model="gemini-2.5-flash", contents=prompt_raw)
             time.sleep(0.5)
             resp_comp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt_comp)
 
-            raw_correct = expected_price in resp_raw.text
-            comp_correct = expected_price in resp_comp.text
+            raw_correct = check_answer(q, resp_raw.text)
+            comp_correct = check_answer(q, resp_comp.text)
 
-            llm_results.append({"query_id": qi, "expected": expected_price,
-                               "raw_correct": raw_correct, "comp_correct": comp_correct})
+            llm_results.append({
+                "query_id": qi, "type": q["type"],
+                "raw_correct": raw_correct, "comp_correct": comp_correct,
+            })
 
-            if (qi + 1) % 10 == 0:
-                print(f"  [{qi+1}/{len(price_queries)}]", flush=True)
+            if (i + 1) % 10 == 0:
+                print(f"  [{i+1}/{len(test_queries)}]", flush=True)
         except Exception as e:
-            print(f"  Error: {str(e)[:60]}")
+            print(f"  Error q{qi}: {str(e)[:60]}")
         time.sleep(0.3)
 
     if llm_results:
@@ -158,6 +196,14 @@ def main():
         print(f"\nLLM validation: {len(llm_df)} queries")
         print(f"  Raw context:    {raw_ok}/{len(llm_df)} correct")
         print(f"  Compressed:     {comp_ok}/{len(llm_df)} correct")
+
+        print(f"\n  By type:")
+        for t in sorted(llm_df["type"].unique()):
+            s = llm_df[llm_df["type"] == t]
+            r = s["raw_correct"].sum()
+            c = s["comp_correct"].sum()
+            print(f"    {t:12s}: raw {r}/{len(s)}, comp {c}/{len(s)}")
+
         llm_df.to_parquet(RESULTS_DIR / "llm_validation.parquet", index=False)
 
 
