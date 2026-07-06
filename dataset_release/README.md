@@ -32,7 +32,7 @@ This dataset accompanies the paper *"Two Bytes per Letter: Tokenization Overhead
 | Directory | What it contains |
 |-----------|-----------------|
 | `study01_corpus_benchmark/` | Tokenization fertility measured on the BrUK corpus (1.34M Ukrainian words) across 8 commercial tokenizers |
-| `study02_dictionary_benchmark/` | Cyrillic-vs-Latin tokenization costs for 5 languages totaling 8.36M word forms |
+| `study02_dictionary_benchmark/` | Cyrillic-vs-Latin tokenization costs for 5 languages totaling 8.37M word forms |
 | `study03_ecommerce_rag/` | A 1,536-product Ukrainian e-commerce knowledge base with 145 queries, token counts, and accuracy validation |
 | `balanced_tokenizer/` | Balanced BPE tokenizers at 4 vocab sizes + 11 sweep configs, with evaluation outputs |
 
