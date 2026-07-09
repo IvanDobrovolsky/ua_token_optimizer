@@ -1,0 +1,72 @@
+[
+  {
+    "word": "україни",
+    "freq": 1820,
+    "tokens": 4,
+    "total_cost": 7280,
+    "savings_if_single": 5460
+  },
+  {
+    "word": "його",
+    "freq": 3487,
+    "tokens": 2,
+    "total_cost": 6974,
+    "savings_if_single": 3487
+  },
+  {
+    "word": "вони",
+    "freq": 2105,
+    "tokens": 3,
+    "total_cost": 6315,
+    "savings_if_single": 4210
+  },
+  {
+    "word": "якщо",
+    "freq": 1523,
+    "tokens": 4,
+    "total_cost": 6092,
+    "savings_if_single": 4569
+  },
+  {
+    "word": "навіть",
+    "freq": 1397,
+    "tokens": 4,
+    "total_cost": 5588,
+    "savings_if_single": 4191
+  },
+  {
+    "word": "також",
+    "freq": 1709,
+    "tokens": 3,
+    "total_cost": 5127,
+    "savings_if_single": 3418
+  },
+  {
+    "word": "тільки",
+    "freq": 1245,
+    "tokens": 4,
+    "total_cost": 4980,
+    "savings_if_single": 3735
+  },
+  {
+    "word": "було",
+    "freq": 2405,
+    "tokens": 2,
+    "total_cost": 4810,
+    "savings_if_single": 2405
+  },
+  {
+    "word": "після",
+    "freq": 1177,
+    "tokens": 4,
+    "total_cost": 4708,
+    "savings_if_single": 3531
+  },
+  {
+    "word": "вона",
+    "freq": 2322,
+    "tokens": 2,
+    "total_cost": 4644,
+    "savings_if_single": 2322
+  }
+]
