@@ -17,6 +17,9 @@ share of a tokenizer's training text buys Ukrainian, and what it costs everyone 
 | T4 | Which vocabulary measure tracks Ukrainian's cost when only the training text changes? | W6 |
 | T5 | Do language models trained on these tokenizers show the same at equal compute and equal text? | W7, after D1 |
 
+All three reviews of the July 2026 version ([reviews.md](reviews.md)) asked for T5: a language model trained on the
+balanced tokenizer.
+
 ## Prior work
 
 Most of this has been done at scale for other languages. What is left here is three things:

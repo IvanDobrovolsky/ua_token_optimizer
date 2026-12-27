@@ -15,7 +15,7 @@ compression and the tokenizer's vocabulary. The paper lives in a separate reposi
 - `inputs/`: tracked inputs that cannot be downloaded again (the Rozetka catalogue as fetched; the live API's prices
   change). `results/`: every step's small final outputs, named `<step>_<what>`.
 - `tests/`; `docs/overview.md` (the study plan and its notes), `docs/tokenizer.md` (the brief for the tokenizer
-  work) and `docs/references.bib`.
+  work), `docs/reviews.md` (the reviews of the July 2026 version) and `docs/references.bib`.
 - `data/` (downloads and corpora) and `runs/` (trained tokenizers and models, token streams, per-text counts) are
   git-ignored. `data/legacy/` keeps the outputs of the code before the restructure.
 
