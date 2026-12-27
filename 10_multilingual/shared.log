@@ -1,0 +1,19 @@
+ml_uk00            uk_bpt=4.440 uk-only=  1.5% +ru= 16.6% cyr-common= 67.8% neutral= 12.8% vocab-used=10.5%
+ml_uk02            uk_bpt=6.034 uk-only= 21.9% +ru= 11.1% cyr-common= 49.0% neutral= 15.5% vocab-used=12.3%
+ml_uk05            uk_bpt=6.627 uk-only= 27.9% +ru=  9.3% cyr-common= 43.5% neutral= 16.8% vocab-used=14.6%
+ml_uk10            uk_bpt=7.108 uk-only= 32.0% +ru=  8.3% cyr-common= 39.5% neutral= 17.8% vocab-used=18.0%
+ml_uk20            uk_bpt=7.615 uk-only= 35.3% +ru=  8.2% cyr-common= 35.0% neutral= 18.8% vocab-used=23.4%
+ru_with_s0         uk_bpt=6.627 uk-only= 27.9% +ru=  9.3% cyr-common= 43.5% neutral= 16.8% vocab-used=14.6%
+ru_with_s1         uk_bpt=6.673 uk-only= 27.6% +ru=  9.7% cyr-common= 43.2% neutral= 17.0% vocab-used=14.7%
+ru_with_s2         uk_bpt=6.673 uk-only= 27.8% +ru=  9.4% cyr-common= 43.2% neutral= 17.0% vocab-used=14.6%
+ru_without_s0      uk_bpt=6.414 uk-only= 27.0% +ru=  7.2% cyr-common= 47.2% neutral= 16.2% vocab-used=11.4%
+ru_without_s1      uk_bpt=6.450 uk-only= 26.9% +ru=  7.4% cyr-common= 46.7% neutral= 16.7% vocab-used=11.3%
+ru_without_s2      uk_bpt=6.450 uk-only= 27.1% +ru=  7.3% cyr-common= 46.7% neutral= 16.7% vocab-used=11.3%
+
+=== paired Russian contrast (3 seeds) ===
+  uk bytes/token  with RU: 6.6573   without RU: 6.4380
+  paired delta (with - without): +0.2193 (range +0.2131..+0.2225)
+  -> Russian HELPS Ukrainian 3.41% of bytes/token
+  uk-only share  with RU: 27.8%   without RU: 27.0%
+
+wrote /Users/tati/Desktop/ivan/ua-token-optimizer/10_multilingual/results/shared_tokens.csv

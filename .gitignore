@@ -34,3 +34,17 @@ target/
 # Large data files
 04_optimization/data/
 dataset_release.zip
+
+# Rebuild (Sept 2026): large regenerable artifacts
+05_downstream/corpus/
+05_downstream/lm_data/
+05_downstream/heldout/
+05_downstream/checkpoints/
+05_downstream/logs/
+
+# stray run logs
+*/run.log
+*/dup.log
+05_downstream/tokenizers/
+10_multilingual/corpus/
+10_multilingual/tokenizers/

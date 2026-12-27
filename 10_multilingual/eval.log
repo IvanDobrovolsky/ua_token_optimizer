@@ -1,0 +1,33 @@
+  held-out en: 4,194,304 chars / 4,220,730 bytes
+  held-out uk: 4,194,304 chars / 7,604,030 bytes
+  held-out ru: 4,194,304 chars / 7,596,278 bytes
+  held-out bg: 4,194,304 chars / 7,515,402 bytes
+  held-out de: 4,194,304 chars / 4,264,343 bytes
+  held-out fr: 4,194,304 chars / 4,342,657 bytes
+  held-out es: 4,194,304 chars / 4,280,948 bytes
+  held-out pl: 4,194,304 chars / 4,429,801 bytes
+  held-out zh: 4,194,304 chars / 11,628,861 bytes
+  held-out ar: 4,194,304 chars / 7,562,894 bytes
+[transformers] `rope_parameters`'s high_freq_factor field must be greater than low_freq_factor, got high_freq_factor=1.0 and low_freq_factor=1.0
+[transformers] The tokenizer you are loading from 'mistralai/Mistral-Small-24B-Instruct-2501' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+ml_uk00                vocab=131,072 uk=4.45 ru=7.34 en=4.55 zh=4.31 parity=1.71
+ml_uk02                vocab=131,072 uk=6.06 ru=7.32 en=4.55 zh=4.30 parity=1.72
+ml_uk05                vocab=131,072 uk=6.67 ru=7.33 en=4.54 zh=4.29 parity=1.72
+ml_uk10                vocab=131,072 uk=7.16 ru=7.31 en=4.53 zh=4.26 parity=1.73
+ml_uk20                vocab=131,072 uk=7.68 ru=7.31 en=4.51 zh=4.22 parity=1.84
+ru_with_s0             vocab=131,072 uk=6.67 ru=7.33 en=4.54 zh=4.29 parity=1.72
+ru_with_s1             vocab=131,072 uk=6.72 ru=7.31 en=4.54 zh=4.20 parity=1.74
+ru_with_s2             vocab=131,072 uk=6.72 ru=7.33 en=4.54 zh=4.09 parity=1.79
+ru_without_s0          vocab=131,072 uk=6.46 ru=5.12 en=4.57 zh=4.34 parity=1.50
+ru_without_s1          vocab=131,072 uk=6.50 ru=5.11 en=4.57 zh=4.25 parity=1.53
+ru_without_s2          vocab=131,072 uk=6.50 ru=5.12 en=4.57 zh=4.16 parity=1.56
+GPT-5.4 (o200k)        vocab=200,019 uk=5.23 ru=6.65 en=4.67 zh=3.46 parity=1.99
+GPT-3.5/4 (cl100k)     vocab=100,277 uk=3.08 ru=3.86 en=4.62 zh=2.29 parity=2.02
+Llama 4 Scout          vocab=201,135 uk=5.89 ru=7.54 en=4.64 zh=3.99 parity=1.98
+Gemma 4 / Gemini       vocab=262,144 uk=5.50 ru=6.63 en=4.49 zh=3.88 parity=1.89
+Qwen 3.5               vocab=248,077 uk=5.07 ru=6.66 en=4.47 zh=4.45 parity=1.91
+Mistral Small          vocab=131,072 uk=5.00 ru=5.87 en=4.45 zh=2.89 parity=2.03
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (8224 > 8192). Running this sequence through the model will result in indexing errors
+Grok (xAI)             vocab=131,072 uk=4.43 ru=4.97 en=4.50 zh=1.77 parity=2.81
+
+wrote /Users/tati/Desktop/ivan/ua-token-optimizer/10_multilingual/results/multilingual_eval.csv
