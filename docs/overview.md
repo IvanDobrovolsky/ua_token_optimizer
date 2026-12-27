@@ -81,14 +81,17 @@ The transliterations reproduce the 91 documented cases in `tests/test_transliter
   entries, the other languages by natural size to the power 0.3; Russian with and without, three resamples each.
   Held-out text comes from each language's last shard and is never trained on.
 - **evaluate**, **multilingual**, **shared_tokens**: bytes and characters per token and fertility on held-out FineWeb,
-  BrUK and Brown; bytes per token in ten languages with parity and Gini; where Ukrainian's tokens also occur.
+  BrUK and Brown; bytes per token in ten languages; where Ukrainian's tokens also occur. The parity, Gini and rank
+  columns compare bytes per token across scripts and are not valid. [tokenizer.md](tokenizer.md) lists the known
+  problems of this step and the next, and what to build.
 
 ## 5. lm
 
 - **prepare**, **train**: six bilingual tokenizers' streams of 400M characters per language; five 23.2M-parameter
   models (6 layers, width 384, 512 positions), 40M tokens each, 2,441 steps.
 - **evaluate**: bits per byte on the same raw texts, SIB-200 after fine-tuning (three seeds), zero-shot Belebele.
-  The models are far below compute-optimal; read the order of the conditions, not the absolute values.
+  The models are far below compute-optimal; read the order of the conditions, not the absolute values. They are
+  matched on tokens, not on text, and SIB-200 inputs are cut at 128 tokens; see [tokenizer.md](tokenizer.md).
 
 ## Reproduction
 

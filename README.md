@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="docs/overview.md">Overview</a> ·
+  <a href="docs/tokenizer.md">Tokenizer work</a> ·
   <a href="docs/references.bib">References</a>
 </p>
 
@@ -118,7 +119,7 @@ Each step, one script at a time:
 - [`inputs/`](inputs/): the Rozetka catalogue as fetched
 - [`results/`](results/): every step's results
 - [`tests/`](tests/): tests
-- [`docs/`](docs/): the study plan and references
+- [`docs/`](docs/): the study plan, the brief for the tokenizer work, and references
 - `data/` downloads and corpora (git-ignored)
 - `runs/` trained tokenizers and models, token streams, per-text counts (git-ignored)
 
