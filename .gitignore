@@ -1,36 +1,10 @@
-# Python
-venv/
-.venv/
+CLAUDE.local.md
+.claude/
+data/
+runs/
 __pycache__/
-*.pyc
-*.egg-info/
-dist/
-build/
-.env
-
-# Data fetched at runtime
-01_tokenizer_benchmark/data/bruk/
-01_tokenizer_benchmark/data/brown_en/
-data/sources/
-
-# Rust build artifacts
-02_dictionary_benchmark/target/
-ua_token_optimizer/profiler/target/
-ua_token_optimizer/profiler/tokenizer_cache/
-target/
-
-# Model weights (too large for git)
-*.safetensors
-*.pt
-*.bin
-04_optimization/llmlingua_ua/model/
-
-# IDE
-.idea/
-.vscode/
-*.swp
+.venv/
+.env*
+*.key
+secrets/
 .DS_Store
-
-# Large data files
-04_optimization/data/
-dataset_release.zip

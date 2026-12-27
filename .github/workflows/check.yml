@@ -1,0 +1,23 @@
+# Lint, check the formatting and run the tests in the locked environment on a fresh Ubuntu machine.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # it publishes no major-version tags
+      - name: Install the locked environment
+        run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Formatting
+        run: uv run ruff format --check .
+      - name: Tests
+        run: uv run python -m pytest -q -p no:cacheprovider

@@ -1,0 +1,26 @@
+{
+ "records": 2150,
+ "distinct_ids": 1071,
+ "products": 789,
+ "per_category": {
+  "headphones": 145,
+  "laptops": 79,
+  "monitors": 62,
+  "refrigerators": 61,
+  "routers": 66,
+  "smartphones": 112,
+  "tablets": 53,
+  "tvs": 70,
+  "vacuum_cleaners": 81,
+  "washing_machines": 60
+ },
+ "queries": {
+  "brand": 20,
+  "budget": 24,
+  "cheapest": 10,
+  "compare": 20,
+  "expensive": 10,
+  "price": 50,
+  "top3": 10
+ }
+}
