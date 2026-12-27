@@ -1,0 +1,1852 @@
+[
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Defunc True Music ENC Pink (D4275M)?",
+  "en": "How much does Навушники Defunc True Music ENC Pink (D4275M) cost?",
+  "expected": {
+   "price": 999,
+   "id": 320436985
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Defunc True Music ENC Blue (D4274M)?",
+  "en": "How much does Навушники Defunc True Music ENC Blue (D4274M) cost?",
+  "expected": {
+   "price": 999,
+   "id": 297022453
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Defunc True Music ENC Green (D4276M)?",
+  "en": "How much does Навушники Defunc True Music ENC Green (D4276M) cost?",
+  "expected": {
+   "price": 899,
+   "id": 320436982
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Defunc True Music ENC Black?",
+  "en": "How much does Навушники Defunc True Music ENC Black cost?",
+  "expected": {
+   "price": 899,
+   "id": 296932928
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Panasonic RP-HJE125E-P?",
+  "en": "How much does Навушники Panasonic RP-HJE125E-P cost?",
+  "expected": {
+   "price": 288,
+   "id": 355531488
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Panasonic RP-HJE125E-K Black?",
+  "en": "How much does Навушники Panasonic RP-HJE125E-K Black cost?",
+  "expected": {
+   "price": 299,
+   "id": 276424
+  }
+ },
+ {
+  "type": "price",
+  "category": "headphones",
+  "uk": "Скільки коштує Навушники Panasonic RP-HJE125E-A?",
+  "en": "How much does Навушники Panasonic RP-HJE125E-A cost?",
+  "expected": {
+   "price": 199,
+   "id": 18811779
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук Acer Nitro Lite NL16-71G-56P7 (NH.DAAEU.001) Shale Black / 16” IPS WUXGA 165 Гц / Intel Core i5-13420H / RAM 16 ГБ / SSD 512 ГБ / nVidia GeForce RTX 3050, 6 ГБ?",
+  "en": "How much does Ноутбук Acer Nitro Lite NL16-71G-56P7 (NH.DAAEU.001) Shale Black / 16” IPS WUXGA 165 Гц / Intel Core i5-13420H / RAM 16 ГБ / SSD 512 ГБ / nVidia GeForce RTX 3050, 6 ГБ cost?",
+  "expected": {
+   "price": 37999,
+   "id": 528975609
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS Vivobook 15 M1502YA-BQ580 (90NB0X22-M00VK0) Cool Silver / 15.6\" IPS / AMD Ryzen 7 5825U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури?",
+  "en": "How much does Ноутбук ASUS Vivobook 15 M1502YA-BQ580 (90NB0X22-M00VK0) Cool Silver / 15.6\" IPS / AMD Ryzen 7 5825U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури cost?",
+  "expected": {
+   "price": 27999,
+   "id": 556831704
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV016 (90NR0KV1-M00760) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 512 ГБ / RTX 5060, 8 ГБ / Зарядка по USB?",
+  "en": "How much does Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV016 (90NR0KV1-M00760) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 512 ГБ / RTX 5060, 8 ГБ / Зарядка по USB cost?",
+  "expected": {
+   "price": 62999,
+   "id": 588446908
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV015 (90NR0KV1-M00880) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)?",
+  "en": "How much does Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV015 (90NR0KV1-M00880) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) cost?",
+  "expected": {
+   "price": 64999,
+   "id": 545024109
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS Vivobook 15 X1504VA-BQ978 (90NB10J2-M016N0) Cool Silver / 15.6\" IPS Full HD / Intel Core i3-1315U / RAM 12 ГБ / SSD 512 ГБ?",
+  "en": "How much does Ноутбук ASUS Vivobook 15 X1504VA-BQ978 (90NB10J2-M016N0) Cool Silver / 15.6\" IPS Full HD / Intel Core i3-1315U / RAM 12 ГБ / SSD 512 ГБ cost?",
+  "expected": {
+   "price": 22999,
+   "id": 443993942
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)?",
+  "en": "How much does Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) cost?",
+  "expected": {
+   "price": 69999,
+   "id": 545024553
+  }
+ },
+ {
+  "type": "price",
+  "category": "laptops",
+  "uk": "Скільки коштує Ноутбук ASUS Vivobook 15 X1504VA-BQ4351 (90NB13Y2-M037H0) Cool Silver / 15.6\" IPS / Intel Core 5 120U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури?",
+  "en": "How much does Ноутбук ASUS Vivobook 15 X1504VA-BQ4351 (90NB13Y2-M037H0) Cool Silver / 15.6\" IPS / Intel Core 5 120U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури cost?",
+  "expected": {
+   "price": 31999,
+   "id": 588452281
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 27\" MSI MAG 274QRF-QD E2 -- Quantum Dot / Rapid IPS QHD (2K) / 180Hz / 1ms GtG / 8-Bit + FRC / DisplayHDR 400 / Type-C 65W PD / G-Sync Compatible / Adaptive Sync / HAS / Pivot / KVM / Console Mode 2K 120Hz?",
+  "en": "How much does Монітор 27\" MSI MAG 274QRF-QD E2 -- Quantum Dot / Rapid IPS QHD (2K) / 180Hz / 1ms GtG / 8-Bit + FRC / DisplayHDR 400 / Type-C 65W PD / G-Sync Compatible / Adaptive Sync / HAS / Pivot / KVM / Console Mode 2K 120Hz cost?",
+  "expected": {
+   "price": 12299,
+   "id": 422528760
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 24.5\" MSI MAG 256F E20 -- FullHD / Rapid IPS 200Hz / 0.5ms (GtG) / 8-Bit + FRC / sRGB 99% / Adaptive-Sync / HDR Ready / HDMI 2.0?",
+  "en": "How much does Монітор 24.5\" MSI MAG 256F E20 -- FullHD / Rapid IPS 200Hz / 0.5ms (GtG) / 8-Bit + FRC / sRGB 99% / Adaptive-Sync / HDR Ready / HDMI 2.0 cost?",
+  "expected": {
+   "price": 5899,
+   "id": 593609332
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 27\" Samsung Odyssey G5 (LS27FG502EIXUA) -- QHD 2K / Fast IPS / 180Hz / 1 мс (GTG) / HDR10 / FreeSync Premium / G-Sync Compatible / Pivot / Black Equalizer?",
+  "en": "How much does Монітор 27\" Samsung Odyssey G5 (LS27FG502EIXUA) -- QHD 2K / Fast IPS / 180Hz / 1 мс (GTG) / HDR10 / FreeSync Premium / G-Sync Compatible / Pivot / Black Equalizer cost?",
+  "expected": {
+   "price": 10999,
+   "id": 563378238
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 27\" MSI MAG 275QF - 2K QHD Rapid IPS / 180Hz / 0,5 мс GtG / 8-Bit + FRC / sRGB 101% / Adaptive-Sync / G-Sync Compatible / HDR Ready?",
+  "en": "How much does Монітор 27\" MSI MAG 275QF - 2K QHD Rapid IPS / 180Hz / 0,5 мс GtG / 8-Bit + FRC / sRGB 101% / Adaptive-Sync / G-Sync Compatible / HDR Ready cost?",
+  "expected": {
+   "price": 8699,
+   "id": 445326023
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 32\" Samsung Odyssey G5 S32CG550 (LS32CG550EIXUA) QHD 2K / VA 1000R / 165Hz / 1ms / HDR10 / FreeSync Premium / G-Sync Compatible / Low Input Lag / Black Equalizer?",
+  "en": "How much does Монітор 32\" Samsung Odyssey G5 S32CG550 (LS32CG550EIXUA) QHD 2K / VA 1000R / 165Hz / 1ms / HDR10 / FreeSync Premium / G-Sync Compatible / Low Input Lag / Black Equalizer cost?",
+  "expected": {
+   "price": 9999,
+   "id": 411522462
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 25\" Samsung Odyssey G4 S25BG40 (LS25BG400EIXUA) IPS Full HD / 240Гц / 8-Bit / sRGB 99% / HDR10 / nVidia G-SYNC Compatible / AMD FreeSync Premium?",
+  "en": "How much does Монітор 25\" Samsung Odyssey G4 S25BG40 (LS25BG400EIXUA) IPS Full HD / 240Гц / 8-Bit / sRGB 99% / HDR10 / nVidia G-SYNC Compatible / AMD FreeSync Premium cost?",
+  "expected": {
+   "price": 7599,
+   "id": 558200856
+  }
+ },
+ {
+  "type": "price",
+  "category": "monitors",
+  "uk": "Скільки коштує Монітор 24\" Samsung Odyssey G3 (LS24DG300EIXUA) -- FullHD / VA / 180Hz / 1 мс (MPRT) / HDR10 / AMD FreeSync / Pivot / Black Equalizer / 95% sRGB?",
+  "en": "How much does Монітор 24\" Samsung Odyssey G3 (LS24DG300EIXUA) -- FullHD / VA / 180Hz / 1 мс (MPRT) / HDR10 / AMD FreeSync / Pivot / Black Equalizer / 95% sRGB cost?",
+  "expected": {
+   "price": 5499,
+   "id": 445915520
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Samsung RB33J3200SA/UA?",
+  "en": "How much does Двокамерний холодильник Samsung RB33J3200SA/UA cost?",
+  "expected": {
+   "price": 27499,
+   "id": 11117173
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Bosch KGN36VL326?",
+  "en": "How much does Двокамерний холодильник Bosch KGN36VL326 cost?",
+  "expected": {
+   "price": 31899,
+   "id": 129981199
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Beko RCNA305K40XBRN?",
+  "en": "How much does Двокамерний холодильник Beko RCNA305K40XBRN cost?",
+  "expected": {
+   "price": 18599,
+   "id": 559502409
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Bosch KGN39VL316?",
+  "en": "How much does Двокамерний холодильник Bosch KGN39VL316 cost?",
+  "expected": {
+   "price": 33499,
+   "id": 130057212
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Beko RCSA270K40WN?",
+  "en": "How much does Двокамерний холодильник Beko RCSA270K40WN cost?",
+  "expected": {
+   "price": 15899,
+   "id": 569020963
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник INTERLUX ILR-0155W?",
+  "en": "How much does Двокамерний холодильник INTERLUX ILR-0155W cost?",
+  "expected": {
+   "price": 8899,
+   "id": 381564345
+  }
+ },
+ {
+  "type": "price",
+  "category": "refrigerators",
+  "uk": "Скільки коштує Двокамерний холодильник Beko RDSA240K40WN?",
+  "en": "How much does Двокамерний холодильник Beko RDSA240K40WN cost?",
+  "expected": {
+   "price": 11999,
+   "id": 569020918
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-LINK TL-WR841N WiFi4/ N300/ 100 Мбіт/с?",
+  "en": "How much does Маршрутизатор TP-LINK TL-WR841N WiFi4/ N300/ 100 Мбіт/с cost?",
+  "expected": {
+   "price": 769,
+   "id": 166472
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-LINK Archer A6 WiFi5/ AC1200 /1 Гбіт/с/ підтримка технології MESH?",
+  "en": "How much does Маршрутизатор TP-LINK Archer A6 WiFi5/ AC1200 /1 Гбіт/с/ підтримка технології MESH cost?",
+  "expected": {
+   "price": 1599,
+   "id": 81525513
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-LINK Archer A64 WiFi5/ AC1200/ 1 Гбіт/с?",
+  "en": "How much does Маршрутизатор TP-LINK Archer A64 WiFi5/ AC1200/ 1 Гбіт/с cost?",
+  "expected": {
+   "price": 1499,
+   "id": 323263657
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-LINK TL-WR840N WiFi4 / N300 / 100 Мбіт/с?",
+  "en": "How much does Маршрутизатор TP-LINK TL-WR840N WiFi4 / N300 / 100 Мбіт/с cost?",
+  "expected": {
+   "price": 699,
+   "id": 3512172
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор Xiaomi Mi WiFi Router 4A R4AC (DVB4230GL) WiFi5 / AC1200 / 100 Мбіт/с?",
+  "en": "How much does Маршрутизатор Xiaomi Mi WiFi Router 4A R4AC (DVB4230GL) WiFi5 / AC1200 / 100 Мбіт/с cost?",
+  "expected": {
+   "price": 899,
+   "id": 154225163
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-Link Archer C64 WiFi5/ AC1200/ 1 Гбіт/с?",
+  "en": "How much does Маршрутизатор TP-Link Archer C64 WiFi5/ AC1200/ 1 Гбіт/с cost?",
+  "expected": {
+   "price": 1499,
+   "id": 307815213
+  }
+ },
+ {
+  "type": "price",
+  "category": "routers",
+  "uk": "Скільки коштує Маршрутизатор TP-LINK Archer C80 WiFi 5 / AC1900 /1 Гбіт/с?",
+  "en": "How much does Маршрутизатор TP-LINK Archer C80 WiFi 5 / AC1900 /1 Гбіт/с cost?",
+  "expected": {
+   "price": 1999,
+   "id": 237970603
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Samsung Galaxy S25 12/256GB Icyblue (SM-S931BLBGEUC)?",
+  "en": "How much does Мобільний телефон Samsung Galaxy S25 12/256GB Icyblue (SM-S931BLBGEUC) cost?",
+  "expected": {
+   "price": 39599,
+   "id": 473275514
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Samsung Galaxy S25 12/256GB Blueblack (SM-S931BZKGEUC)?",
+  "en": "How much does Мобільний телефон Samsung Galaxy S25 12/256GB Blueblack (SM-S931BZKGEUC) cost?",
+  "expected": {
+   "price": 39599,
+   "id": 525186024
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Samsung Galaxy S25 12/256GB Silver Shadow (SM-S931BZSGEUC)?",
+  "en": "How much does Мобільний телефон Samsung Galaxy S25 12/256GB Silver Shadow (SM-S931BZSGEUC) cost?",
+  "expected": {
+   "price": 39599,
+   "id": 473275569
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Samsung Galaxy S25 12/256GB Navy (SM-S931BDBGEUC)?",
+  "en": "How much does Мобільний телефон Samsung Galaxy S25 12/256GB Navy (SM-S931BDBGEUC) cost?",
+  "expected": {
+   "price": 39599,
+   "id": 473275554
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Samsung Galaxy S25 Ultra 12GB/1TB Titanium Grey (SM-S938BZTHEUC)?",
+  "en": "How much does Мобільний телефон Samsung Galaxy S25 Ultra 12GB/1TB Titanium Grey (SM-S938BZTHEUC) cost?",
+  "expected": {
+   "price": 64979,
+   "id": 473275164
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Motorola Edge 50 Fusion 8/256GB Forest Blue?",
+  "en": "How much does Мобільний телефон Motorola Edge 50 Fusion 8/256GB Forest Blue cost?",
+  "expected": {
+   "price": 9999,
+   "id": 445004978
+  }
+ },
+ {
+  "type": "price",
+  "category": "smartphones",
+  "uk": "Скільки коштує Мобільний телефон Motorola Edge 50 Fusion 8/128GB Forest Green (PB3T0087RS)?",
+  "en": "How much does Мобільний телефон Motorola Edge 50 Fusion 8/128GB Forest Green (PB3T0087RS) cost?",
+  "expected": {
+   "price": 7999,
+   "id": 553631151
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Silver (MD3Y4TY/A)?",
+  "en": "How much does Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Silver (MD3Y4TY/A) cost?",
+  "expected": {
+   "price": 17499,
+   "id": 489490789
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Pink (MD4E4TY/A)?",
+  "en": "How much does Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Pink (MD4E4TY/A) cost?",
+  "expected": {
+   "price": 17499,
+   "id": 489490954
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Yellow (MD4D4TY/A)?",
+  "en": "How much does Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Yellow (MD4D4TY/A) cost?",
+  "expected": {
+   "price": 17499,
+   "id": 489490869
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Mint Green (VHU5875EU)?",
+  "en": "How much does Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Mint Green (VHU5875EU) cost?",
+  "expected": {
+   "price": 7999,
+   "id": 517713449
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Graphite Gray (VHU5659EU)?",
+  "en": "How much does Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Graphite Gray (VHU5659EU) cost?",
+  "expected": {
+   "price": 7999,
+   "id": 517713444
+  }
+ },
+ {
+  "type": "price",
+  "category": "tablets",
+  "uk": "Скільки коштує Планшет Xiaomi Redmi Pad 2 Wi-Fi 8/256GB Mint Green (VHU5897EU)?",
+  "en": "How much does Планшет Xiaomi Redmi Pad 2 Wi-Fi 8/256GB Mint Green (VHU5897EU) cost?",
+  "expected": {
+   "price": 9499,
+   "id": 517713459
+  }
+ },
+ {
+  "type": "price",
+  "category": "tvs",
+  "uk": "Скільки коштує Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME)?",
+  "en": "How much does Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME) cost?",
+  "expected": {
+   "price": 5999,
+   "id": 407314449
+  }
+ },
+ {
+  "type": "price",
+  "category": "tvs",
+  "uk": "Скільки коштує Телевізор Ergo 32\" 32GFS6500?",
+  "en": "How much does Телевізор Ergo 32\" 32GFS6500 cost?",
+  "expected": {
+   "price": 6499,
+   "id": 362684385
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "headphones",
+  "uk": "Який найдешевший товар у категорії headphones?",
+  "en": "What is the cheapest product in the headphones category?",
+  "expected": {
+   "price": 199,
+   "id": 18810715
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "headphones",
+  "uk": "Який найдорожчий товар у категорії headphones?",
+  "en": "What is the most expensive product in the headphones category?",
+  "expected": {
+   "price": 18499,
+   "id": 595580938
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "laptops",
+  "uk": "Який найдешевший товар у категорії laptops?",
+  "en": "What is the cheapest product in the laptops category?",
+  "expected": {
+   "price": 17999,
+   "id": 531612894
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "laptops",
+  "uk": "Який найдорожчий товар у категорії laptops?",
+  "en": "What is the most expensive product in the laptops category?",
+  "expected": {
+   "price": 81999,
+   "id": 537276659
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "monitors",
+  "uk": "Який найдешевший товар у категорії monitors?",
+  "en": "What is the cheapest product in the monitors category?",
+  "expected": {
+   "price": 2699,
+   "id": 279651928
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "monitors",
+  "uk": "Який найдорожчий товар у категорії monitors?",
+  "en": "What is the most expensive product in the monitors category?",
+  "expected": {
+   "price": 44999,
+   "id": 558200775
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "refrigerators",
+  "uk": "Який найдешевший товар у категорії refrigerators?",
+  "en": "What is the cheapest product in the refrigerators category?",
+  "expected": {
+   "price": 3609,
+   "id": 365134047
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "refrigerators",
+  "uk": "Який найдорожчий товар у категорії refrigerators?",
+  "en": "What is the most expensive product in the refrigerators category?",
+  "expected": {
+   "price": 38499,
+   "id": 485935224
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "routers",
+  "uk": "Який найдешевший товар у категорії routers?",
+  "en": "What is the cheapest product in the routers category?",
+  "expected": {
+   "price": 463,
+   "id": 1281100
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "routers",
+  "uk": "Який найдорожчий товар у категорії routers?",
+  "en": "What is the most expensive product in the routers category?",
+  "expected": {
+   "price": 11059,
+   "id": 520404914
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "smartphones",
+  "uk": "Який найдешевший товар у категорії smartphones?",
+  "en": "What is the cheapest product in the smartphones category?",
+  "expected": {
+   "price": 4499,
+   "id": 548428377
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "smartphones",
+  "uk": "Який найдорожчий товар у категорії smartphones?",
+  "en": "What is the most expensive product in the smartphones category?",
+  "expected": {
+   "price": 89999,
+   "id": 543566340
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "tablets",
+  "uk": "Який найдешевший товар у категорії tablets?",
+  "en": "What is the cheapest product in the tablets category?",
+  "expected": {
+   "price": 4799,
+   "id": 551129070
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "tablets",
+  "uk": "Який найдорожчий товар у категорії tablets?",
+  "en": "What is the most expensive product in the tablets category?",
+  "expected": {
+   "price": 35199,
+   "id": 494559599
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "tvs",
+  "uk": "Який найдешевший товар у категорії tvs?",
+  "en": "What is the cheapest product in the tvs category?",
+  "expected": {
+   "price": 3599,
+   "id": 426701793
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "tvs",
+  "uk": "Який найдорожчий товар у категорії tvs?",
+  "en": "What is the most expensive product in the tvs category?",
+  "expected": {
+   "price": 107999,
+   "id": 498340564
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "vacuum_cleaners",
+  "uk": "Який найдешевший товар у категорії vacuum_cleaners?",
+  "en": "What is the cheapest product in the vacuum_cleaners category?",
+  "expected": {
+   "price": 1099,
+   "id": 256903911
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "vacuum_cleaners",
+  "uk": "Який найдорожчий товар у категорії vacuum_cleaners?",
+  "en": "What is the most expensive product in the vacuum_cleaners category?",
+  "expected": {
+   "price": 44999,
+   "id": 486641384
+  }
+ },
+ {
+  "type": "cheapest",
+  "category": "washing_machines",
+  "uk": "Який найдешевший товар у категорії washing_machines?",
+  "en": "What is the cheapest product in the washing_machines category?",
+  "expected": {
+   "price": 9599,
+   "id": 426324393
+  }
+ },
+ {
+  "type": "expensive",
+  "category": "washing_machines",
+  "uk": "Який найдорожчий товар у категорії washing_machines?",
+  "en": "What is the most expensive product in the washing_machines category?",
+  "expected": {
+   "price": 36999,
+   "id": 515282699
+  }
+ },
+ {
+  "type": "top3",
+  "category": "headphones",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії headphones.",
+  "en": "Name the top 3 highest-rated products in the headphones category.",
+  "expected": [
+   {
+    "title": "Бездротові навушники Mchose V9 Pro Black-Red BT/2.4G",
+    "price": 2999,
+    "rating": 4.8
+   },
+   {
+    "title": "Навушники бездротові MCHOSE V9 Pro Pink",
+    "price": 2649,
+    "rating": 4.8
+   },
+   {
+    "title": "Бездротові ігрові навушники Mchose V9 Pro / Bluetooth / Об'ємний звук 7.1 / 2.4G / Black-Red",
+    "price": 2899,
+    "rating": 4.8
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "laptops",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії laptops.",
+  "en": "Name the top 3 highest-rated products in the laptops category.",
+  "expected": [
+   {
+    "title": "Ноутбук ASUS TUF Gaming F17 FX707VJB-HX063 (90NR0MY5-M002H0) Mecha Gray / 17.3\" IPS 144 Гц / Intel Core 5 210H / RAM 16 ГБ / SSD 512 ГБ / RTX 3050, 6 ГБ / Зарядка по USB",
+    "price": 50999,
+    "rating": 5.0
+   },
+   {
+    "title": "Ноутбук ASUS TUF Gaming F16 (2025) FX608JMR-RV024 (90NR0NB1-M007F0) Jaeger Gray / IPS WUXGA 165 Гц / Intel Core i7-14650HX / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт)",
+    "price": 69999,
+    "rating": 4.8
+   },
+   {
+    "title": "Ноутбук ASUS TUF Gaming A15 FA506NCG-HN206 (90NR0JF7-M00HF0) Graphite Black / 15.6\" IPS Full HD 144 Гц / AMD Ryzen 7 7445HS / RAM 16 ГБ / SSD 512 ГБ / NVIDIA GeForce RTX 3050, 4 ГБ",
+    "price": 39999,
+    "rating": 4.8
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "monitors",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії monitors.",
+  "en": "Name the top 3 highest-rated products in the monitors category.",
+  "expected": [
+   {
+    "title": "Монітор 27\" Samsung Odyssey G5 (LS27FG532EIXUA) -- QHD 2K / IPS / 200Hz / 1 мс (MPRT) / FreeSync Premium / Black Equalizer / Eye Saver Mode",
+    "price": 8999,
+    "rating": 4.8
+   },
+   {
+    "title": "Монітор 23.8\" Lenovo Legion R24s Raven Black (68CBGAC2UA)",
+    "price": 3999,
+    "rating": 4.8
+   },
+   {
+    "title": "Монітор 24\" Samsung Essential S3 (LS24D360GAIXUA)",
+    "price": 3999,
+    "rating": 4.7
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "refrigerators",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії refrigerators.",
+  "en": "Name the top 3 highest-rated products in the refrigerators category.",
+  "expected": [
+   {
+    "title": "Двокамерний холодильник LG GC-B509MEWM",
+    "price": 27499,
+    "rating": 5.0
+   },
+   {
+    "title": "Двокамерний холодильник Gorenje NRK418ECS4",
+    "price": 18999,
+    "rating": 4.9
+   },
+   {
+    "title": "Двокамерний холодильник Whirlpool WHK 25364 XBR4E",
+    "price": 22899,
+    "rating": 4.9
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "routers",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії routers.",
+  "en": "Name the top 3 highest-rated products in the routers category.",
+  "expected": [
+   {
+    "title": "Маршрутизатор Keenetic Hero (KN-1012) WiFi6 / AX3000 / 2.5Гбіт/с / підтримка MESH",
+    "price": 6799,
+    "rating": 5.0
+   },
+   {
+    "title": "Маршрутизатор Cudy WR3000 (73-00512) WiFi6 / AX3000 / 1Гбіт/с",
+    "price": 1625,
+    "rating": 4.9
+   },
+   {
+    "title": "Маршрутизатор Asus RT-AX52 Pro WiFi6 / AX3000 / 1Гбіт/с / Підтримка MESH (90IG08T0-MO3H10)",
+    "price": 2449,
+    "rating": 4.8
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "smartphones",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії smartphones.",
+  "en": "Name the top 3 highest-rated products in the smartphones category.",
+  "expected": [
+   {
+    "title": "Мобільний телефон Samsung Galaxy S26 Ultra 12/512GB Sky Blue (SM-S948BLBGEUC)",
+    "price": 70999,
+    "rating": 4.9
+   },
+   {
+    "title": "Мобільний телефон Samsung Galaxy S26 Ultra 12/512GB White (SM-S948BZWGEUC)",
+    "price": 70999,
+    "rating": 4.9
+   },
+   {
+    "title": "Мобільний телефон Samsung Galaxy S26 Ultra 16GB/1TB Sky Blue (SM-S948BLBHEUC)",
+    "price": 79999,
+    "rating": 4.9
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "tablets",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії tablets.",
+  "en": "Name the top 3 highest-rated products in the tablets category.",
+  "expected": [
+   {
+    "title": "Планшет Samsung Galaxy Tab A11 Plus 5G 8/256GB Gray (SM-X236BZAPEUC)",
+    "price": 15299,
+    "rating": 5.0
+   },
+   {
+    "title": "Планшет TECLAST P30 10.1\" (4+8)/128Гб Android 14 Чорний-блакитний (101941302)",
+    "price": 5609,
+    "rating": 4.9
+   },
+   {
+    "title": "Планшет Lenovo Idea Tab Matte Edition Wi-Fi 8/128GB Polar Blue (ZAFR0701UA)",
+    "price": 9499,
+    "rating": 4.9
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "tvs",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії tvs.",
+  "en": "Name the top 3 highest-rated products in the tvs category.",
+  "expected": [
+   {
+    "title": "Телевізор Ergo 40\" 40JFS6800",
+    "price": 9499,
+    "rating": 4.8
+   },
+   {
+    "title": "Телевізор Samsung MiniLED 55\" QE55QN70FAUXUA",
+    "price": 39999,
+    "rating": 4.8
+   },
+   {
+    "title": "Телевізор Samsung MiniLED 65\" QE65QN70FAUXUA",
+    "price": 53999,
+    "rating": 4.8
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "vacuum_cleaners",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії vacuum_cleaners.",
+  "en": "Name the top 3 highest-rated products in the vacuum_cleaners category.",
+  "expected": [
+   {
+    "title": "Робот-пилосос миючий Dreame Bot D20 Ultra (RLD31SE)",
+    "price": 19999,
+    "rating": 4.9
+   },
+   {
+    "title": "Пилосос без мішка Electrolux EL31C2OG",
+    "price": 3499,
+    "rating": 4.9
+   },
+   {
+    "title": "Мийний пилосос-плямовивідник Rowenta Clean It Compact IN3020F0",
+    "price": 7999,
+    "rating": 4.9
+   }
+  ]
+ },
+ {
+  "type": "top3",
+  "category": "washing_machines",
+  "uk": "Назви 3 найкращі товари за рейтингом у категорії washing_machines.",
+  "en": "Name the top 3 highest-rated products in the washing_machines category.",
+  "expected": [
+   {
+    "title": "Пральна машина з сушкою Samsung WD90DG6G94BKUA",
+    "price": 36999,
+    "rating": 5.0
+   },
+   {
+    "title": "Пральна машина із сушаркою LG F2R5FG6J",
+    "price": 27999,
+    "rating": 5.0
+   },
+   {
+    "title": "Пральна машина вузька Indesit OMTWSE 61293 WK UA",
+    "price": 12599,
+    "rating": 5.0
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "headphones",
+  "uk": "Які товари в категорії headphones коштують до 5000 грн?",
+  "en": "Which products in the headphones category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Бездротові навушники Mchose V9 Pro Black-Red BT/2.4G",
+    "price": 2999
+   },
+   {
+    "title": "Навушники бездротові MCHOSE V9 Pro Pink",
+    "price": 2649
+   },
+   {
+    "title": "Бездротові ігрові навушники Mchose V9 Pro / Bluetooth / Об'ємний звук 7.1 / 2.4G / Black-Red",
+    "price": 2899
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "headphones",
+  "uk": "Які товари в категорії headphones коштують до 10000 грн?",
+  "en": "Which products in the headphones category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Бездротові навушники Mchose V9 Pro Black-Red BT/2.4G",
+    "price": 2999
+   },
+   {
+    "title": "Навушники бездротові MCHOSE V9 Pro Pink",
+    "price": 2649
+   },
+   {
+    "title": "Бездротові ігрові навушники Mchose V9 Pro / Bluetooth / Об'ємний звук 7.1 / 2.4G / Black-Red",
+    "price": 2899
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "headphones",
+  "uk": "Які товари в категорії headphones коштують до 20000 грн?",
+  "en": "Which products in the headphones category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Бездротові навушники Mchose V9 Pro Black-Red BT/2.4G",
+    "price": 2999
+   },
+   {
+    "title": "Навушники бездротові MCHOSE V9 Pro Pink",
+    "price": 2649
+   },
+   {
+    "title": "Бездротові ігрові навушники Mchose V9 Pro / Bluetooth / Об'ємний звук 7.1 / 2.4G / Black-Red",
+    "price": 2899
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "monitors",
+  "uk": "Які товари в категорії monitors коштують до 5000 грн?",
+  "en": "Which products in the monitors category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Монітор 15.6\" Acer Portable PM161QB1bmiuux (UM.ZP1EE.101)",
+    "price": 4799
+   },
+   {
+    "title": "Монітор 23.8\" Lenovo Legion R24s Raven Black (68CBGAC2UA)",
+    "price": 3999
+   },
+   {
+    "title": "Монітор 24\" Samsung Essential S3 (LS24D360GAIXUA)",
+    "price": 3999
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "monitors",
+  "uk": "Які товари в категорії monitors коштують до 10000 грн?",
+  "en": "Which products in the monitors category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Монітор 15.6\" Acer Portable PM161QB1bmiuux (UM.ZP1EE.101)",
+    "price": 4799
+   },
+   {
+    "title": "Монітор 27\" Samsung Odyssey G5 (LS27FG532EIXUA) -- QHD 2K / IPS / 200Hz / 1 мс (MPRT) / FreeSync Premium / Black Equalizer / Eye Saver Mode",
+    "price": 8999
+   },
+   {
+    "title": "Монітор 23.8\" Lenovo Legion R24s Raven Black (68CBGAC2UA)",
+    "price": 3999
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "monitors",
+  "uk": "Які товари в категорії monitors коштують до 20000 грн?",
+  "en": "Which products in the monitors category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Монітор 15.6\" Acer Portable PM161QB1bmiuux (UM.ZP1EE.101)",
+    "price": 4799
+   },
+   {
+    "title": "Монітор 27\" Samsung Odyssey G5 (LS27FG532EIXUA) -- QHD 2K / IPS / 200Hz / 1 мс (MPRT) / FreeSync Premium / Black Equalizer / Eye Saver Mode",
+    "price": 8999
+   },
+   {
+    "title": "Монітор 23.8\" Lenovo Legion R24s Raven Black (68CBGAC2UA)",
+    "price": 3999
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "refrigerators",
+  "uk": "Які товари в категорії refrigerators коштують до 5000 грн?",
+  "en": "Which products in the refrigerators category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Однокамерний холодильник Ardesto DFM-50W",
+    "price": 3789
+   },
+   {
+    "title": "Однокамерний холодильник Grunhelm VRH-S85M48-W",
+    "price": 4999
+   },
+   {
+    "title": "Однокамерний холодильник Grunhelm VRH-S51M44-W (BP121988)",
+    "price": 3609
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "refrigerators",
+  "uk": "Які товари в категорії refrigerators коштують до 10000 грн?",
+  "en": "Which products in the refrigerators category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Двокамерний холодильник INTERLUX ILR-0155W",
+    "price": 8899
+   },
+   {
+    "title": "Однокамерний холодильник Ardesto DFM-50W",
+    "price": 3789
+   },
+   {
+    "title": "Холодильник барний INTERLUX ILR-0050W",
+    "price": 5110
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "refrigerators",
+  "uk": "Які товари в категорії refrigerators коштують до 20000 грн?",
+  "en": "Which products in the refrigerators category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Двокамерний холодильник Gorenje NRK418ECS4",
+    "price": 18999
+   },
+   {
+    "title": "Двокамерний холодильник Gorenje RK416EPS4",
+    "price": 15199
+   },
+   {
+    "title": "Двокамерний холодильник Gorenje Primary Line RF414EPS4",
+    "price": 10999
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "routers",
+  "uk": "Які товари в категорії routers коштують до 5000 грн?",
+  "en": "Which products in the routers category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Маршрутизатор TP-LINK Archer BE230 WiFi7 / BE3600 / 2,5 Гбіт/с / USB 3.0",
+    "price": 3999
+   },
+   {
+    "title": "Маршрутизатор Cudy WR3000 (73-00512) WiFi6 / AX3000 / 1Гбіт/с",
+    "price": 1625
+   },
+   {
+    "title": "Маршрутизатор Asus RT-AX52 Pro WiFi6 / AX3000 / 1Гбіт/с / Підтримка MESH (90IG08T0-MO3H10)",
+    "price": 2449
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "routers",
+  "uk": "Які товари в категорії routers коштують до 10000 грн?",
+  "en": "Which products in the routers category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Маршрутизатор Keenetic Hero (KN-1012) WiFi6 / AX3000 / 2.5Гбіт/с / підтримка MESH",
+    "price": 6799
+   },
+   {
+    "title": "Маршрутизатор TP-LINK Archer BE230 WiFi7 / BE3600 / 2,5 Гбіт/с / USB 3.0",
+    "price": 3999
+   },
+   {
+    "title": "Маршрутизатор Cudy WR3000 (73-00512) WiFi6 / AX3000 / 1Гбіт/с",
+    "price": 1625
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "routers",
+  "uk": "Які товари в категорії routers коштують до 20000 грн?",
+  "en": "Which products in the routers category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Маршрутизатор Keenetic Hero (KN-1012) WiFi6 / AX3000 / 2.5Гбіт/с / підтримка MESH",
+    "price": 6799
+   },
+   {
+    "title": "Маршрутизатор TP-LINK Archer BE230 WiFi7 / BE3600 / 2,5 Гбіт/с / USB 3.0",
+    "price": 3999
+   },
+   {
+    "title": "Маршрутизатор Cudy WR3000 (73-00512) WiFi6 / AX3000 / 1Гбіт/с",
+    "price": 1625
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "smartphones",
+  "uk": "Які товари в категорії smartphones коштують до 5000 грн?",
+  "en": "Which products in the smartphones category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Мобільний телефон Motorola G06 4/64GB PANTONE Tendril (1165856)",
+    "price": 4499
+   },
+   {
+    "title": "Мобільний телефон Samsung Galaxy A07 4/128GB Light Violet (SM-A075FLVGSEK)",
+    "price": 4899
+   },
+   {
+    "title": "Мобільний телефон Samsung Galaxy A07 4/128GB Black (SM-A075FZKGSEK)",
+    "price": 4899
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "smartphones",
+  "uk": "Які товари в категорії smartphones коштують до 10000 грн?",
+  "en": "Which products in the smartphones category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Black (1183675)",
+    "price": 9499
+   },
+   {
+    "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Purple (1183677)",
+    "price": 9499
+   },
+   {
+    "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Glacier Blue (1183676)",
+    "price": 9499
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "smartphones",
+  "uk": "Які товари в категорії smartphones коштують до 20000 грн?",
+  "en": "Which products in the smartphones category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Black (1183675)",
+    "price": 9499
+   },
+   {
+    "title": "Мобільний телефон Motorola Edge 60 12/256GB Shamrock (1165854)",
+    "price": 14999
+   },
+   {
+    "title": "Мобільний телефон Xiaomi Redmi Note 15 8/256GB Purple (1183677)",
+    "price": 9499
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "tablets",
+  "uk": "Які товари в категорії tablets коштують до 10000 грн?",
+  "en": "Which products in the tablets category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Планшет TECLAST P30 10.1\" (4+8)/128Гб Android 14 Чорний-блакитний (101941302)",
+    "price": 5609
+   },
+   {
+    "title": "Планшет Lenovo Idea Tab Matte Edition Wi-Fi 8/128GB Polar Blue (ZAFR0701UA)",
+    "price": 9499
+   },
+   {
+    "title": "Планшет Doogee Tab G6+ LTE 8/256GB Grey",
+    "price": 7199
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "tablets",
+  "uk": "Які товари в категорії tablets коштують до 20000 грн?",
+  "en": "Which products in the tablets category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Планшет Samsung Galaxy Tab A11 Plus 5G 8/256GB Gray (SM-X236BZAPEUC)",
+    "price": 15299
+   },
+   {
+    "title": "Планшет Samsung Galaxy Tab A11 Plus Wi-Fi 8/256GB Gray (SM-X230NZAPEUC)",
+    "price": 13499
+   },
+   {
+    "title": "Планшет TECLAST P30 10.1\" (4+8)/128Гб Android 14 Чорний-блакитний (101941302)",
+    "price": 5609
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "tvs",
+  "uk": "Які товари в категорії tvs коштують до 5000 грн?",
+  "en": "Which products in the tvs category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Телевізор Mystery 32\" MTV-3220HT2",
+    "price": 4599
+   },
+   {
+    "title": "Телевізор Satelit 24\" 24H8000T",
+    "price": 3599
+   },
+   {
+    "title": "Телевізор Mystery 24\" MTV-2450HST2",
+    "price": 4199
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "tvs",
+  "uk": "Які товари в категорії tvs коштують до 10000 грн?",
+  "en": "Which products in the tvs category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Телевізор Ergo QLED 32'' 32JHQ7500",
+    "price": 6799
+   },
+   {
+    "title": "Телевізор Ergo QLED 40'' 40JFQ7500",
+    "price": 9999
+   },
+   {
+    "title": "Телевізор Ergo QLED 32'' 32JFQ7500",
+    "price": 8199
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "tvs",
+  "uk": "Які товари в категорії tvs коштують до 20000 грн?",
+  "en": "Which products in the tvs category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Телевізор Ergo QLED 32'' 32JHQ7500",
+    "price": 6799
+   },
+   {
+    "title": "Телевізор Ergo QLED 40'' 40JFQ7500",
+    "price": 9999
+   },
+   {
+    "title": "Телевізор Ergo QLED 32'' 32JFQ7500",
+    "price": 8199
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "vacuum_cleaners",
+  "uk": "Які товари в категорії vacuum_cleaners коштують до 5000 грн?",
+  "en": "Which products in the vacuum_cleaners category cost under 5000 UAH?",
+  "expected": [
+   {
+    "title": "Пилосос без мішка Electrolux EL31C2OG",
+    "price": 3499
+   },
+   {
+    "title": "Пилосос без мішка Electrolux ECGC21-2IW",
+    "price": 2999
+   },
+   {
+    "title": "Пилосос без мішка BOSCH BGS05X240",
+    "price": 4599
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "vacuum_cleaners",
+  "uk": "Які товари в категорії vacuum_cleaners коштують до 10000 грн?",
+  "en": "Which products in the vacuum_cleaners category cost under 10000 UAH?",
+  "expected": [
+   {
+    "title": "Електрична швабра Philips OneUp серії 5000 XV5113/01",
+    "price": 8499
+   },
+   {
+    "title": "Пилосос без мішка Electrolux EL31C2OG",
+    "price": 3499
+   },
+   {
+    "title": "Мийний пилосос-плямовивідник Rowenta Clean It Compact IN3020F0",
+    "price": 7999
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "vacuum_cleaners",
+  "uk": "Які товари в категорії vacuum_cleaners коштують до 20000 грн?",
+  "en": "Which products in the vacuum_cleaners category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Електрична швабра Philips OneUp серії 5000 XV5113/01",
+    "price": 8499
+   },
+   {
+    "title": "Робот-пилосос миючий Dreame Bot D20 Ultra (RLD31SE)",
+    "price": 19999
+   },
+   {
+    "title": "Пилосос без мішка Electrolux EL31C2OG",
+    "price": 3499
+   }
+  ]
+ },
+ {
+  "type": "budget",
+  "category": "washing_machines",
+  "uk": "Які товари в категорії washing_machines коштують до 20000 грн?",
+  "en": "Which products in the washing_machines category cost under 20000 UAH?",
+  "expected": [
+   {
+    "title": "Пральна машина з вертикальним завантаженням Indesit BTW S50400 EU/N",
+    "price": 13999
+   },
+   {
+    "title": "Пральна машина вузька Beko BM3WFSU47215WPBB2",
+    "price": 14499
+   },
+   {
+    "title": "Пральна машина вузька Indesit OMTWSE 61293 WK UA",
+    "price": 12599
+   }
+  ]
+ },
+ {
+  "type": "brand",
+  "category": "headphones",
+  "uk": "Скільки товарів бренду JBL є в категорії headphones?",
+  "en": "How many JBL products are in the headphones category?",
+  "expected": {
+   "brand": "JBL",
+   "count": 25
+  }
+ },
+ {
+  "type": "brand",
+  "category": "headphones",
+  "uk": "Скільки товарів бренду Panasonic є в категорії headphones?",
+  "en": "How many Panasonic products are in the headphones category?",
+  "expected": {
+   "brand": "Panasonic",
+   "count": 13
+  }
+ },
+ {
+  "type": "brand",
+  "category": "laptops",
+  "uk": "Скільки товарів бренду ASUS є в категорії laptops?",
+  "en": "How many ASUS products are in the laptops category?",
+  "expected": {
+   "brand": "ASUS",
+   "count": 20
+  }
+ },
+ {
+  "type": "brand",
+  "category": "laptops",
+  "uk": "Скільки товарів бренду HP є в категорії laptops?",
+  "en": "How many HP products are in the laptops category?",
+  "expected": {
+   "brand": "HP",
+   "count": 16
+  }
+ },
+ {
+  "type": "brand",
+  "category": "monitors",
+  "uk": "Скільки товарів бренду Samsung є в категорії monitors?",
+  "en": "How many Samsung products are in the monitors category?",
+  "expected": {
+   "brand": "Samsung",
+   "count": 26
+  }
+ },
+ {
+  "type": "brand",
+  "category": "monitors",
+  "uk": "Скільки товарів бренду MSI є в категорії monitors?",
+  "en": "How many MSI products are in the monitors category?",
+  "expected": {
+   "brand": "MSI",
+   "count": 10
+  }
+ },
+ {
+  "type": "brand",
+  "category": "refrigerators",
+  "uk": "Скільки товарів бренду Gorenje є в категорії refrigerators?",
+  "en": "How many Gorenje products are in the refrigerators category?",
+  "expected": {
+   "brand": "Gorenje",
+   "count": 12
+  }
+ },
+ {
+  "type": "brand",
+  "category": "refrigerators",
+  "uk": "Скільки товарів бренду Grunhelm є в категорії refrigerators?",
+  "en": "How many Grunhelm products are in the refrigerators category?",
+  "expected": {
+   "brand": "Grunhelm",
+   "count": 7
+  }
+ },
+ {
+  "type": "brand",
+  "category": "routers",
+  "uk": "Скільки товарів бренду TP-LINK є в категорії routers?",
+  "en": "How many TP-LINK products are in the routers category?",
+  "expected": {
+   "brand": "TP-LINK",
+   "count": 25
+  }
+ },
+ {
+  "type": "brand",
+  "category": "routers",
+  "uk": "Скільки товарів бренду ASUS є в категорії routers?",
+  "en": "How many ASUS products are in the routers category?",
+  "expected": {
+   "brand": "ASUS",
+   "count": 9
+  }
+ },
+ {
+  "type": "brand",
+  "category": "smartphones",
+  "uk": "Скільки товарів бренду Samsung є в категорії smartphones?",
+  "en": "How many Samsung products are in the smartphones category?",
+  "expected": {
+   "brand": "Samsung",
+   "count": 43
+  }
+ },
+ {
+  "type": "brand",
+  "category": "smartphones",
+  "uk": "Скільки товарів бренду Apple є в категорії smartphones?",
+  "en": "How many Apple products are in the smartphones category?",
+  "expected": {
+   "brand": "Apple",
+   "count": 29
+  }
+ },
+ {
+  "type": "brand",
+  "category": "tablets",
+  "uk": "Скільки товарів бренду Apple є в категорії tablets?",
+  "en": "How many Apple products are in the tablets category?",
+  "expected": {
+   "brand": "Apple",
+   "count": 16
+  }
+ },
+ {
+  "type": "brand",
+  "category": "tablets",
+  "uk": "Скільки товарів бренду Lenovo є в категорії tablets?",
+  "en": "How many Lenovo products are in the tablets category?",
+  "expected": {
+   "brand": "Lenovo",
+   "count": 12
+  }
+ },
+ {
+  "type": "brand",
+  "category": "tvs",
+  "uk": "Скільки товарів бренду Samsung є в категорії tvs?",
+  "en": "How many Samsung products are in the tvs category?",
+  "expected": {
+   "brand": "Samsung",
+   "count": 22
+  }
+ },
+ {
+  "type": "brand",
+  "category": "tvs",
+  "uk": "Скільки товарів бренду LG є в категорії tvs?",
+  "en": "How many LG products are in the tvs category?",
+  "expected": {
+   "brand": "LG",
+   "count": 11
+  }
+ },
+ {
+  "type": "brand",
+  "category": "vacuum_cleaners",
+  "uk": "Скільки товарів бренду Dreame є в категорії vacuum_cleaners?",
+  "en": "How many Dreame products are in the vacuum_cleaners category?",
+  "expected": {
+   "brand": "Dreame",
+   "count": 15
+  }
+ },
+ {
+  "type": "brand",
+  "category": "vacuum_cleaners",
+  "uk": "Скільки товарів бренду Philips є в категорії vacuum_cleaners?",
+  "en": "How many Philips products are in the vacuum_cleaners category?",
+  "expected": {
+   "brand": "Philips",
+   "count": 10
+  }
+ },
+ {
+  "type": "brand",
+  "category": "washing_machines",
+  "uk": "Скільки товарів бренду Electrolux є в категорії washing_machines?",
+  "en": "How many Electrolux products are in the washing_machines category?",
+  "expected": {
+   "brand": "Electrolux",
+   "count": 13
+  }
+ },
+ {
+  "type": "brand",
+  "category": "washing_machines",
+  "uk": "Скільки товарів бренду Samsung є в категорії washing_machines?",
+  "en": "How many Samsung products are in the washing_machines category?",
+  "expected": {
+   "brand": "Samsung",
+   "count": 10
+  }
+ },
+ {
+  "type": "compare",
+  "category": "headphones",
+  "uk": "Порівняй рейтинги Навушники Defunc True Music ENC Black та Навушники Defunc True Music ENC Green (D4276M).",
+  "en": "Compare the ratings of Навушники Defunc True Music ENC Black and Навушники Defunc True Music ENC Green (D4276M).",
+  "expected": {
+   "p1_rating": 4.3,
+   "p2_rating": 4.3,
+   "p1_id": 296932928,
+   "p2_id": 320436982
+  }
+ },
+ {
+  "type": "compare",
+  "category": "headphones",
+  "uk": "Порівняй рейтинги Навушники Defunc True Music ENC Pink (D4275M) та Навушники Defunc True Music ENC Blue (D4274M).",
+  "en": "Compare the ratings of Навушники Defunc True Music ENC Pink (D4275M) and Навушники Defunc True Music ENC Blue (D4274M).",
+  "expected": {
+   "p1_rating": 4.3,
+   "p2_rating": 4.3,
+   "p1_id": 320436985,
+   "p2_id": 297022453
+  }
+ },
+ {
+  "type": "compare",
+  "category": "laptops",
+  "uk": "Порівняй рейтинги Ноутбук Acer Nitro Lite NL16-71G-56P7 (NH.DAAEU.001) Shale Black / 16” IPS WUXGA 165 Гц / Intel Core i5-13420H / RAM 16 ГБ / SSD 512 ГБ / nVidia GeForce RTX 3050, 6 ГБ та Ноутбук ASUS Vivobook 15 M1502YA-BQ580 (90NB0X22-M00VK0) Cool Silver / 15.6\" IPS / AMD Ryzen 7 5825U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури.",
+  "en": "Compare the ratings of Ноутбук Acer Nitro Lite NL16-71G-56P7 (NH.DAAEU.001) Shale Black / 16” IPS WUXGA 165 Гц / Intel Core i5-13420H / RAM 16 ГБ / SSD 512 ГБ / nVidia GeForce RTX 3050, 6 ГБ and Ноутбук ASUS Vivobook 15 M1502YA-BQ580 (90NB0X22-M00VK0) Cool Silver / 15.6\" IPS / AMD Ryzen 7 5825U / RAM 16 ГБ / SSD 512 ГБ / Підсвітка клавіатури.",
+  "expected": {
+   "p1_rating": 4.3,
+   "p2_rating": 4.7,
+   "p1_id": 528975609,
+   "p2_id": 556831704
+  }
+ },
+ {
+  "type": "compare",
+  "category": "laptops",
+  "uk": "Порівняй рейтинги Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV015 (90NR0KV1-M00880) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) та Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV016 (90NR0KV1-M00760) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 512 ГБ / RTX 5060, 8 ГБ / Зарядка по USB.",
+  "en": "Compare the ratings of Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV015 (90NR0KV1-M00880) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 1 ТБ / GeForce RTX 5060, 8 ГБ (TDP 115 Вт) and Ноутбук ASUS TUF Gaming A16 (2025) FA608UM-RV016 (90NR0KV1-M00760) Jaeger Gray / 16\" IPS WUXGA 165 Гц / AMD Ryzen 7 260 / RAM 16 ГБ / SSD 512 ГБ / RTX 5060, 8 ГБ / Зарядка по USB.",
+  "expected": {
+   "p1_rating": 4.8,
+   "p2_rating": 4.8,
+   "p1_id": 545024109,
+   "p2_id": 588446908
+  }
+ },
+ {
+  "type": "compare",
+  "category": "monitors",
+  "uk": "Порівняй рейтинги Монітор 27\" MSI MAG 274QRF-QD E2 -- Quantum Dot / Rapid IPS QHD (2K) / 180Hz / 1ms GtG / 8-Bit + FRC / DisplayHDR 400 / Type-C 65W PD / G-Sync Compatible / Adaptive Sync / HAS / Pivot / KVM / Console Mode 2K 120Hz та Монітор 24.5\" MSI MAG 256F E20 -- FullHD / Rapid IPS 200Hz / 0.5ms (GtG) / 8-Bit + FRC / sRGB 99% / Adaptive-Sync / HDR Ready / HDMI 2.0.",
+  "en": "Compare the ratings of Монітор 27\" MSI MAG 274QRF-QD E2 -- Quantum Dot / Rapid IPS QHD (2K) / 180Hz / 1ms GtG / 8-Bit + FRC / DisplayHDR 400 / Type-C 65W PD / G-Sync Compatible / Adaptive Sync / HAS / Pivot / KVM / Console Mode 2K 120Hz and Монітор 24.5\" MSI MAG 256F E20 -- FullHD / Rapid IPS 200Hz / 0.5ms (GtG) / 8-Bit + FRC / sRGB 99% / Adaptive-Sync / HDR Ready / HDMI 2.0.",
+  "expected": {
+   "p1_rating": 4.4,
+   "p2_rating": 4.6,
+   "p1_id": 422528760,
+   "p2_id": 593609332
+  }
+ },
+ {
+  "type": "compare",
+  "category": "monitors",
+  "uk": "Порівняй рейтинги Монітор 27\" Samsung Odyssey G5 (LS27FG502EIXUA) -- QHD 2K / Fast IPS / 180Hz / 1 мс (GTG) / HDR10 / FreeSync Premium / G-Sync Compatible / Pivot / Black Equalizer та Монітор 27\" MSI MAG 275QF - 2K QHD Rapid IPS / 180Hz / 0,5 мс GtG / 8-Bit + FRC / sRGB 101% / Adaptive-Sync / G-Sync Compatible / HDR Ready.",
+  "en": "Compare the ratings of Монітор 27\" Samsung Odyssey G5 (LS27FG502EIXUA) -- QHD 2K / Fast IPS / 180Hz / 1 мс (GTG) / HDR10 / FreeSync Premium / G-Sync Compatible / Pivot / Black Equalizer and Монітор 27\" MSI MAG 275QF - 2K QHD Rapid IPS / 180Hz / 0,5 мс GtG / 8-Bit + FRC / sRGB 101% / Adaptive-Sync / G-Sync Compatible / HDR Ready.",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.6,
+   "p1_id": 563378238,
+   "p2_id": 445326023
+  }
+ },
+ {
+  "type": "compare",
+  "category": "refrigerators",
+  "uk": "Порівняй рейтинги Двокамерний холодильник Samsung RB33J3200SA/UA та Двокамерний холодильник Bosch KGN36VL326.",
+  "en": "Compare the ratings of Двокамерний холодильник Samsung RB33J3200SA/UA and Двокамерний холодильник Bosch KGN36VL326.",
+  "expected": {
+   "p1_rating": 4.7,
+   "p2_rating": 4.7,
+   "p1_id": 11117173,
+   "p2_id": 129981199
+  }
+ },
+ {
+  "type": "compare",
+  "category": "refrigerators",
+  "uk": "Порівняй рейтинги Двокамерний холодильник Beko RCNA305K40XBRN та Двокамерний холодильник Bosch KGN39VL316.",
+  "en": "Compare the ratings of Двокамерний холодильник Beko RCNA305K40XBRN and Двокамерний холодильник Bosch KGN39VL316.",
+  "expected": {
+   "p1_rating": 4.4,
+   "p2_rating": 4.7,
+   "p1_id": 559502409,
+   "p2_id": 130057212
+  }
+ },
+ {
+  "type": "compare",
+  "category": "routers",
+  "uk": "Порівняй рейтинги Маршрутизатор TP-LINK TL-WR841N WiFi4/ N300/ 100 Мбіт/с та Маршрутизатор TP-LINK Archer A6 WiFi5/ AC1200 /1 Гбіт/с/ підтримка технології MESH.",
+  "en": "Compare the ratings of Маршрутизатор TP-LINK TL-WR841N WiFi4/ N300/ 100 Мбіт/с and Маршрутизатор TP-LINK Archer A6 WiFi5/ AC1200 /1 Гбіт/с/ підтримка технології MESH.",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.3,
+   "p1_id": 166472,
+   "p2_id": 81525513
+  }
+ },
+ {
+  "type": "compare",
+  "category": "routers",
+  "uk": "Порівняй рейтинги Маршрутизатор TP-LINK Archer A64 WiFi5/ AC1200/ 1 Гбіт/с та Маршрутизатор TP-LINK TL-WR840N WiFi4 / N300 / 100 Мбіт/с.",
+  "en": "Compare the ratings of Маршрутизатор TP-LINK Archer A64 WiFi5/ AC1200/ 1 Гбіт/с and Маршрутизатор TP-LINK TL-WR840N WiFi4 / N300 / 100 Мбіт/с.",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.5,
+   "p1_id": 323263657,
+   "p2_id": 3512172
+  }
+ },
+ {
+  "type": "compare",
+  "category": "smartphones",
+  "uk": "Порівняй рейтинги Мобільний телефон Samsung Galaxy S25 12/256GB Icyblue (SM-S931BLBGEUC) та Мобільний телефон Samsung Galaxy S25 12/256GB Navy (SM-S931BDBGEUC).",
+  "en": "Compare the ratings of Мобільний телефон Samsung Galaxy S25 12/256GB Icyblue (SM-S931BLBGEUC) and Мобільний телефон Samsung Galaxy S25 12/256GB Navy (SM-S931BDBGEUC).",
+  "expected": {
+   "p1_rating": 4.7,
+   "p2_rating": 4.7,
+   "p1_id": 473275514,
+   "p2_id": 473275554
+  }
+ },
+ {
+  "type": "compare",
+  "category": "smartphones",
+  "uk": "Порівняй рейтинги Мобільний телефон Samsung Galaxy S25 12/256GB Silver Shadow (SM-S931BZSGEUC) та Мобільний телефон Samsung Galaxy S25 Ultra 12GB/1TB Titanium Grey (SM-S938BZTHEUC).",
+  "en": "Compare the ratings of Мобільний телефон Samsung Galaxy S25 12/256GB Silver Shadow (SM-S931BZSGEUC) and Мобільний телефон Samsung Galaxy S25 Ultra 12GB/1TB Titanium Grey (SM-S938BZTHEUC).",
+  "expected": {
+   "p1_rating": 4.7,
+   "p2_rating": 4.7,
+   "p1_id": 473275569,
+   "p2_id": 473275164
+  }
+ },
+ {
+  "type": "compare",
+  "category": "tablets",
+  "uk": "Порівняй рейтинги Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Pink (MD4E4TY/A) та Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Yellow (MD4D4TY/A).",
+  "en": "Compare the ratings of Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Pink (MD4E4TY/A) and Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Yellow (MD4D4TY/A).",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.6,
+   "p1_id": 489490954,
+   "p2_id": 489490869
+  }
+ },
+ {
+  "type": "compare",
+  "category": "tablets",
+  "uk": "Порівняй рейтинги Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Silver (MD3Y4TY/A) та Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Graphite Gray (VHU5659EU).",
+  "en": "Compare the ratings of Планшет Apple iPad 11\" 2025 Wi-Fi 128GB Silver (MD3Y4TY/A) and Планшет Xiaomi Redmi Pad 2 Wi-Fi 4/128GB Graphite Gray (VHU5659EU).",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.6,
+   "p1_id": 489490789,
+   "p2_id": 517713444
+  }
+ },
+ {
+  "type": "compare",
+  "category": "tvs",
+  "uk": "Порівняй рейтинги Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME) та Телевізор Ergo 32\" 32GFS6500.",
+  "en": "Compare the ratings of Телевізор Xiaomi TV A Pro 32\" (L32M8-A2ME) and Телевізор Ergo 32\" 32GFS6500.",
+  "expected": {
+   "p1_rating": 4.5,
+   "p2_rating": 4.5,
+   "p1_id": 407314449,
+   "p2_id": 362684385
+  }
+ },
+ {
+  "type": "compare",
+  "category": "tvs",
+  "uk": "Порівняй рейтинги Телевізор Ergo QLED 60\" 60JUQ7500 та Телевізор Ergo QLED 43\" 43JUQ7555.",
+  "en": "Compare the ratings of Телевізор Ergo QLED 60\" 60JUQ7500 and Телевізор Ergo QLED 43\" 43JUQ7555.",
+  "expected": {
+   "p1_rating": 4.4,
+   "p2_rating": 4.4,
+   "p1_id": 541989285,
+   "p2_id": 594178381
+  }
+ },
+ {
+  "type": "compare",
+  "category": "vacuum_cleaners",
+  "uk": "Порівняй рейтинги Пилосос без мішка BOSCH BGS05A220 та Пилосос без мішка BOSCH BGC05AAA1.",
+  "en": "Compare the ratings of Пилосос без мішка BOSCH BGS05A220 and Пилосос без мішка BOSCH BGC05AAA1.",
+  "expected": {
+   "p1_rating": 4.4,
+   "p2_rating": 4.4,
+   "p1_id": 35013239,
+   "p2_id": 35068047
+  }
+ },
+ {
+  "type": "compare",
+  "category": "vacuum_cleaners",
+  "uk": "Порівняй рейтинги Пилосос без мішка BOSCH BGS05A225 та Пилосос без мішка RZTK VC 800 (модель 2025 року).",
+  "en": "Compare the ratings of Пилосос без мішка BOSCH BGS05A225 and Пилосос без мішка RZTK VC 800 (модель 2025 року).",
+  "expected": {
+   "p1_rating": 4.4,
+   "p2_rating": 4.6,
+   "p1_id": 70232396,
+   "p2_id": 256903911
+  }
+ },
+ {
+  "type": "compare",
+  "category": "washing_machines",
+  "uk": "Порівняй рейтинги Пральна машина вузька Whirlpool WRBSB 6228 B UA та Пральна машина вузька Indesit OMTWSE 61051 WK UA.",
+  "en": "Compare the ratings of Пральна машина вузька Whirlpool WRBSB 6228 B UA and Пральна машина вузька Indesit OMTWSE 61051 WK UA.",
+  "expected": {
+   "p1_rating": 4.7,
+   "p2_rating": 4.5,
+   "p1_id": 354184203,
+   "p2_id": 248379733
+  }
+ },
+ {
+  "type": "compare",
+  "category": "washing_machines",
+  "uk": "Порівняй рейтинги Пральна машина вузька Gorenje WNHA62SAS/UA та Пральна машина вузька Electrolux EW6S404WU.",
+  "en": "Compare the ratings of Пральна машина вузька Gorenje WNHA62SAS/UA and Пральна машина вузька Electrolux EW6S404WU.",
+  "expected": {
+   "p1_rating": 4.6,
+   "p2_rating": 4.5,
+   "p1_id": 403290789,
+   "p2_id": 312980659
+  }
+ }
+]

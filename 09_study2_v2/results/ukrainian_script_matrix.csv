@@ -1,7 +1,0 @@
-tokenizer,cyrillic,best_latin_system,best_latin,penalty_vs_best_latin_pct,cheaper,dstu_a_pct,dstu_b_pct,kmu_55_pct
-gemma4,11599471,kmu_55,12275729,-5.5,Cyrillic,15.5,13.8,5.8
-grok,13603427,kmu_55,13117613,3.7,Latin,7.6,4.0,-3.6
-llama4,11370119,kmu_55,12453450,-8.7,Cyrillic,19.0,17.5,9.5
-mistral,12604512,kmu_55,13087790,-3.7,Cyrillic,12.0,11.6,3.8
-o200k_base,12261674,kmu_55,12556681,-2.3,Cyrillic,10.8,10.2,2.4
-qwen3.5,12534767,kmu_55,12835884,-2.3,Cyrillic,10.4,9.4,2.4

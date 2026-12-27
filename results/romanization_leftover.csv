@@ -1,0 +1,25 @@
+split,lang,version,target_script,leftover_letters,letters,leftover_pct
+devtest,uk,KMU 55,Latin,0,121374,0.0
+devtest,uk,DSTU A,Latin,0,115686,0.0
+devtest,uk,DSTU B,Latin,0,124576,0.0
+devtest,ru,ICAO 9303,Latin,0,127118,0.0
+devtest,be,National 2007,Latin,1,132320,0.0008
+devtest,bg,Streamlined 2009,Latin,0,119091,0.0
+devtest,mk,Official,Latin,0,117145,0.0
+devtest,sr,Gaj Latin,Latin,0,108662,0.0
+devtest,kk,Latin 2021,Latin,0,115835,0.0
+devtest,az,Cyrillic 1958,Cyrillic,15,121600,0.0123
+devtest,mo,Cyrillic 1967,Cyrillic,23,119894,0.0192
+devtest,mo,Cyrillic 1967 max,Cyrillic,23,118705,0.0194
+dev,uk,KMU 55,Latin,0,115838,0.0
+dev,uk,DSTU A,Latin,0,110762,0.0
+dev,uk,DSTU B,Latin,0,119091,0.0
+dev,ru,ICAO 9303,Latin,0,122786,0.0
+dev,be,National 2007,Latin,1,127916,0.0008
+dev,bg,Streamlined 2009,Latin,0,112751,0.0
+dev,mk,Official,Latin,0,110624,0.0
+dev,sr,Gaj Latin,Latin,0,103286,0.0
+dev,kk,Latin 2021,Latin,0,109891,0.0
+dev,az,Cyrillic 1958,Cyrillic,24,115466,0.0208
+dev,mo,Cyrillic 1967,Cyrillic,11,113624,0.0097
+dev,mo,Cyrillic 1967 max,Cyrillic,11,112535,0.0098

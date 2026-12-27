@@ -1,0 +1,74 @@
+{
+ "ukr_Cyrl": {
+  "train_parquet_bytes": 91241545309,
+  "files": 20
+ },
+ "ukr_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "rus_Cyrl": {
+  "train_parquet_bytes": 1987554520397,
+  "files": 440
+ },
+ "rus_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "bel_Cyrl": {
+  "train_parquet_bytes": 4157557300,
+  "files": 1
+ },
+ "bel_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "bul_Cyrl": {
+  "train_parquet_bytes": 49044014988,
+  "files": 12
+ },
+ "bul_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "mkd_Cyrl": {
+  "train_parquet_bytes": 5173137721,
+  "files": 2
+ },
+ "mkd_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "srp_Cyrl": {
+  "train_parquet_bytes": 9282455275,
+  "files": 2
+ },
+ "srp_Latn": {
+  "train_parquet_bytes": 1107680326,
+  "files": 1
+ },
+ "kaz_Cyrl": {
+  "train_parquet_bytes": 6797763133,
+  "files": 2
+ },
+ "kaz_Latn": {
+  "train_parquet_bytes": 0,
+  "files": 0
+ },
+ "azj_Cyrl": {
+  "train_parquet_bytes": 11991063,
+  "files": 1
+ },
+ "azj_Latn": {
+  "train_parquet_bytes": 11261369599,
+  "files": 3
+ },
+ "ron_Cyrl": {
+  "train_parquet_bytes": 5677833,
+  "files": 1
+ },
+ "ron_Latn": {
+  "train_parquet_bytes": 91670592103,
+  "files": 20
+ }
+}
