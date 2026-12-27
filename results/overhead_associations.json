@@ -1,0 +1,62 @@
+{
+ "cyr_entries": {
+  "name": "Cyrillic vocabulary entries",
+  "spearman_rho": -0.881,
+  "spearman_p": 0.0038503204637324023,
+  "pearson_r": -0.7919,
+  "pearson_p": 0.019151219529129036,
+  "n": 8,
+  "spearman_p_exact": 0.007242063492063492,
+  "spearman_p_holm": 0.021726190476190475
+ },
+ "cyr_share_pct": {
+  "name": "Cyrillic share of vocabulary (%)",
+  "spearman_rho": -0.8095,
+  "spearman_p": 0.01490266768623008,
+  "pearson_r": -0.8108,
+  "pearson_p": 0.014629991317742591,
+  "n": 8,
+  "spearman_p_exact": 0.02177579365079365,
+  "spearman_p_holm": 0.02177579365079365
+ },
+ "ua_specific_entries": {
+  "name": "Ukrainian-specific entries",
+  "spearman_rho": -1.0,
+  "spearman_p": 0.0,
+  "pearson_r": -0.888,
+  "pearson_p": 0.00322261758359648,
+  "n": 8,
+  "spearman_p_exact": 4.96031746031746e-05,
+  "spearman_p_holm": 0.00029761904761904765
+ },
+ "mean_chars_per_cyr_entry": {
+  "name": "Mean characters per Cyrillic entry",
+  "spearman_rho": -0.8571,
+  "spearman_p": 0.006530017254715293,
+  "pearson_r": -0.7794,
+  "pearson_p": 0.022596685287335914,
+  "n": 8,
+  "spearman_p_exact": 0.010714285714285714,
+  "spearman_p_holm": 0.021726190476190475
+ },
+ "single_token_freqweighted_pct": {
+  "name": "Frequency-weighted single-token coverage (%)",
+  "spearman_rho": -0.9762,
+  "spearman_p": 3.3143960262000996e-05,
+  "pearson_r": -0.9692,
+  "pearson_p": 7.136671848959191e-05,
+  "n": 8,
+  "spearman_p_exact": 0.0003968253968253968,
+  "spearman_p_holm": 0.001984126984126984
+ },
+ "top1000_single_token_pct": {
+  "name": "Top-1000 word single-token coverage (%)",
+  "spearman_rho": -0.9762,
+  "spearman_p": 3.3143960262000996e-05,
+  "pearson_r": -0.8738,
+  "pearson_p": 0.004559257577371315,
+  "n": 8,
+  "spearman_p_exact": 0.0003968253968253968,
+  "spearman_p_holm": 0.001984126984126984
+ }
+}

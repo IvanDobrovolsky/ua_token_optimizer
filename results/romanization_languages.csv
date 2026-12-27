@@ -1,0 +1,241 @@
+split,lang,version,tokenizer,cyrillic_tokens,latin_tokens,latin_vs_cyrillic_pct,ci_lo,ci_hi,cheaper,parity_cyrillic,parity_latin
+devtest,uk,KMU 55,cl100k_base,80590.0,58501.0,-27.41,-27.77,-27.06,Latin,2.9649,2.1523
+devtest,uk,DSTU A,cl100k_base,80590.0,62506.0,-22.44,-22.83,-22.07,Latin,2.9649,2.2996
+devtest,uk,DSTU B,cl100k_base,80590.0,60782.0,-24.58,-24.96,-24.22,Latin,2.9649,2.2362
+devtest,uk,KMU 55,o200k_base,46942.0,52977.0,12.86,12.14,13.58,Cyrillic,1.7469,1.9715
+devtest,uk,DSTU A,o200k_base,46942.0,55331.0,17.87,17.14,18.59,Cyrillic,1.7469,2.0591
+devtest,uk,DSTU B,o200k_base,46942.0,55429.0,18.08,17.32,18.83,Cyrillic,1.7469,2.0627
+devtest,uk,KMU 55,llama4,41556.0,52650.0,26.7,25.79,27.6,Cyrillic,1.5364,1.9466
+devtest,uk,DSTU A,llama4,41556.0,54994.0,32.34,31.42,33.27,Cyrillic,1.5364,2.0333
+devtest,uk,DSTU B,llama4,41556.0,54938.0,32.2,31.25,33.14,Cyrillic,1.5364,2.0312
+devtest,uk,KMU 55,gemma4,43591.0,52565.0,20.59,19.78,21.34,Cyrillic,1.6078,1.9387
+devtest,uk,DSTU A,gemma4,43591.0,55207.0,26.65,25.83,27.45,Cyrillic,1.6078,2.0362
+devtest,uk,DSTU B,gemma4,43591.0,54805.0,25.73,24.89,26.55,Cyrillic,1.6078,2.0214
+devtest,uk,KMU 55,qwen3,68979.0,58839.0,-14.7,-15.14,-14.27,Latin,2.4974,2.1303
+devtest,uk,DSTU A,qwen3,68979.0,62304.0,-9.68,-10.16,-9.21,Latin,2.4974,2.2558
+devtest,uk,DSTU B,qwen3,68979.0,61025.0,-11.53,-12.01,-11.07,Latin,2.4974,2.2094
+devtest,uk,KMU 55,qwen3.5,47823.0,55057.0,15.13,14.39,15.87,Cyrillic,1.7372,2.0
+devtest,uk,DSTU A,qwen3.5,47823.0,57234.0,19.68,18.93,20.47,Cyrillic,1.7372,2.079
+devtest,uk,DSTU B,qwen3.5,47823.0,56877.0,18.93,18.17,19.71,Cyrillic,1.7372,2.0661
+devtest,uk,KMU 55,mistral,48065.0,55794.0,16.08,15.37,16.82,Cyrillic,1.7273,2.0051
+devtest,uk,DSTU A,mistral,48065.0,57544.0,19.72,19.03,20.4,Cyrillic,1.7273,2.068
+devtest,uk,DSTU B,mistral,48065.0,57747.0,20.14,19.39,20.89,Cyrillic,1.7273,2.0753
+devtest,uk,KMU 55,grok,53842.0,56472.0,4.88,4.32,5.49,Cyrillic,2.0015,2.0993
+devtest,uk,DSTU A,grok,53842.0,61392.0,14.02,13.38,14.66,Cyrillic,2.0015,2.2821
+devtest,uk,DSTU B,grok,53842.0,59052.0,9.68,9.04,10.28,Cyrillic,2.0015,2.1952
+devtest,ru,ICAO 9303,cl100k_base,66891.0,58434.0,-12.64,-13.17,-12.13,Latin,2.4609,2.1498
+devtest,ru,ICAO 9303,o200k_base,38151.0,52556.0,37.76,36.44,39.01,Cyrillic,1.4197,1.9558
+devtest,ru,ICAO 9303,llama4,33177.0,52477.0,58.17,56.57,59.71,Cyrillic,1.2266,1.9402
+devtest,ru,ICAO 9303,gemma4,36971.0,51840.0,40.22,38.94,41.5,Cyrillic,1.3636,1.912
+devtest,ru,ICAO 9303,qwen3,48434.0,58827.0,21.46,20.42,22.48,Cyrillic,1.7536,2.1299
+devtest,ru,ICAO 9303,qwen3.5,37489.0,54109.0,44.33,42.88,45.77,Cyrillic,1.3618,1.9655
+devtest,ru,ICAO 9303,mistral,41820.0,54797.0,31.03,30.04,32.04,Cyrillic,1.5029,1.9693
+devtest,ru,ICAO 9303,grok,49431.0,56788.0,14.88,14.11,15.67,Cyrillic,1.8375,2.111
+devtest,be,National 2007,cl100k_base,95068.0,69864.0,-26.51,-26.81,-26.21,Latin,3.4976,2.5703
+devtest,be,National 2007,o200k_base,53330.0,61322.0,14.99,14.41,15.55,Cyrillic,1.9846,2.282
+devtest,be,National 2007,llama4,60234.0,60701.0,0.78,0.34,1.19,Cyrillic,2.227,2.2443
+devtest,be,National 2007,gemma4,58673.0,60980.0,3.93,3.53,4.39,Cyrillic,2.164,2.2491
+devtest,be,National 2007,qwen3,82058.0,67658.0,-17.55,-17.9,-17.19,Latin,2.971,2.4496
+devtest,be,National 2007,qwen3.5,65257.0,64424.0,-1.28,-1.7,-0.84,Latin,2.3705,2.3402
+devtest,be,National 2007,mistral,59901.0,64228.0,7.22,6.75,7.7,Cyrillic,2.1527,2.3082
+devtest,be,National 2007,grok,76392.0,69356.0,-9.21,-9.56,-8.86,Latin,2.8397,2.5782
+devtest,bg,Streamlined 2009,cl100k_base,71501.0,53804.0,-24.75,-25.08,-24.41,Latin,2.6306,1.9795
+devtest,bg,Streamlined 2009,o200k_base,46030.0,47878.0,4.01,3.39,4.63,Cyrillic,1.7129,1.7817
+devtest,bg,Streamlined 2009,llama4,40584.0,48221.0,18.82,18.06,19.56,Cyrillic,1.5005,1.7829
+devtest,bg,Streamlined 2009,gemma4,43903.0,48139.0,9.65,9.02,10.32,Cyrillic,1.6193,1.7755
+devtest,bg,Streamlined 2009,qwen3,60886.0,54165.0,-11.04,-11.51,-10.59,Latin,2.2044,1.9611
+devtest,bg,Streamlined 2009,qwen3.5,45748.0,49903.0,9.08,8.38,9.76,Cyrillic,1.6618,1.8127
+devtest,bg,Streamlined 2009,mistral,45702.0,50412.0,10.31,9.65,10.93,Cyrillic,1.6424,1.8117
+devtest,bg,Streamlined 2009,grok,55030.0,52274.0,-5.01,-5.48,-4.53,Latin,2.0456,1.9432
+devtest,mk,Official,cl100k_base,75025.0,52654.0,-29.82,-30.14,-29.5,Latin,2.7602,1.9372
+devtest,mk,Official,o200k_base,47932.0,46231.0,-3.55,-3.98,-3.12,Latin,1.7837,1.7204
+devtest,mk,Official,llama4,45339.0,46676.0,2.95,2.47,3.43,Cyrillic,1.6763,1.7257
+devtest,mk,Official,gemma4,48281.0,46205.0,-4.3,-4.7,-3.86,Latin,1.7807,1.7042
+devtest,mk,Official,qwen3,62702.0,53082.0,-15.34,-15.7,-14.96,Latin,2.2702,1.9219
+devtest,mk,Official,qwen3.5,49951.0,48118.0,-3.67,-4.11,-3.2,Latin,1.8145,1.7479
+devtest,mk,Official,mistral,45651.0,48146.0,5.47,4.95,6.0,Cyrillic,1.6406,1.7303
+devtest,mk,Official,grok,56903.0,51132.0,-10.14,-10.55,-9.72,Latin,2.1153,1.9007
+devtest,sr,Gaj Latin,cl100k_base,78848.0,50993.0,-35.33,-35.67,-35.0,Latin,2.9008,1.8761
+devtest,sr,Gaj Latin,o200k_base,47810.0,40795.0,-14.67,-15.06,-14.29,Latin,1.7792,1.5181
+devtest,sr,Gaj Latin,llama4,45203.0,42816.0,-5.28,-5.67,-4.88,Latin,1.6713,1.583
+devtest,sr,Gaj Latin,gemma4,46916.0,41009.0,-12.59,-12.98,-12.21,Latin,1.7304,1.5125
+devtest,sr,Gaj Latin,qwen3,64416.0,51338.0,-20.3,-20.71,-19.9,Latin,2.3322,1.8587
+devtest,sr,Gaj Latin,qwen3.5,49663.0,43549.0,-12.31,-12.72,-11.93,Latin,1.804,1.5819
+devtest,sr,Gaj Latin,mistral,45626.0,42744.0,-6.32,-6.68,-5.97,Latin,1.6397,1.5361
+devtest,sr,Gaj Latin,grok,52992.0,49867.0,-5.9,-6.34,-5.45,Latin,1.9699,1.8537
+devtest,kk,Latin 2021,cl100k_base,102779.0,62743.0,-38.95,-39.16,-38.72,Latin,3.7813,2.3083
+devtest,kk,Latin 2021,o200k_base,42562.0,55021.0,29.27,28.38,30.14,Cyrillic,1.5839,2.0475
+devtest,kk,Latin 2021,llama4,49405.0,55915.0,13.18,12.58,13.76,Cyrillic,1.8266,2.0673
+devtest,kk,Latin 2021,gemma4,55216.0,56476.0,2.28,1.81,2.75,Cyrillic,2.0365,2.083
+devtest,kk,Latin 2021,qwen3,83128.0,60788.0,-26.87,-27.15,-26.57,Latin,3.0097,2.2009
+devtest,kk,Latin 2021,qwen3.5,60474.0,58004.0,-4.08,-4.5,-3.67,Latin,2.1967,2.107
+devtest,kk,Latin 2021,mistral,57002.0,58569.0,2.75,2.27,3.25,Cyrillic,2.0485,2.1048
+devtest,kk,Latin 2021,grok,88440.0,63037.0,-28.72,-29.05,-28.39,Latin,3.2876,2.3433
+devtest,az,Cyrillic 1958,cl100k_base,125018.0,71695.0,-42.65,-42.85,-42.45,Latin,4.5995,2.6377
+devtest,az,Cyrillic 1958,o200k_base,63072.0,46043.0,-27.0,-27.46,-26.57,Latin,2.3471,1.7134
+devtest,az,Cyrillic 1958,llama4,72039.0,49086.0,-31.86,-32.21,-31.51,Latin,2.6635,1.8148
+devtest,az,Cyrillic 1958,gemma4,70694.0,54891.0,-22.35,-22.68,-22.03,Latin,2.6074,2.0245
+devtest,az,Cyrillic 1958,qwen3,93891.0,68811.0,-26.71,-27.03,-26.39,Latin,3.3994,2.4913
+devtest,az,Cyrillic 1958,qwen3.5,78813.0,54365.0,-31.02,-31.36,-30.68,Latin,2.8629,1.9748
+devtest,az,Cyrillic 1958,mistral,74867.0,50294.0,-32.82,-33.2,-32.46,Latin,2.6905,1.8074
+devtest,az,Cyrillic 1958,grok,109752.0,73301.0,-33.21,-33.49,-32.94,Latin,4.0798,2.7248
+devtest,mo,Cyrillic 1967,cl100k_base,89936.0,50979.0,-43.32,-43.62,-43.03,Latin,3.3088,1.8755
+devtest,mo,Cyrillic 1967 max,cl100k_base,90206.0,50979.0,-43.49,-43.78,-43.2,Latin,3.3187,1.8755
+devtest,mo,Cyrillic 1967,o200k_base,61697.0,43832.0,-28.96,-29.34,-28.58,Latin,2.296,1.6311
+devtest,mo,Cyrillic 1967 max,o200k_base,62260.0,43832.0,-29.6,-29.97,-29.23,Latin,2.3169,1.6311
+devtest,mo,Cyrillic 1967,llama4,61401.0,39721.0,-35.31,-35.67,-34.94,Latin,2.2702,1.4686
+devtest,mo,Cyrillic 1967 max,llama4,61982.0,39721.0,-35.92,-36.27,-35.55,Latin,2.2916,1.4686
+devtest,mo,Cyrillic 1967,gemma4,63154.0,42702.0,-32.38,-32.75,-32.0,Latin,2.3293,1.575
+devtest,mo,Cyrillic 1967 max,gemma4,63675.0,42702.0,-32.94,-33.3,-32.57,Latin,2.3485,1.575
+devtest,mo,Cyrillic 1967,qwen3,77042.0,51355.0,-33.34,-33.68,-33.01,Latin,2.7894,1.8593
+devtest,mo,Cyrillic 1967 max,qwen3,77136.0,51355.0,-33.42,-33.76,-33.09,Latin,2.7928,1.8593
+devtest,mo,Cyrillic 1967,qwen3.5,64928.0,43388.0,-33.18,-33.54,-32.81,Latin,2.3585,1.5761
+devtest,mo,Cyrillic 1967 max,qwen3.5,65579.0,43388.0,-33.84,-34.21,-33.48,Latin,2.3822,1.5761
+devtest,mo,Cyrillic 1967,mistral,65641.0,44706.0,-31.89,-32.25,-31.55,Latin,2.359,1.6066
+devtest,mo,Cyrillic 1967 max,mistral,66131.0,44706.0,-32.4,-32.75,-32.05,Latin,2.3766,1.6066
+devtest,mo,Cyrillic 1967,grok,73221.0,50203.0,-31.44,-31.81,-31.08,Latin,2.7219,1.8662
+devtest,mo,Cyrillic 1967 max,grok,73678.0,50203.0,-31.86,-32.24,-31.51,Latin,2.7389,1.8662
+devtest,hrv_Latn,source,cl100k_base,,,,,,,,1.8332
+devtest,hrv_Latn,source,o200k_base,,,,,,,,1.4719
+devtest,hrv_Latn,source,llama4,,,,,,,,1.533
+devtest,hrv_Latn,source,gemma4,,,,,,,,1.4615
+devtest,hrv_Latn,source,qwen3,,,,,,,,1.8176
+devtest,hrv_Latn,source,qwen3.5,,,,,,,,1.5371
+devtest,hrv_Latn,source,mistral,,,,,,,,1.4862
+devtest,hrv_Latn,source,grok,,,,,,,,1.804
+devtest,bos_Latn,source,cl100k_base,,,,,,,,1.8725
+devtest,bos_Latn,source,o200k_base,,,,,,,,1.4991
+devtest,bos_Latn,source,llama4,,,,,,,,1.5656
+devtest,bos_Latn,source,gemma4,,,,,,,,1.4874
+devtest,bos_Latn,source,qwen3,,,,,,,,1.856
+devtest,bos_Latn,source,qwen3.5,,,,,,,,1.57
+devtest,bos_Latn,source,mistral,,,,,,,,1.5202
+devtest,bos_Latn,source,grok,,,,,,,,1.8399
+devtest,tur_Latn,source,cl100k_base,,,,,,,,1.9204
+devtest,tur_Latn,source,o200k_base,,,,,,,,1.4302
+devtest,tur_Latn,source,llama4,,,,,,,,1.3154
+devtest,tur_Latn,source,gemma4,,,,,,,,1.3696
+devtest,tur_Latn,source,qwen3,,,,,,,,1.6234
+devtest,tur_Latn,source,qwen3.5,,,,,,,,1.4338
+devtest,tur_Latn,source,mistral,,,,,,,,1.4908
+devtest,tur_Latn,source,grok,,,,,,,,2.0441
+dev,uk,KMU 55,cl100k_base,77248.0,56060.0,-27.43,-27.76,-27.09,Latin,2.9941,2.1729
+dev,uk,DSTU A,cl100k_base,77248.0,60218.0,-22.05,-22.41,-21.68,Latin,2.9941,2.334
+dev,uk,DSTU B,cl100k_base,77248.0,58497.0,-24.27,-24.63,-23.92,Latin,2.9941,2.2673
+dev,uk,KMU 55,o200k_base,44888.0,50586.0,12.69,12.03,13.39,Cyrillic,1.7579,1.981
+dev,uk,DSTU A,o200k_base,44888.0,53200.0,18.52,17.83,19.24,Cyrillic,1.7579,2.0834
+dev,uk,DSTU B,o200k_base,44888.0,53239.0,18.6,17.91,19.35,Cyrillic,1.7579,2.0849
+dev,uk,KMU 55,llama4,39867.0,50378.0,26.37,25.48,27.3,Cyrillic,1.5506,1.9594
+dev,uk,DSTU A,llama4,39867.0,52979.0,32.89,31.96,33.87,Cyrillic,1.5506,2.0606
+dev,uk,DSTU B,llama4,39867.0,52830.0,32.52,31.57,33.51,Cyrillic,1.5506,2.0548
+dev,uk,KMU 55,gemma4,41811.0,50350.0,20.42,19.63,21.22,Cyrillic,1.6156,1.9455
+dev,uk,DSTU A,gemma4,41811.0,53139.0,27.09,26.3,27.94,Cyrillic,1.6156,2.0533
+dev,uk,DSTU B,gemma4,41811.0,52745.0,26.15,25.33,27.0,Cyrillic,1.6156,2.0381
+dev,uk,KMU 55,qwen3,66057.0,56437.0,-14.56,-14.98,-14.14,Latin,2.5161,2.1497
+dev,uk,DSTU A,qwen3,66057.0,60077.0,-9.05,-9.51,-8.59,Latin,2.5161,2.2883
+dev,uk,DSTU B,qwen3,66057.0,58798.0,-10.99,-11.45,-10.53,Latin,2.5161,2.2396
+dev,uk,KMU 55,qwen3.5,45935.0,52614.0,14.54,13.78,15.34,Cyrillic,1.7555,2.0107
+dev,uk,DSTU A,qwen3.5,45935.0,55078.0,19.9,19.16,20.71,Cyrillic,1.7555,2.1049
+dev,uk,DSTU B,qwen3.5,45935.0,54599.0,18.86,18.1,19.67,Cyrillic,1.7555,2.0866
+dev,uk,KMU 55,mistral,46165.0,53441.0,15.76,15.11,16.4,Cyrillic,1.7436,2.0184
+dev,uk,DSTU A,mistral,46165.0,55431.0,20.07,19.42,20.74,Cyrillic,1.7436,2.0936
+dev,uk,DSTU B,mistral,46165.0,55596.0,20.43,19.75,21.13,Cyrillic,1.7436,2.0998
+dev,uk,KMU 55,grok,51583.0,54185.0,5.04,4.49,5.61,Cyrillic,2.0084,2.1097
+dev,uk,DSTU A,grok,51583.0,59113.0,14.6,13.96,15.25,Cyrillic,2.0084,2.3015
+dev,uk,DSTU B,grok,51583.0,56778.0,10.07,9.48,10.68,Cyrillic,2.0084,2.2106
+dev,ru,ICAO 9303,cl100k_base,64403.0,56311.0,-12.56,-13.07,-12.02,Latin,2.4962,2.1826
+dev,ru,ICAO 9303,o200k_base,36571.0,50544.0,38.21,36.95,39.44,Cyrillic,1.4322,1.9794
+dev,ru,ICAO 9303,llama4,31995.0,50435.0,57.63,56.08,59.23,Cyrillic,1.2444,1.9616
+dev,ru,ICAO 9303,gemma4,35765.0,49977.0,39.74,38.52,41.0,Cyrillic,1.382,1.9311
+dev,ru,ICAO 9303,qwen3,46529.0,56735.0,21.93,20.92,23.03,Cyrillic,1.7723,2.161
+dev,ru,ICAO 9303,qwen3.5,36239.0,51934.0,43.31,41.86,44.8,Cyrillic,1.3849,1.9847
+dev,ru,ICAO 9303,mistral,40315.0,52934.0,31.3,30.32,32.32,Cyrillic,1.5226,1.9992
+dev,ru,ICAO 9303,grok,47631.0,54712.0,14.87,14.12,15.59,Cyrillic,1.8545,2.1302
+dev,be,National 2007,cl100k_base,91937.0,67689.0,-26.37,-26.66,-26.07,Latin,3.5634,2.6236
+dev,be,National 2007,o200k_base,51505.0,59154.0,14.85,14.27,15.44,Cyrillic,2.017,2.3166
+dev,be,National 2007,llama4,58264.0,58625.0,0.62,0.17,1.06,Cyrillic,2.2661,2.2802
+dev,be,National 2007,gemma4,56709.0,58837.0,3.75,3.3,4.19,Cyrillic,2.1912,2.2735
+dev,be,National 2007,qwen3,79348.0,65388.0,-17.59,-17.92,-17.24,Latin,3.0223,2.4906
+dev,be,National 2007,qwen3.5,63115.0,62398.0,-1.14,-1.59,-0.71,Latin,2.412,2.3846
+dev,be,National 2007,mistral,57873.0,62177.0,7.44,6.93,7.93,Cyrillic,2.1858,2.3483
+dev,be,National 2007,grok,73953.0,67258.0,-9.05,-9.39,-8.7,Latin,2.8793,2.6187
+dev,bg,Streamlined 2009,cl100k_base,67828.0,50857.0,-25.02,-25.37,-24.69,Latin,2.629,1.9712
+dev,bg,Streamlined 2009,o200k_base,43776.0,45529.0,4.0,3.42,4.61,Cyrillic,1.7144,1.783
+dev,bg,Streamlined 2009,llama4,38538.0,45629.0,18.4,17.65,19.18,Cyrillic,1.4989,1.7747
+dev,bg,Streamlined 2009,gemma4,41892.0,45676.0,9.03,8.43,9.66,Cyrillic,1.6187,1.7649
+dev,bg,Streamlined 2009,qwen3,57775.0,51241.0,-11.31,-11.78,-10.84,Latin,2.2006,1.9517
+dev,bg,Streamlined 2009,qwen3.5,43698.0,47304.0,8.25,7.63,8.88,Cyrillic,1.67,1.8078
+dev,bg,Streamlined 2009,mistral,43554.0,47795.0,9.74,9.13,10.4,Cyrillic,1.645,1.8052
+dev,bg,Streamlined 2009,grok,52359.0,49369.0,-5.71,-6.18,-5.26,Latin,2.0386,1.9222
+dev,mk,Official,cl100k_base,70935.0,49750.0,-29.87,-30.23,-29.51,Latin,2.7494,1.9283
+dev,mk,Official,o200k_base,45237.0,43705.0,-3.39,-3.86,-2.9,Latin,1.7716,1.7116
+dev,mk,Official,llama4,42781.0,44071.0,3.02,2.49,3.58,Cyrillic,1.6639,1.7141
+dev,mk,Official,gemma4,45772.0,43658.0,-4.62,-5.08,-4.16,Latin,1.7686,1.6869
+dev,mk,Official,qwen3,59129.0,50187.0,-15.12,-15.53,-14.72,Latin,2.2522,1.9116
+dev,mk,Official,qwen3.5,47222.0,45410.0,-3.84,-4.33,-3.32,Latin,1.8046,1.7354
+dev,mk,Official,mistral,43242.0,45608.0,5.47,4.91,6.07,Cyrillic,1.6332,1.7226
+dev,mk,Official,grok,53990.0,48306.0,-10.53,-10.96,-10.1,Latin,2.1021,1.8808
+dev,sr,Gaj Latin,cl100k_base,75127.0,48507.0,-35.43,-35.75,-35.1,Latin,2.9119,1.8801
+dev,sr,Gaj Latin,o200k_base,45486.0,38737.0,-14.84,-15.21,-14.46,Latin,1.7813,1.517
+dev,sr,Gaj Latin,llama4,42889.0,40563.0,-5.42,-5.82,-5.01,Latin,1.6681,1.5777
+dev,sr,Gaj Latin,gemma4,44676.0,38805.0,-13.14,-13.54,-12.74,Latin,1.7263,1.4994
+dev,sr,Gaj Latin,qwen3,61444.0,48875.0,-20.46,-20.85,-20.06,Latin,2.3404,1.8616
+dev,sr,Gaj Latin,qwen3.5,47203.0,41304.0,-12.5,-12.89,-12.08,Latin,1.8039,1.5785
+dev,sr,Gaj Latin,mistral,43422.0,40663.0,-6.35,-6.7,-5.99,Latin,1.64,1.5358
+dev,sr,Gaj Latin,grok,50414.0,47419.0,-5.94,-6.41,-5.49,Latin,1.9629,1.8462
+dev,kk,Latin 2021,cl100k_base,97342.0,59435.0,-38.94,-39.18,-38.72,Latin,3.7729,2.3037
+dev,kk,Latin 2021,o200k_base,40451.0,52213.0,29.08,28.26,29.89,Cyrillic,1.5841,2.0448
+dev,kk,Latin 2021,llama4,46861.0,53036.0,13.18,12.62,13.76,Cyrillic,1.8226,2.0628
+dev,kk,Latin 2021,gemma4,52524.0,53522.0,1.9,1.47,2.33,Cyrillic,2.0295,2.0681
+dev,kk,Latin 2021,qwen3,79016.0,57634.0,-27.06,-27.35,-26.77,Latin,3.0097,2.1952
+dev,kk,Latin 2021,qwen3.5,57454.0,54986.0,-4.3,-4.73,-3.85,Latin,2.1957,2.1013
+dev,kk,Latin 2021,mistral,54349.0,55521.0,2.16,1.69,2.65,Cyrillic,2.0527,2.097
+dev,kk,Latin 2021,grok,83570.0,59756.0,-28.5,-28.82,-28.14,Latin,3.2538,2.3266
+dev,az,Cyrillic 1958,cl100k_base,119415.0,68066.0,-43.0,-43.23,-42.77,Latin,4.6285,2.6382
+dev,az,Cyrillic 1958,o200k_base,60477.0,43651.0,-27.82,-28.28,-27.36,Latin,2.3684,1.7095
+dev,az,Cyrillic 1958,llama4,69138.0,46635.0,-32.55,-32.93,-32.17,Latin,2.689,1.8138
+dev,az,Cyrillic 1958,gemma4,67657.0,52090.0,-23.01,-23.41,-22.62,Latin,2.6143,2.0128
+dev,az,Cyrillic 1958,qwen3,89796.0,65241.0,-27.35,-27.68,-26.99,Latin,3.4203,2.485
+dev,az,Cyrillic 1958,qwen3.5,75470.0,51583.0,-31.65,-32.03,-31.25,Latin,2.8842,1.9713
+dev,az,Cyrillic 1958,mistral,71884.0,47912.0,-33.35,-33.72,-32.94,Latin,2.715,1.8096
+dev,az,Cyrillic 1958,grok,105280.0,69553.0,-33.94,-34.25,-33.64,Latin,4.099,2.708
+dev,mo,Cyrillic 1967,cl100k_base,85220.0,48337.0,-43.28,-43.57,-42.97,Latin,3.3031,1.8735
+dev,mo,Cyrillic 1967 max,cl100k_base,85427.0,48337.0,-43.42,-43.71,-43.12,Latin,3.3111,1.8735
+dev,mo,Cyrillic 1967,o200k_base,58542.0,41515.0,-29.09,-29.45,-28.71,Latin,2.2926,1.6258
+dev,mo,Cyrillic 1967 max,o200k_base,59023.0,41515.0,-29.66,-30.03,-29.28,Latin,2.3115,1.6258
+dev,mo,Cyrillic 1967,llama4,58178.0,37535.0,-35.48,-35.87,-35.09,Latin,2.2628,1.4599
+dev,mo,Cyrillic 1967 max,llama4,58667.0,37535.0,-36.02,-36.41,-35.64,Latin,2.2818,1.4599
+dev,mo,Cyrillic 1967,gemma4,60003.0,40508.0,-32.49,-32.85,-32.1,Latin,2.3185,1.5652
+dev,mo,Cyrillic 1967 max,gemma4,60453.0,40508.0,-32.99,-33.36,-32.6,Latin,2.3359,1.5652
+dev,mo,Cyrillic 1967,qwen3,73044.0,48737.0,-33.28,-33.63,-32.9,Latin,2.7822,1.8564
+dev,mo,Cyrillic 1967 max,qwen3,73146.0,48737.0,-33.37,-33.72,-33.01,Latin,2.7861,1.8564
+dev,mo,Cyrillic 1967,qwen3.5,61593.0,41172.0,-33.15,-33.52,-32.78,Latin,2.3538,1.5734
+dev,mo,Cyrillic 1967 max,qwen3.5,62152.0,41172.0,-33.76,-34.13,-33.39,Latin,2.3752,1.5734
+dev,mo,Cyrillic 1967,mistral,62424.0,42388.0,-32.1,-32.47,-31.72,Latin,2.3577,1.6009
+dev,mo,Cyrillic 1967 max,mistral,62827.0,42388.0,-32.53,-32.9,-32.15,Latin,2.3729,1.6009
+dev,mo,Cyrillic 1967,grok,69548.0,47643.0,-31.5,-31.87,-31.1,Latin,2.7078,1.855
+dev,mo,Cyrillic 1967 max,grok,69929.0,47643.0,-31.87,-32.23,-31.49,Latin,2.7227,1.855
+dev,hrv_Latn,source,cl100k_base,,,,,,,,1.8466
+dev,hrv_Latn,source,o200k_base,,,,,,,,1.4773
+dev,hrv_Latn,source,llama4,,,,,,,,1.5382
+dev,hrv_Latn,source,gemma4,,,,,,,,1.4583
+dev,hrv_Latn,source,qwen3,,,,,,,,1.8292
+dev,hrv_Latn,source,qwen3.5,,,,,,,,1.5421
+dev,hrv_Latn,source,mistral,,,,,,,,1.493
+dev,hrv_Latn,source,grok,,,,,,,,1.8075
+dev,bos_Latn,source,cl100k_base,,,,,,,,1.8779
+dev,bos_Latn,source,o200k_base,,,,,,,,1.498
+dev,bos_Latn,source,llama4,,,,,,,,1.5655
+dev,bos_Latn,source,gemma4,,,,,,,,1.4803
+dev,bos_Latn,source,qwen3,,,,,,,,1.8601
+dev,bos_Latn,source,qwen3.5,,,,,,,,1.5694
+dev,bos_Latn,source,mistral,,,,,,,,1.5214
+dev,bos_Latn,source,grok,,,,,,,,1.8419
+dev,tur_Latn,source,cl100k_base,,,,,,,,1.91
+dev,tur_Latn,source,o200k_base,,,,,,,,1.4189
+dev,tur_Latn,source,llama4,,,,,,,,1.3029
+dev,tur_Latn,source,gemma4,,,,,,,,1.3535
+dev,tur_Latn,source,qwen3,,,,,,,,1.6108
+dev,tur_Latn,source,qwen3.5,,,,,,,,1.4159
+dev,tur_Latn,source,mistral,,,,,,,,1.4771
+dev,tur_Latn,source,grok,,,,,,,,2.021
